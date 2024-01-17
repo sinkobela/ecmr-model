@@ -1,0 +1,36 @@
+
+variables:
+  PROJECT_PREFIX: "/ecmr-data-model"
+  # Specify to Docker where to create the certificates, Docker will
+  # create them automatically on boot, and will create
+  # `/certs/client` that will be shared between the service and job
+  # container, thanks to volume mount from config.toml
+  DOCKER_TLS_CERTDIR: ""
+  # Set Docker Host to GitLab Registry
+  # DOCKER_HOST: "tcp://0.0.0.0:2375"
+  # See Code Quality Image
+  # DOCKER_DRIVER: overlay2
+  # DOCKER_TLS_VERIFY: 1
+  # DOCKER_SOCKET_PATH: /var/run/docker.sock
+  # DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+  # DOCKER_BUILDKIT: "1"
+  
+
+# Extend the default stages with the archive stage intended to push artifacts to the nexus
+# Bear in mind that the K8s cluster may pick up docker images from the registry by itself if
+# a particular imagestream is configured as such
+stages:
+  - build
+  - test
+  - archive
+  - deploy
+
+# run component gitlab ci configuration
+# maven-build-data-model:
+#  trigger:
+#    include:
+#      - local: data-model/.gitlab-ci.yml
+#    strategy: depend
+#  rules:
+#    - changes:
+#      - data-model/**/*
