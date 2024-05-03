@@ -7,7 +7,7 @@ stages:
   - visualize
   - archive
   - deploy
-  
+
 variables:
 
   MAVEN_OPTS: >-
@@ -24,7 +24,7 @@ variables:
     --no-transfer-progress
     -DinstallAtEnd=true
     -DdeployAtEnd=true
-    
+
 # Use the same image that is used to build from docker
 image: maven:3.8.6-openjdk-18-slim
 
@@ -40,20 +40,20 @@ test:
   tags:
     - ecmr
   script:
-    - 'cd java-backend'
-#    - 'mvn $MAVEN_CLI_OPTS verify'
-    -  mvn $MAVEN_CLI_OPTS clean org.jacoco:jacoco-maven-plugin:prepare-agent verify jacoco:report
+    - 'cd data-model'
+    #    - 'mvn $MAVEN_CLI_OPTS verify'
+    - mvn $MAVEN_CLI_OPTS clean org.jacoco:jacoco-maven-plugin:prepare-agent verify jacoco:report
   artifacts:
     when: always
     reports:
       junit:
-        - $CI_PROJECT_DIR/java-backend/target/site/jacoco/jacoco.xml
-        - $CI_PROJECT_DIR/java-backend/target/surefire-reports/TEST-*.xml
-        - $CI_PROJECT_DIR/java-backend/target/failsafe-reports/TEST-*.xml
+        - $CI_PROJECT_DIR/data-model/target/site/jacoco/jacoco.xml
+        - $CI_PROJECT_DIR/data-model/target/surefire-reports/TEST-*.xml
+        - $CI_PROJECT_DIR/data-model/target/failsafe-reports/TEST-*.xml
     paths:
-      - $CI_PROJECT_DIR/java-backend/target/site/jacoco/jacoco.xml
-      - $CI_PROJECT_DIR/java-backend/target/surefire-reports/TEST-*.xml
-      - $CI_PROJECT_DIR/java-backend/target/failsafe-reports/TEST-*.xml
+      - $CI_PROJECT_DIR/data-model/target/site/jacoco/jacoco.xml
+      - $CI_PROJECT_DIR/data-model/target/surefire-reports/TEST-*.xml
+      - $CI_PROJECT_DIR/data-model/target/failsafe-reports/TEST-*.xml
 
 coverage:
   # Must be in a stage later than test stage.
@@ -64,15 +64,15 @@ coverage:
   image: registry.gitlab.com/haynes/jacoco2cobertura:1.0.9
   script:
     # convert report from jacoco to cobertura, using relative project path
-    - python /opt/cover2cover.py $CI_PROJECT_DIR/java-backend/target/site/jacoco/jacoco.xml $CI_PROJECT_DIR/src/main/java/ > $CI_PROJECT_DIR/cobertura.xml
-  needs: 
+    - python /opt/cover2cover.py $CI_PROJECT_DIR/data-model/target/site/jacoco/jacoco.xml $CI_PROJECT_DIR/src/main/java/ > $CI_PROJECT_DIR/cobertura.xml
+  needs:
     - job: test
       artifacts: true
   artifacts:
     reports:
       coverage_report:
         coverage_format: cobertura
-        path: $CI_PROJECT_DIR/cobertura.xml   
+        path: $CI_PROJECT_DIR/cobertura.xml
 
 code_quality:
   stage: test
@@ -80,7 +80,7 @@ code_quality:
     - ecmr
   variables:
     CODECLIMATE_REGISTRY_USERNAME: $CI_REGISTRY_USER
-    CODECLIMATE_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD 
+    CODECLIMATE_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
 
 #code_quality_html:
 #  stage: test
@@ -95,10 +95,10 @@ third-party-license-check:
   tags:
     - ecmr
   variables:
-    REFERENCE_LICENSES_FILE: $CI_PROJECT_DIR/java-backend/third-party-licenses/third-party-licenses.txt
-    GENERATED_LICENSES_FILE: $CI_PROJECT_DIR/java-backend/target/generated-sources/license/THIRD-PARTY.txt
+    REFERENCE_LICENSES_FILE: $CI_PROJECT_DIR/data-model/third-party-licenses/third-party-licenses.txt
+    GENERATED_LICENSES_FILE: $CI_PROJECT_DIR/data-model/target/generated-sources/license/THIRD-PARTY.txt
   script:
-    - 'mvn $MAVEN_CLI_OPTS -f java-backend/pom.xml license:add-third-party'
+    - 'mvn $MAVEN_CLI_OPTS -f pom.xml org.codehaus.mojo:license-maven-plugin:add-third-party'
     - 'cmp --silent $REFERENCE_LICENSES_FILE $GENERATED_LICENSES_FILE || export LICENSES_CHANGED=true'
     - 'if [ ! -z ${LICENSES_CHANGED} ]; then
         echo Some licenses used by the third-party dependencies have changed.;
@@ -113,7 +113,7 @@ third-party-license-check:
     - when: on_success
       allow_failure: true
 
-    
+
 # To deploy packages from CI, create a `ci_settings.xml` file
 # For deploying packages to GitLab's Maven Repository: See https://docs.gitlab.com/ee/user/packages/maven_repository/index.html#create-maven-packages-with-gitlab-cicd for more details.
 # Please note: The GitLab Maven Repository is currently only available in GitLab Premium / Ultimate.
@@ -123,7 +123,9 @@ deploy:
   tags:
     - ecmr
   script:
-    - 'cd java-backend'
+    - 'cd data-model'
     - 'mvn deploy -s ci_settings.xml'
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - when: on_success
+      allow_failure: false

@@ -14,7 +14,7 @@ variables:
   # DOCKER_SOCKET_PATH: /var/run/docker.sock
   # DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
   # DOCKER_BUILDKIT: "1"
-  
+
 
 # Extend the default stages with the archive stage intended to push artifacts to the nexus
 # Bear in mind that the K8s cluster may pick up docker images from the registry by itself if
@@ -26,11 +26,11 @@ stages:
   - deploy
 
 # run component gitlab ci configuration
-# maven-build-data-model:
-#  trigger:
-#    include:
-#      - local: data-model/.gitlab-ci.yml
-#    strategy: depend
-#  rules:
-#    - changes:
-#      - data-model/**/*
+maven-build-data-model:
+  trigger:
+    include:
+      - local: data-model/.gitlab-ci.yml
+    strategy: depend
+  rules:
+    - changes:
+      - data-model/**/*

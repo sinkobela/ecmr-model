@@ -1,0 +1,43 @@
+[[section-system-scope-and-context]]
+== System Scope and Context
+
+This section describes the scope of the eCMR data model, the basis and international standards as a foundation for the data model.
+
+=== Document collection and sources
+
+==== IRU World Road Transport Organization – https://www.iru.org/what-we-do/facilitating-trade-and-transit/e-cmr[eCMR] template
+
+The International Road Transport Union (IRU) is the world road transport organization, which upholds the interests of bus, coach, taxi, and truck operators to ensure economic growth and prosperity via the sustainable mobility of people and goods by road worldwide.
+In order to harmonise and simplify international road transport, in 1976 the IRU CAJ, in cooperation with the International Chamber of Commerce (ICC), developed a model CMR consignment note which was updated in 2007 and is now used by most, if not all parties to contracts of carriage in CMR contracting countries.
+
+.Data
+[horizontal]
+Published on::      12/01/2017 - 15:12
+Author::            IRU
+Type of document::  Technical documents
+Category::          Goods transport
+Region::            Global
+
+.Sources
+[none]
+* https://www.iru.org/resources/iru-library/iru-cmr-model-2007[iru.org – IRU CMR Model 2007]
+* https://www.iru.org/sites/default/files/2017-01/how-to-fill-cmr-model-iru-2007-en.pdf[iru.org – Manual on how to fill the CMR]
+
+==== eCMR Road Consignment Note UNECE Guideline Structure
+
+The UN/CEFACT e-CMR model, available free of charge, proposes a single standard format for this message, which would resolve these issues of multiple non standardized electronic formats between transport operators, allowing companies to easily integrate the information with this standard.
+
+.Sources
+[none]
+* https://unece.org/trade/uncefact/mainstandards[unece.org – Main UN/CEFACT Standards]
+* https://service.unece.org/trade/uncefact/publication/Transport-Logistics/eCMR/HTML/001.htm[UN/CEFACT eCMR]
+
+==== TDED Standard (Trade Data Elements Directory)
+
+The United Nations Trade Data Element Directory (UNTDED, ISO 7372) is developed and published by UN/CEFACT.
+The directory consists of a four-digit number to identify each data element, a data element name, and a description that provides a definition of the data element.
+It provides an internationally accepted standard repository for the semantic of trade data elements used in international trade.
+
+.Sources
+[none]
+* https://unece.org/DAM/trade/untdid/UNTDED2005.pdf[unece.org – UNTDED2005 ISO 7372]

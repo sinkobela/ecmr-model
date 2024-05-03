@@ -1,0 +1,87 @@
+= eCMR data model
+:doctype: book
+:toc: left
+:toclevels: 3
+:sectnumlevels: 5
+:icons: font
+:copyright: Open Logistics Foundation
+
+[[section-preface]]
+== Preface
+
+=== Motivation
+
+The digital convention relative au contrat de transport international de marchandises par route (eCMR).
+This documentation contains the description of the eCMR data model.
+This document is written to be published under the Open Logistics Foundation License 1.3 (OLFL-1.3).
+
+=== Scope
+
+The data model is intended for use in any public api for the exchange and processing of eCMRs.
+
+=== Documentation Approach
+
+The documentation of the individual projects is in English and is based on the link:https://docs.arc42.org/home/[arc42 template]
+
+Each project maintains the software documentation according to this template.
+
+The link:https://agilemanifesto.org/[Agile Manifesto] says: “Working software over comprehensive documentation”.
+It does *not* say “no documentation”.
+Even in lean, agile and iterative development approaches, an appropriate amount of documentation will help numerous stakeholders doing a better job.
+arc42 is completely process-agnostic, and especially well-suited for lean and agile development approaches.
+It is supposed to be used “on demand” - you provide only the type or amount of information required for your specific documentation purpose.
+Documentation shall be part of your Definition-of-Done.
+Therefore, arc42 is _automatically_ included in Scrum processes.
+
+https://docs.gitlab.com/ee/user/asciidoc.html[GitLab Asciidoc] gives an overview about using asciidoc in a GitLab project.
+
+=== Main Authors
+
+[cols="1e,2e",options="header"]
+|===
+|Name
+|E-Mail
+
+|Björn Krämer | <bjoern.kraemer@iml.fraunhofer.de>
+|Niklas Burczyk | <niklas.burczyk@iml.fraunhofer.de>
+|Jens Leveling  |<Jens.Leveling@iml.fraunhofer.de>
+|Till-Philipp Patron | <till-philipp.patron@iml.fraunhofer.de>
+|Marcus Schröer| <Marcus.Schroeer@iml.fraunhofer.de>
+|Patrick Becker| <patrick.becker@iml.fraunhofer.de>
+|Julian Brinkmeyer |<julian.brinkmeyer@tu-dortmund.de>
+|Maximilian Schellert| <maximilian.schellert@iml.fraunhofer.de>
+
+|===
+
+For a complete list of authors and the document history see the GitLab history being provided automatically.
+
+// Enable section numbering from here on
+:sectnums:
+
+<<<
+// 1. Introduction and Goals
+include::01_introduction_and_goals.adoc[]
+
+<<<
+// 2. Architecture Constraints
+include::02_architecture_constraints.adoc[]
+
+<<<
+// 3. System Scope and Context
+include::03_system_scope_and_context.adoc[]
+
+<<<
+// 4. Solution Strategy
+include::04_solution_strategy.adoc[]
+
+<<<
+// 5. Building Block View
+include::05_building_block_view.adoc[]
+
+<<<
+// 12. Tutorial
+include::12_tutorial.adoc[]
+
+<<<
+// Glossary
+include::glossary.adoc[]
