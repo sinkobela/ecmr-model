@@ -34,39 +34,24 @@ The following organizational constraints apply:
 
 | O1 | Schedule   | Milestones:
 
-05/2021 start of development
+04/2021 completion of Version 0.1 for eCMR
 
-08/2021 Implementation of UN/CEFACT standard for eCMR
-
-09/2021 Sharing function implemented
-
-10/2021 Digital signature function implemented
-
-11/2021 completion of Version 1.0 for eCMR
-
-| O2 | Parts         | 05/2020 start of development for all parts and services of the eCMR
+| O2 | Parts         |
 | O3 | Process model | Development, agile/Scrum. To describe the architecture arc42 is used.
-An architecture documentation structured according to this template is a key project result.
-| O4 | Development tools | Design with Draw.io, in addition Magic Draw, Enterprise Architect or PlantUML.
+| O4 | Development tools |
 
-Work results for architecture documentation collected in Confluence Wiki.
-
-Java source code created in IntelliJ and Eclipse, Angular/TypeScript source code created with Visual Studio Code and Webstorm.
-| O5 | Configuration management      | Git at GitLab hosted by Fraunhofer
+Java source code created in IntelliJ.
+| O5 | Configuration management      | Git at GitLab hosted by Open Logistics Foundation
 | O6 | Test tools and test processes | Unit testing as part of a CI/CD Pipeline (stage test)
 
-Java based components: SpringBootTest, SpringBootTest.Mockito, h2 database for testing purpose only.
+Java based components: SpringBootTest
 
-Typescript based components: Jasmine and karma with headless chrome
-| O7 | Other tools | Maven 3.6 for Build Management
+| O7 | Other tools | Maven 3.8.6 for Build Management
 
-Angular 12 and Typescript as UI Framework
+Spring Boot 3.2.4 as Application Framework (Java)
 
-Spring Boot 2.5 as Application Framework (Java)
+Java 17
 
-OpenJDK 11 for Java Development
-
-Kubernetes (OKD version 4.5) based Silicon Economy Plattform
 |===
 
 === Political Constraints
@@ -78,13 +63,11 @@ The following political constraints apply:
 |===
 | Id | Constraint                       | Background and / or Motivation
 
-| P1 | Release as Open Source           | The source code of the solution is made available as open source. License: link:../LICENSE[Open Logistics License 1.0], Hosted by [Open Logistics Foundation]
+| P1 | Release as Open Source           | The source code of the solution is made available as open source. License: link:../LICENSE[Open Logistics FoundationLicense 1.3], Hosted by [Open Logistics Foundation]
 | P2 | All dependencies are Open Source | A complete list of (transitive) dependencies and their Open Source licences needs to be provided
 |===
 
 === Conventions
-
-All conventions are listed in the Silicon Economy Development Guidelines, e.g.
 
 .Conventions
 [%header,cols="0h,,"]
@@ -93,8 +76,7 @@ All conventions are listed in the Silicon Economy Development Guidelines, e.g.
 
 | C1 | Architecture documentation       | Terminology and structure according to arc42, version 6.0
 | C2 | Coding guidelines for Java       | https://google.github.io/styleguide/javaguide.html[Google Java coding conventions], checked using SonarQube
-| C3 | Coding guidelines for TypeScript | https://angular.io/guide/styleguide[Angular coding style] / https://github.com/google/gts[Google TypeScript Style] conventions, checked using SonarQube
-| C4 | Language                         | Documentation in English, naming of things (components, interfaces, variables) in diagrams and source code in English
-| C5 | Versioning                       | Semantic Versioning 2.0.0 (https://semver.org/lang/de/) in GitLab
-| C6 | Specific file formats            | JSON (preferred), YAML, XML
+| C3 | Language                         | Documentation in English, naming of things (components, interfaces, variables) in diagrams and source code in English
+| C4 | Versioning                       | Semantic Versioning 2.0.0 (https://semver.org/lang/de/) in GitLab
+| C5 | Specific file formats            | JSON, YAML, XML
 |===

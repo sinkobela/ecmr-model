@@ -2,17 +2,23 @@
 
 <!-- Issues that are closed by or related to this merge request, e.g. "Closes XXX" or "Related to XXX" -->
 
-...
-
 ## Acceptance criteria
 
-<!-- Criteria for the MR to be considered mergeable -->
+<!-- Criteria for the MR to be considered merge-able -->
 
 - [ ] Implemented code changes don't diverge from the related issue.
 - [ ] Documentation reflects the status quo after merge.
-- [ ] Version number is incremented according to [SemVer](https://semver.org/). (Snapshot versions are not merged/released.)
+- [ ] Version number is incremented according to [SemVer](https://semver.org/). (Snapshot versions are not
+  merged/released.)
 - [ ] Only released versions of dependencies are used (i.e. no snapshot versions).
-- [ ] The changelog contains entries reflecting all changes of this MR (and their reasons).
+- [ ] Pipeline still works.
+- [ ] GitLab issue is up-to-date.
+
+If necessary, the following sections have been updated:
+
+- [ ] Swagger
+- [ ] Readme.md
+- [ ] Documentation
 
 ## Proposed squash commit message
 
@@ -26,6 +32,7 @@ Please stick to the following pattern:
   Each line should not exceed 72 characters.
 *********1*********2*********3*********4*********5*********6*********7** (<-- Ruler for line width assistance)
 -->
+
 ```
 A short one-line summary (max. 50 characters)
 
@@ -35,6 +42,7 @@ A short one-line summary (max. 50 characters)
 
 Co-authored-by: NAME <EMAIL>
 ```
+
 <!--
 *********1*********2*********3*********4*********5*********6*********7** (<-- Ruler for line width assistance)
 -->

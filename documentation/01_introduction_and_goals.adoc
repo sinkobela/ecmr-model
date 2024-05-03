@@ -44,7 +44,7 @@ The following advantages arise compared to the paper-based variant:
 
 .. According to Section § 408 (3) of the German Commercial Code (HGB), a eCMR is already equivalent to one in paper form for national transports.
 .. For cross-border transports both countries have to be CMR member states and approve the eCMR protocol in order to make eCMR usage possible.
-.. According to the current status 30 CMR members approved to the Additional Protocol on eCMR (as of 12/2021, https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XI-B-11-b&chapter=11&clang=_en[Source])
+.. According to the current status 34 CMR members approved to the Additional Protocol on eCMR (as of 04/2024, https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XI-B-11-b&chapter=11&clang=_en[Source])
 
 .. In Germany the German Federal Council ratified the eCMR protocol on 17.09.2021 (https://www.bmvi.de/SharedDocs/DE/Pressemitteilungen/2021/113-scheuer-e-frachtbrief.html[Source]).
 It is expected that the official approval of the German Bundestag will follow soon, which makes the official use of eCMRs possible.
@@ -77,25 +77,25 @@ The documents and standards considered in the development are listed in the char
 a|- Agreement relating the contract of carriage in the international road freight transportation
 - CMR protocol developed in 1956
 - Became effective in 1962 in Germany
-| https://unece.org/fileadmin/DAM/trans/conventn/cmr_e.pdf
+| https://unece.org/fileadmin/DAM/trans/conventn/cmr_e.pdf[Link]
 
 |CMR template of International Road Transport Union (IRU)
 |Strong resemblance of eCMR-layout to the IRU template
 a|- CMR template of International Road Transport Union (IRU)
 - Template available since 2007 and is widely prevalent in paper based CMRs
-|https://www.iru.org/resources/iru-library/iru-cmr-model-2007
+|https://www.iru.org/resources/iru-library/iru-cmr-model-2007[Link]
 
 |eCMR protocol
 |Makes usage of a digital CMR possible
 a|- Protocol available since 2008
-- Ratified by 29 member states (10/2021)
+- Ratified by 34 member states (04/2024)
 - On 17.09.2021 the Bundesrat approved the law
-|https://unece.org/DAM/trans/conventn/e-CMRe.pdf
+|https://unece.org/DAM/trans/conventn/e-CMRe.pdf[Link]
 
 |UNECE
 UN/CEFACT eCMR
 |Storing of eCMRs according to terms of the standard
 a|- International data standard for the eCMR since 02/2018
-|https://unece.org/trade/uncefact/mainstandards
+|https://unece.org/trade/uncefact/mainstandards[Link]
 
 |===
