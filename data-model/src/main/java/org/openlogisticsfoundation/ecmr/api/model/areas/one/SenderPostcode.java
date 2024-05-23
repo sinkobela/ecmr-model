@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.one;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Sender Postcode. This is based on the TDED 3251 definition and is defined in
@@ -30,11 +28,8 @@ public class SenderPostcode {
      * The senders postal code, expressed as text, of this trade contact person.
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 17 characters.
-     * <p>
-     * The maximum length of 17 characters is Non-conformance to UN/CEFACT Standard,
-     * which allows a maximum length of 35 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 17)
     private String value;
 }

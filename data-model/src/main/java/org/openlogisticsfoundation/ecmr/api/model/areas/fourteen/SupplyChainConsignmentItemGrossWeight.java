@@ -7,11 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.fourteen;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.Data;
 
 /**
  * This class defines the Supply Chain Consignment Item Gross Weight. This is based on the TDED 6292 definition and is defined in
@@ -29,13 +28,13 @@ public class SupplyChainConsignmentItemGrossWeight {
     /**
      * The gross weight of the supply chain consignment item.
      * <p>
-     * The data type is Integer, with a minimum value of 0 and a maximum value of 100,000,000.
+     * The data type is Integer, with a minimum value of 0 and a maximum value of 99,999.
      * <p>
-     * The maximum length of 100,000,000 characters is Non-conformance to UN/CEFACT Standard,
+     * The maximum length of 99,999 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 14 characters.
      */
-    @Min(0)
-    @Max(100_000_000)
+    @Min(1)
+    @Max(99_999)
     // TODO: integer or double
     private Integer value;
 }

@@ -8,9 +8,7 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Consignor;
 
 /**
  * eCMR area 22.
@@ -18,7 +16,6 @@ import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Con
 @Data
 public class SignatureOrStampOfTheSender {
 
-    @NotNull(groups = {Consignor.class})
     @Valid
     private SenderSignature senderSignature;
 }

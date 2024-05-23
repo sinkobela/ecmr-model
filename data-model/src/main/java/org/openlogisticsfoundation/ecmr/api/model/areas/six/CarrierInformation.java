@@ -8,9 +8,7 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Carrier;
 
 /**
  * eCMR area 6.
@@ -18,30 +16,28 @@ import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Car
 @Data
 public class CarrierInformation {
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CarrierName carrierName;
 
     @Valid
     private CarrierPersonName carrierPersonName;
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CarrierStreetName carrierStreetName;
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CarrierPostcode carrierPostcode;
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CarrierCity carrierCity;
 
-    @NotNull(groups = {Carrier.class})
     @Valid
-    private CarrierCountry carrierCountry;
+    private CarrierCountryCode carrierCountryCode;
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CarrierLicensePlate carrierLicensePlate;
+
+
+    @Valid
+    private CarrierContactInformation carrierContactInformation;
 }

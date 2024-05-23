@@ -7,9 +7,8 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.seven;
 
-import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import java.time.Instant;
@@ -33,7 +32,7 @@ public class SuccessiveCarrierSignatureDate {
      * <p>
      * The data type is Instant.
      */
-    @NotNull
+
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ", timezone = "UTC")
     private Instant value;
 }

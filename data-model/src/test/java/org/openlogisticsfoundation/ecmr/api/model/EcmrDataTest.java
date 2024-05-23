@@ -25,8 +25,7 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.fifteen.VolumeInM3;
 import org.openlogisticsfoundation.ecmr.api.model.areas.five.SendersInstructions;
 import org.openlogisticsfoundation.ecmr.api.model.areas.five.TransportInstructionsDescription;
 import org.openlogisticsfoundation.ecmr.api.model.areas.four.DeliveryOfTheGoods;
-import org.openlogisticsfoundation.ecmr.api.model.areas.four.LogisticsCountry;
-import org.openlogisticsfoundation.ecmr.api.model.areas.four.LogisticsLocationName;
+import org.openlogisticsfoundation.ecmr.api.model.areas.four.LogisticsLocationCity;
 import org.openlogisticsfoundation.ecmr.api.model.areas.four.LogisticsLocationOpeningHours;
 import org.openlogisticsfoundation.ecmr.api.model.areas.fourteen.GrossWeightInKg;
 import org.openlogisticsfoundation.ecmr.api.model.areas.fourteen.SupplyChainConsignmentItemGrossWeight;
@@ -34,35 +33,10 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.nine.DocumentsHandedToCa
 import org.openlogisticsfoundation.ecmr.api.model.areas.nine.DocumentsRemarks;
 import org.openlogisticsfoundation.ecmr.api.model.areas.nineteen.CashOnDelivery;
 import org.openlogisticsfoundation.ecmr.api.model.areas.nineteen.CustomCashOnDelivery;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderCity;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderCountry;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderInformation;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderNameCompany;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderNamePerson;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderPostcode;
-import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderStreet;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierCity;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierCountry;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierName;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierPersonName;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierPostcode;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierSignature;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierSignatureDate;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierStreetName;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarriers;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.CustomChargeCarriage;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.CustomChargeCustomsDuties;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.CustomChargeOther;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.CustomChargeSupplementary;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.ToBePaidBy;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierCity;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierCountry;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierInformation;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierLicensePlate;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierName;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierPersonName;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierPostcode;
-import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierStreetName;
+import org.openlogisticsfoundation.ecmr.api.model.areas.one.*;
+import org.openlogisticsfoundation.ecmr.api.model.areas.seven.*;
+import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.*;
+import org.openlogisticsfoundation.ecmr.api.model.areas.six.*;
 import org.openlogisticsfoundation.ecmr.api.model.areas.sixteen.CustomSpecialAgreement;
 import org.openlogisticsfoundation.ecmr.api.model.areas.sixteen.SpecialAgreementsSenderCarrier;
 import org.openlogisticsfoundation.ecmr.api.model.areas.ten.LogisticsShippingMarksCustomBarcode;
@@ -70,23 +44,15 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.ten.LogisticsShippingMar
 import org.openlogisticsfoundation.ecmr.api.model.areas.ten.MarksAndNos;
 import org.openlogisticsfoundation.ecmr.api.model.areas.thirteen.NatureOfTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.thirteen.TransportCargoIdentification;
-import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsEventActualOccurrence;
-import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTakingOverTheGoods;
-import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTakingOverTheGoodsCountry;
 import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTimeOfArrivalDate;
 import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTimeOfDepartureDate;
 import org.openlogisticsfoundation.ecmr.api.model.areas.three.TakingOverTheGoods;
+import org.openlogisticsfoundation.ecmr.api.model.areas.three.TakingOverTheGoodsPlace;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twelve.LogisticsPackageType;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twelve.MethodOfPacking;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfive.NonContractualCarrierRemarks;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfive.NonContractualPartReservedForTheCarrier;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.ConfirmedLogisticsLocationName;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.ConsigneeReservationsObservations;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.ConsigneeSignature;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.ConsigneeSignatureDate;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.ConsigneeTimeOfArrival;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.ConsigneeTimeOfDeparture;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.GoodsReceived;
+import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.*;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyone.CustomEstablishedDate;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyone.CustomEstablishedIn;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyone.Established;
@@ -94,12 +60,7 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.twentythree.CarrierSigna
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentythree.SignatureOrStampOfTheCarrier;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo.SenderSignature;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo.SignatureOrStampOfTheSender;
-import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeCity;
-import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeCountry;
-import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeInformation;
-import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeNameCompany;
-import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeNamePerson;
-import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneePostcode;
+import org.openlogisticsfoundation.ecmr.api.model.areas.two.*;
 import org.openlogisticsfoundation.ecmr.api.model.compositions.Item;
 import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
@@ -140,8 +101,12 @@ class EcmrDataTest {
         senderPostcode.setValue("sender postcode");
         final SenderCity senderCity = new SenderCity();
         senderCity.setValue("sender city");
-        final SenderCountry senderCountry = new SenderCountry();
-        senderCountry.setValue("sender country");
+        final SenderCountryCode senderCountryCode = new SenderCountryCode();
+        senderCountryCode.setValue("EX");
+        senderCountryCode.setRegion("Example region");
+        final SenderContactInformation senderContactInformation = new SenderContactInformation();
+        senderContactInformation.setEmail("sender@email.info");
+        senderContactInformation.setPhone("+49000000000000");
 
         final SenderInformation senderInformation = new SenderInformation();
         senderInformation.setSenderNameCompany(senderNameCompany);
@@ -149,7 +114,8 @@ class EcmrDataTest {
         senderInformation.setSenderStreet(senderStreet);
         senderInformation.setSenderPostcode(senderPostcode);
         senderInformation.setSenderCity(senderCity);
-        senderInformation.setSenderCountry(senderCountry);
+        senderInformation.setSenderCountryCode(senderCountryCode);
+        senderInformation.setSenderContactInformation(senderContactInformation);
 
         // area 2
         final ConsigneeNameCompany consigneeNameCompany = new ConsigneeNameCompany();
@@ -160,46 +126,44 @@ class EcmrDataTest {
         consigneePostcode.setValue("consignee postcode");
         final ConsigneeCity consigneeCity = new ConsigneeCity();
         consigneeCity.setValue("consignee city");
-        final ConsigneeCountry consigneeCountry = new ConsigneeCountry();
-        consigneeCountry.setValue("consignee country");
+        final ConsigneeCountryCode consigneeCountryCode = new ConsigneeCountryCode();
+        consigneeCountryCode.setValue("EX");
+        consigneeCountryCode.setRegion("Example region");
+        final ConsigneeStreet consigneeStreet = new ConsigneeStreet();
+        consigneeStreet.setValue("consignee street");
+        final ConsigneeContactInformation consigneeContactInformation = new ConsigneeContactInformation();
+        consigneeContactInformation.setEmail("consignee@email.info");
+        consigneeContactInformation.setPhone("+49000000000000");
 
         final ConsigneeInformation consigneeInformation = new ConsigneeInformation();
         consigneeInformation.setConsigneeNameCompany(consigneeNameCompany);
         consigneeInformation.setConsigneeNamePerson(consigneeNamePerson);
         consigneeInformation.setConsigneePostcode(consigneePostcode);
         consigneeInformation.setConsigneeCity(consigneeCity);
-        consigneeInformation.setConsigneeCountry(consigneeCountry);
+        consigneeInformation.setConsigneeCountryCode(consigneeCountryCode);
+        consigneeInformation.setConsigneeStreet(consigneeStreet);
 
         // area 3
-        final LogisticsTakingOverTheGoods logisticsTakingOverTheGoods = new LogisticsTakingOverTheGoods();
-        logisticsTakingOverTheGoods.setValue("logistics taking over the goods");
-        final LogisticsTakingOverTheGoodsCountry logisticsTakingOverTheGoodsCountry = new LogisticsTakingOverTheGoodsCountry();
-        logisticsTakingOverTheGoodsCountry.setValue("logistics taking over the goods country");
-        final LogisticsEventActualOccurrence logisticsEventActualOccurrence = new LogisticsEventActualOccurrence();
-        logisticsEventActualOccurrence.setValue(now);
+        final TakingOverTheGoodsPlace takingOverTheGoodsPlace = new TakingOverTheGoodsPlace();
+        takingOverTheGoodsPlace.setValue("logistics taking over the goods");
         final LogisticsTimeOfArrivalDate logisticsTimeOfArrivalDate = new LogisticsTimeOfArrivalDate();
         logisticsTimeOfArrivalDate.setValue(now);
         final LogisticsTimeOfDepartureDate logisticsTimeOfDepartureDate = new LogisticsTimeOfDepartureDate();
         logisticsTimeOfDepartureDate.setValue(now);
-
         final TakingOverTheGoods takingOverTheGoods = new TakingOverTheGoods();
-        takingOverTheGoods.setLogisticsTakingOverTheGoods(logisticsTakingOverTheGoods);
-        takingOverTheGoods.setLogisticsTakingOverTheGoodsCountry(logisticsTakingOverTheGoodsCountry);
-        takingOverTheGoods.setLogisticsEventActualOccurrence(logisticsEventActualOccurrence);
+        takingOverTheGoods.setTakingOverTheGoodsPlace(takingOverTheGoodsPlace);
+
         takingOverTheGoods.setLogisticsTimeOfArrivalDate(logisticsTimeOfArrivalDate);
         takingOverTheGoods.setLogisticsTimeOfDepartureDate(logisticsTimeOfDepartureDate);
 
         // area 4
-        final LogisticsLocationName logisticsLocationName = new LogisticsLocationName();
-        logisticsLocationName.setValue("logistics location name");
-        final LogisticsCountry logisticsCountry = new LogisticsCountry();
-        logisticsCountry.setValue("logistics country");
+        final LogisticsLocationCity logisticsLocationCity = new LogisticsLocationCity();
+        logisticsLocationCity.setValue("logistics location name");
         final LogisticsLocationOpeningHours logisticsLocationOpeningHours = new LogisticsLocationOpeningHours();
         logisticsLocationOpeningHours.setValue("logistics location opening hours");
 
         final DeliveryOfTheGoods deliveryOfTheGoods = new DeliveryOfTheGoods();
-        deliveryOfTheGoods.setLogisticsLocationName(logisticsLocationName);
-        deliveryOfTheGoods.setLogisticsCountry(logisticsCountry);
+        deliveryOfTheGoods.setLogisticsLocationCity(logisticsLocationCity);
         deliveryOfTheGoods.setLogisticsLocationOpeningHours(logisticsLocationOpeningHours);
 
         // area 5
@@ -222,8 +186,12 @@ class EcmrDataTest {
         carrierCity.setValue("Carrier City");
         final CarrierLicensePlate carrierLicensePlate = new CarrierLicensePlate();
         carrierLicensePlate.setValue("Carrier License Plate");
-        final CarrierCountry carrierCountry = new CarrierCountry();
-        carrierCountry.setValue("Carrier Country");
+        final CarrierCountryCode carrierCountryCode = new CarrierCountryCode();
+        carrierCountryCode.setValue("EX");
+        carrierCountryCode.setRegion("Example region");
+        final CarrierContactInformation carrierContactInformation = new CarrierContactInformation();
+        carrierContactInformation.setEmail("carrier@email.info");
+        carrierContactInformation.setPhone("+49000000000000");
 
         final CarrierInformation carrierInformation = new CarrierInformation();
         carrierInformation.setCarrierName(carrierName);
@@ -232,13 +200,15 @@ class EcmrDataTest {
         carrierInformation.setCarrierStreetName(carrierStreetName);
         carrierInformation.setCarrierCity(carrierCity);
         carrierInformation.setCarrierLicensePlate(carrierLicensePlate);
-        carrierInformation.setCarrierCountry(carrierCountry);
+        carrierInformation.setCarrierCountryCode(carrierCountryCode);
+        carrierInformation.setCarrierContactInformation(carrierContactInformation);
 
         // area 7
         final SuccessiveCarrierCity successiveCarrierCity = new SuccessiveCarrierCity();
         successiveCarrierCity.setValue("successive carrier city");
-        final SuccessiveCarrierCountry successiveCarrierCountry = new SuccessiveCarrierCountry();
-        successiveCarrierCountry.setValue("successive carrier country");
+        final SuccessiveCarrierCountryCode successiveCarrierCountryCode = new SuccessiveCarrierCountryCode();
+        successiveCarrierCountryCode.setValue("EX");
+        successiveCarrierCountryCode.setRegion("Example region");
         final SuccessiveCarrierName successiveCarrierName = new SuccessiveCarrierName();
         successiveCarrierName.setValue("successive carrier name");
         final SuccessiveCarrierPersonName successiveCarrierPersonName = new SuccessiveCarrierPersonName();
@@ -251,16 +221,21 @@ class EcmrDataTest {
         successiveCarrierSignatureDate.setValue(now);
         final SuccessiveCarrierStreetName successiveCarrierStreetName = new SuccessiveCarrierStreetName();
         successiveCarrierStreetName.setValue("successive carrier street name");
+        final SuccessiveCarrierContactInformation successiveCarrierContactInformation = new SuccessiveCarrierContactInformation();
+        successiveCarrierContactInformation.setEmail("successiveCarrier@email" +
+            ".info");
+        successiveCarrierContactInformation.setPhone("+49000000000000");
 
         final SuccessiveCarriers successiveCarriers = new SuccessiveCarriers();
         successiveCarriers.setSuccessiveCarrierCity(successiveCarrierCity);
-        successiveCarriers.setSuccessiveCarrierCountry(successiveCarrierCountry);
+        successiveCarriers.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
         successiveCarriers.setSuccessiveCarrierName(successiveCarrierName);
         successiveCarriers.setSuccessiveCarrierPersonName(successiveCarrierPersonName);
         successiveCarriers.setSuccessiveCarrierPostcode(successiveCarrierPostcode);
         successiveCarriers.setSuccessiveCarrierSignature(successiveCarrierSignature);
         successiveCarriers.setSuccessiveCarrierSignatureDate(successiveCarrierSignatureDate);
         successiveCarriers.setSuccessiveCarrierStreetName(successiveCarrierStreetName);
+        successiveCarriers.setSuccessiveCarrierContactInformation(successiveCarrierContactInformation);
 
         // area 8
         final CarrierReservationsObservations carrierReservationsObservations = new CarrierReservationsObservations();

@@ -1,0 +1,75 @@
+# eCMR data model Versions:
+
+0.2.0 (2024-05-23)
+---------------------------
+Changes based on first working group <i>Electronic Transport Documents</i> feedback
+
+* General Changes:
+    * In the data model, all fields are optional --> only eCMR ID is mandatory
+    * Background: Before signing, you must check whether certain fields are filled in or not. This is implemented in the
+      eCMR service and not part of the data model.
+* AREA Changes:
+    * ONE
+        - Replace SenderCountry with SenderCountryCode. Value has 2 chars. Always capitalised.
+            - Add additional field: region (Datatype: String, Value Range 2-60 chars)
+        - SenderPostcode: Spaces, letters and hyphen must be possible.
+        - SenderStreet: Set value range to 2-255
+        - Add new field: carrierContactInformation with
+            - email (string 255)
+            - phone (string, only numbers, leading 0)
+    * TWO
+        - Replace ConsigneeCountry with ConsigneeCountryCode. Value has 2 chars. Always capitalised.
+            - Add additional field: region (Datatype: String, Value Range 2-60 chars)
+        - ConsigneePostcode: Set value range to 2 - 17.
+        - Add ConsigneeStreet
+        - Add new field: consigneeContactInformation with
+            - email (string 255)
+            - phone (string, only numbers, leading 0)
+    * THREE
+        - Remove LogisticsEventActualOccurrence
+        - Rename LogisticsTakingOverTheGoods to TakingOverTheGoodsPlace
+        - Remove LogisticsTakingOverTheGoodsCountry
+    * FOUR
+        - Remove LogisticsCountry
+        - Rename LogisticsLocationName to LogisticsLocationCity
+        - LogisticsLocationOpeningHours set value range to 2-255 chars.
+    * FIVE
+        - TransportInstructionsDescription set value to 2-512 chars.
+    * SIX
+        - Replace CarrierCountry with CarrierCountryCode. Value has 2 chars. Always capitalised.
+            - Add additional field: region (Datatype: String, Value Range 2-60 chars)
+        - CarrierPostalcode: Spaces, letters and hyphen must be possible.
+        - Set ConsigneeStreet value range to 2-255
+        - Set LicensePLate value range to 2-15
+        - Add new field: carrierContactInformation with
+            - email (string 255)
+            - phone (string, only numbers, leading 0)
+
+    - SEVEN
+        - Replace SuccessiveCarrierCountry with SuccessiveCarrierCountryCode . Value has 2 chars. Always capitalised.
+            - Add additional field: region (Datatype: String, Value Range 2-60 chars)
+        - Add new field: successiveCarrierContactInformation with
+            - email (string 255)
+            - phone (string, only numbers, leading 0)
+    - ELEVEN
+        - LogisticsPackageItemQuantity set value range to 0-4
+    - FOURTEEN
+        - SupplyChainConsignmentItemGrossWeight set value range to 1-99999
+    - FIVETEEN
+        - SupplyChainConsignmentItemGrossVolume change datatype to float
+        - SupplyChainConsignmentItemGrossVolume set value range from 1 - 9999
+    - SIXTEEN
+        - Special Agreement set value range to 2-255
+    - SEVENTEEN
+        - CustomChargeCarriage set value range to 1-99999
+        - CustomChargeSupplementary set value range to 1-99999
+        - CustomChargeCustomsDuties set value range to 1-99999
+        - CustomChargeOther set value range to 1-99999
+    - NINETEEN
+        - CustomCashOnDelivery set value range to 1-999999
+    - TWENTYSIX
+        - ReferenceIdentificationNumber set value range to 1-35
+
+0.1.0-SNAPSHOT (2024-05-03)
+---------------------------
+Initial Release

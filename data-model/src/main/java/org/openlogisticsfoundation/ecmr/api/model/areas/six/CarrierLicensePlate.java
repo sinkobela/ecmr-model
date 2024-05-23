@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 @Data
 public class CarrierLicensePlate {
@@ -25,9 +23,9 @@ public class CarrierLicensePlate {
     /**
      * The license plate of the carrier.
      * <p>
-     * The data type is string, with a minimum length of 2 characters and a maximum length of 9 characters.
+     * The data type is string, with a minimum length of 2 characters and a maximum length of 15 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 9)
+
+    @Size(min = 2, max = 15)
     private String value;
 }

@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.seven;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Successive Carrier Street Name. This is based on the TDED 3042 definition and is defined in
@@ -34,7 +32,7 @@ public class SuccessiveCarrierStreetName {
      * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 256 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 60)
     private String value;
 }

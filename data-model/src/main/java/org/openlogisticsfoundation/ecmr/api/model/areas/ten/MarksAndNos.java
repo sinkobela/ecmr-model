@@ -8,9 +8,7 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.ten;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Consignor;
 
 /**
  * eCMR area 10.
@@ -18,11 +16,9 @@ import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Con
 @Data
 public class MarksAndNos {
 
-    @NotNull(groups = {Consignor.class})
     @Valid
     private LogisticsShippingMarksMarking logisticsShippingMarksMarking;
 
-    @NotNull(groups = {Consignor.class})
     @Valid
     private LogisticsShippingMarksCustomBarcode logisticsShippingMarksCustomBarcode;
 }

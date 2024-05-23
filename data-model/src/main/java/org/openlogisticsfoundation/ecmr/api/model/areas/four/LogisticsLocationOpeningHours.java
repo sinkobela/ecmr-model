@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.four;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 @Data
 public class LogisticsLocationOpeningHours {
@@ -25,9 +23,9 @@ public class LogisticsLocationOpeningHours {
     /**
      * The opening hours of the logistics location.
      * <p>
-     * The data type is string, with a minimum length of 2 characters and a maximum length of 12 characters.
+     * The data type is string, with a minimum length of 2 characters and a maximum length of 255 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 12)
+
+    @Size(min = 2, max = 255)
     private String value;
 }

@@ -20,7 +20,7 @@ public class SuccessiveCarriers {
     private SuccessiveCarrierCity successiveCarrierCity;
 
     @Valid
-    private SuccessiveCarrierCountry successiveCarrierCountry;
+    private SuccessiveCarrierCountryCode successiveCarrierCountryCode;
 
     @Valid
     private SuccessiveCarrierName successiveCarrierName;
@@ -39,4 +39,7 @@ public class SuccessiveCarriers {
 
     @Valid
     private SuccessiveCarrierStreetName successiveCarrierStreetName;
+
+    @Valid
+    private SuccessiveCarrierContactInformation successiveCarrierContactInformation;
 }

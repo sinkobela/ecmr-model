@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentysix;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * eCMR area 26.
@@ -28,9 +26,9 @@ public class ReferenceIdentificationNumber {
     /**
      * The value of the reference identification number.
      * <p>
-     * The data type is string, with a minimum length of 2 characters and a maximum length of 26 characters.
+     * The data type is string, with a minimum length of 1 character and a maximum length of 35 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 26)
+
+    @Size(min = 1, max = 35)
     private String value;
 }

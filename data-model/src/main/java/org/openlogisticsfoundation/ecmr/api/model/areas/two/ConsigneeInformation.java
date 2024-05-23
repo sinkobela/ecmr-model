@@ -29,5 +29,11 @@ public class ConsigneeInformation {
     private ConsigneeCity consigneeCity;
 
     @Valid
-    private ConsigneeCountry consigneeCountry;
+    private ConsigneeCountryCode consigneeCountryCode;
+
+    @Valid
+    private ConsigneeStreet consigneeStreet;
+
+    @Valid
+    private ConsigneeContactInformation consigneeContactInformation;
 }

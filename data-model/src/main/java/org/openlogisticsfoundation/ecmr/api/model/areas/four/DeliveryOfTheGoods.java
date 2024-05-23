@@ -8,9 +8,7 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.four;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Dispatcher;
 
 /**
  * eCMR area 4.
@@ -18,14 +16,9 @@ import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Dis
 @Data
 public class DeliveryOfTheGoods {
 
-    @NotNull(groups = {Dispatcher.class})
     @Valid
-    private LogisticsLocationName logisticsLocationName;
+    private LogisticsLocationCity logisticsLocationCity;
 
-    @Valid
-    private LogisticsCountry logisticsCountry;
-
-    @NotNull(groups = {Dispatcher.class})
     @Valid
     private LogisticsLocationOpeningHours logisticsLocationOpeningHours;
 }

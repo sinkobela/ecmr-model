@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Carrier City. This is based on the TDED 3164 definition and is defined in
@@ -34,7 +32,7 @@ public class CarrierCity {
      * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 60)
     private String value;
 }

@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.eigthteen;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 @Data
 public class CustomParticulars {
@@ -28,7 +26,7 @@ public class CustomParticulars {
      * The value must not be null.
      * The value must be between 2 and 512 characters long.
      */
-    @NotNull
+
     @Size(min = 2, max = 512)
     private String value;
 }

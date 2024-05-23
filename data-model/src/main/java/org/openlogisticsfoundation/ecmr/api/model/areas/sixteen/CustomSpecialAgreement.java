@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.sixteen;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Custom Special Agreement.
@@ -30,9 +28,9 @@ public class CustomSpecialAgreement {
     /**
      * The value of the custom special agreement.
      * <p>
-     * The data type is string, with a minimum length of 2 characters and a maximum length of 70 characters.
+     * The data type is string, with a minimum length of 2 characters and a maximum length of 255 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 70)
+
+    @Size(min = 2, max = 255)
     private String value;
 }

@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 @Data
 public class ConfirmedLogisticsLocationName {
@@ -27,7 +25,7 @@ public class ConfirmedLogisticsLocationName {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 60)
     private String value;
 }

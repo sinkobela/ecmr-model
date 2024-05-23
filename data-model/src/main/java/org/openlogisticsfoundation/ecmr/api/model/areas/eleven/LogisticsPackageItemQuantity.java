@@ -7,11 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.eleven;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.Data;
 
 /**
  * This class defines the Logistics Package Item Quantity. This is based on the TDED 7224 definition and is defined in
@@ -29,12 +28,12 @@ public class LogisticsPackageItemQuantity {
     /**
      * The quantity of the logistics package item.
      * <p>
-     * The data type is Integer, with a minimum value of 0 and a maximum value of 100,000,000.
+     * The data type is Integer, with a minimum value of 0 and a maximum value of 4.
      * <p>
-     * The maximum length of 100,000,000 characters is Non-conformance to UN/CEFACT Standard,
-     * which allows a maximum length of 8 characters.
+     * The maximum length of 4 integers is Non-conformance to UN/CEFACT Standard,
+     * which allows a maximum length of 8 integers.
      */
     @Min(0)
-    @Max(100_000_000)
+    @Max(4)
     private Integer value;
 }

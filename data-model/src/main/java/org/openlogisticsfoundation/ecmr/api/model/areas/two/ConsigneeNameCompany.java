@@ -8,7 +8,6 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.two;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 /**
@@ -28,6 +27,6 @@ public class ConsigneeNameCompany {
      * <p>
      * It is a string with a maximum length of 255 characters.
      */
-    @NotNull
+
     private String value;
 }

@@ -8,7 +8,6 @@
 package org.openlogisticsfoundation.ecmr.api.model;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eight.CarriersReservationsAndObservationsOnTakingOverTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eigthteen.OtherUsefulParticulars;
@@ -37,32 +36,32 @@ import java.util.List;
 public class EcmrConsignment {
 
     // area 1
-    @NotNull
+
     @Valid
     private SenderInformation senderInformation;
 
     // area 2
-    @NotNull
+
     @Valid
     private ConsigneeInformation consigneeInformation;
 
     // area 3
-    @NotNull
+
     @Valid
     private TakingOverTheGoods takingOverTheGoods;
 
     // area 4
-    @NotNull
+
     @Valid
     private DeliveryOfTheGoods deliveryOfTheGoods;
 
     // area 5
-    @NotNull
+
     @Valid
     private SendersInstructions sendersInstructions;
 
     // area 6
-    @NotNull
+
     @Valid
     private CarrierInformation carrierInformation;
 
@@ -71,66 +70,66 @@ public class EcmrConsignment {
     private SuccessiveCarriers successiveCarriers;
 
     // area 8
-    @NotNull
+
     @Valid
     private CarriersReservationsAndObservationsOnTakingOverTheGoods carriersReservationsAndObservationsOnTakingOverTheGoods;
 
     // area 9
-    @NotNull
+
     @Valid
     private DocumentsHandedToCarrier documentsHandedToCarrier;
 
-    @NotNull
+
     @Valid
     private List<Item> itemList;
 
     // area 16
-    @NotNull
+
     @Valid
     private SpecialAgreementsSenderCarrier specialAgreementsSenderCarrier;
 
     // area 17
-    @NotNull
+
     @Valid
     private ToBePaidBy toBePaidBy;
 
     // area 18
-    @NotNull
+
     @Valid
     private OtherUsefulParticulars otherUsefulParticulars;
 
     // area 19
-    @NotNull
+
     @Valid
     private CashOnDelivery cashOnDelivery;
 
     // area 21
-    @NotNull
+
     @Valid
     private Established established;
 
     // area 22
-    @NotNull
+
     @Valid
     private SignatureOrStampOfTheSender signatureOrStampOfTheSender;
 
     // area 23
-    @NotNull
+
     @Valid
     private SignatureOrStampOfTheCarrier signatureOrStampOfTheCarrier;
 
     // area 24
-    @NotNull
+
     @Valid
     private GoodsReceived goodsReceived;
 
     // area 25
-    @NotNull
+
     @Valid
     private NonContractualPartReservedForTheCarrier nonContractualPartReservedForTheCarrier;
 
     // area 26
-    @NotNull
+
     @Valid
     private ReferenceIdentificationNumber referenceIdentificationNumber;
 }

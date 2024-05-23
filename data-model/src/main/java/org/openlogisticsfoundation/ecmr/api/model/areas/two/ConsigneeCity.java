@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.two;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class represents the Consignee City. It is based on the TDED 3164 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004603_UN01004544.
@@ -33,7 +31,7 @@ public class ConsigneeCity {
      * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 60)
     private String value;
 }

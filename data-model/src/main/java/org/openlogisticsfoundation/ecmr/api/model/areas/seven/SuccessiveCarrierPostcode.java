@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.seven;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Successive Carrier Postcode. This is based on the TDED 3251 definition and is defined in
@@ -31,7 +29,7 @@ public class SuccessiveCarrierPostcode {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 17 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 17)
     private String value;
 }

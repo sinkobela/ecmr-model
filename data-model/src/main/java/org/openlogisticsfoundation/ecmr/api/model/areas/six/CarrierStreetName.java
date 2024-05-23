@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Carrier Street Name. This is based on the TDED 3024 definition and is defined in
@@ -31,10 +29,10 @@ public class CarrierStreetName {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
      * <p>
-     * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
+     * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 256 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 60)
+
+    @Size(min = 2, max = 255)
     private String value;
 }

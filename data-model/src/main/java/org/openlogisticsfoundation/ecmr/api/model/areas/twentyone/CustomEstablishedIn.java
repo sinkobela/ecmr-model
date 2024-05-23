@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentyone;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 @Data
 public class CustomEstablishedIn {
@@ -26,7 +24,7 @@ public class CustomEstablishedIn {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 30 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 30)
     private String value;
 }

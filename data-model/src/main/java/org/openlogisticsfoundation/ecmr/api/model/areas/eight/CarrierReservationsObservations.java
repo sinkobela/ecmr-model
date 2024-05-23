@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.eight;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Carrier Reservations Observations. This is based on the TDED 4440 definition and is defined in
@@ -34,7 +32,7 @@ public class CarrierReservationsObservations {
      * The maximum length of 512 characters is conformance to UN/CEFACT Standard,
      * which allows a maximum length of 512 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 512)
     private String value;
 }

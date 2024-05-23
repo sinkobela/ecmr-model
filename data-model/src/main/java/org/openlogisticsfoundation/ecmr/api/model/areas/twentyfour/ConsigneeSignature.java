@@ -7,12 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
-
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 @Data
 public class ConsigneeSignature {
@@ -28,7 +26,7 @@ public class ConsigneeSignature {
      * <p>
      * The data type is Signature, representing the signature information.
      */
-    @NotNull
+
     @Size(min = 2, max = 1000)
     private Signature value;
 }

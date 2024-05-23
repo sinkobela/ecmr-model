@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.ten;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Logistics Shipping Marks Custom Barcode. This is based on the TDED 7402 definition and is defined in
@@ -33,7 +31,7 @@ public class LogisticsShippingMarksCustomBarcode {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 35 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 35)
     private String value;
 }

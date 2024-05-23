@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.two;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class represents the Consignee Postcode. It is based on the TDED 3251 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004603_UN01004535.
@@ -30,10 +28,10 @@ public class ConsigneePostcode {
      * <p>
      * It is a string with a minimum length of 2 characters and a maximum length of 60 characters.
      * <p>
-     * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
+     * The maximum length of 17 characters is conformance to UN/CEFACT Standard,
      * which allows a maximum length of 17 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 60)
+
+    @Size(min = 2, max = 17)
     private String value;
 }

@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.five;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Transport Instructions Description. This is based on the TDED 4400 definition and is defined in
@@ -29,9 +27,12 @@ public class TransportInstructionsDescription {
     /**
      * The description of the transport instructions.
      * <p>
-     * The data type is string, with a minimum length of 2 characters and a maximum length of 35 characters.
+     * The data type is string, with a minimum length of 2 characters and a maximum length of 512 characters.
+     * <p>
+     * The maximum length of 512 characters is Non-conformance to UN/CEFACT Standard,
+     * which allows a maximum length of 35 characters.
      */
-    @NotNull
-    @Size(min = 2, max = 35)
+
+    @Size(min = 2, max = 512)
     private String value;
 }

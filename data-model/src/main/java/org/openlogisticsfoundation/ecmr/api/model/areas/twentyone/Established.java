@@ -8,9 +8,7 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentyone;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Carrier;
 
 /**
  * eCMR area 21.
@@ -18,11 +16,9 @@ import org.openlogisticsfoundation.ecmr.api.model.validation.mandatoryfields.Car
 @Data
 public class Established {
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CustomEstablishedDate customEstablishedDate;
 
-    @NotNull(groups = {Carrier.class})
     @Valid
     private CustomEstablishedIn customEstablishedIn;
 }

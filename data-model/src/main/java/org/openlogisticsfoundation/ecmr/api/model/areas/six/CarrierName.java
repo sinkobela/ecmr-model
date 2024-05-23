@@ -8,7 +8,6 @@
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 /**
@@ -32,6 +31,6 @@ public class CarrierName {
      * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 255 characters.
      */
-    @NotNull
+
     private String value;
 }

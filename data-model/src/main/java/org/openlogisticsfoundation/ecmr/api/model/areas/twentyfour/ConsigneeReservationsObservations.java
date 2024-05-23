@@ -7,11 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
-import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * This class defines the Consignee Reservations Observations. This is based on the TDED 4440 definition and is defined in
@@ -31,7 +29,7 @@ public class ConsigneeReservationsObservations {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 512 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 512)
     private String value;
 }

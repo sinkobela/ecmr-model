@@ -7,11 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.fifteen;
 
-import com.fasterxml.jackson.annotation.*;
-import lombok.Data;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.Data;
 
 /**
  * This class defines the Supply Chain Consignment Item Gross Volume. This is based on the TDED 6322 definition and is defined in
@@ -29,13 +28,14 @@ public class SupplyChainConsignmentItemGrossVolume {
     /**
      * The gross volume of the supply chain consignment item.
      * <p>
-     * The data type is Integer, with a minimum value of 0 and a maximum value of 100,000,000.
+     * The data type is float, with a minimum value of 1 and a maximum value of
+     * 9999.
      * <p>
-     * The maximum length of 100,000,000 characters is Non-conformance to UN/CEFACT Standard,
-     * which allows a maximum length of 9 characters.
+     * The maximum length of 9,999 is Non-conformance to UN/CEFACT
+     * Standard,
+     * which allows a maximum length of numbers up to 9,999 characters.
      */
-    @Min(0)
-    @Max(100_000_000)
-    // TODO: integer or double
-    private Integer value;
+    @Min(1)
+    @Max(9_999)
+    private float value;
 }

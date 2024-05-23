@@ -139,7 +139,7 @@ _This class may be adapted in the course of the changeover to seals in accordanc
 |senderStreet|<<SenderStreet>>|-|no*|1:1
 |senderPostcode|<<SenderPostcode>>|-|no*|1:1
 |senderCity|<<SenderCity>>|-|no*|1:1
-|senderCountry|<<SenderCountry>>|-|no*|1:1
+|senderCountryCode|<<SenderCountryCode>>|-|no*|1:1
 |===
 
 *only for specific roles, i.e. every role except Dispatcher (this is not shown here).
@@ -160,7 +160,7 @@ This is based on the TDED 3164 definition and is defined in TDED Standard (UN/CE
 
 {nbsp}
 
-==== SenderCountry
+==== SenderCountryCode
 
 This class defines the Sender Country.
 This is based on the TDED 3206 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
@@ -169,7 +169,8 @@ This is based on the TDED 3206 definition and is defined in TDED Standard (UN/CE
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|String|2 - 60 chars.|no|- |The country of the sender. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value|String|2 - 2 chars.|no|- |The code of the sender country based on ISO 3166-1.|The maximum length of 2 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|region|String|2 - 60 chars.|no|- |The region or state of the sender.|The Variable is Non-conformance to UN/CEFACT Standard and is a custom change
 |===
 
 {nbsp}
@@ -225,7 +226,22 @@ This is based on the TDED 3042 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|String|2 - 60 chars.|no|- |The name, expressed as text, of this street. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value|String|2 - 255 chars.|no|- |The name, expressed as text, of this street. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 256 characters.
+|===
+
+{nbsp}
+
+==== SenderContactInformation
+
+This class defines the Contact Information for the Sender Person.
+The email and phone fields are essential for communication purposes in logistics operations.
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|email|String|maximum 255 chars.|no|- |The email address of the sender. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
+|phone|String|maximum 15 chars.|no|- |The phone number, expressed as text, of the sender, adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
 |===
 // 'One' end
 
@@ -244,7 +260,8 @@ This is based on the TDED 3042 definition and is defined in the TDED Standard (U
 |consigneeNamePerson |<<ConsigneeNamePerson>> | |yes |1:1
 |consigneePostcode |<<ConsigneePostcode>> | |no* |1:1
 |consigneeCity |<<ConsigneeCity>> | |no* |1:1
-|consigneeCountry |<<ConsigneeCountry>> | |no* |1:1
+|consigneeCountry |<<ConsigneeCountryCode>> | |no* |1:1
+|consigneeStreet |<<ConsigneeStreet>> | |no* |1:1
 |===
 
 *only for specific roles, i.e. every role except Dispatcher (this is not shown here).
@@ -263,7 +280,7 @@ It is based on the TDED 3164 definition and is defined in the TDED Standard (UN/
 
 {nbsp}
 
-==== ConsigneeCountry
+==== ConsigneeCountryCode
 
 This class represents the Consignee Country.
 This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004603_UN01004547.
@@ -272,7 +289,8 @@ This is based on the TDED 3206 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value |String |2 - 60 chars. |no |- |The value of the consignee country. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value |String |2 - 2 chars. |no |- |The code of the consignee country based on ISO 3166-1. |The maximum length of 2 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|region|String|2 - 60 chars.|no|- |The region or state of the consignee.|The Variable is Non-conformance to UN/CEFACT Standard and is a custom change
 |===
 
 {nbsp}
@@ -314,7 +332,36 @@ It is based on the TDED 3251 definition and is defined in the TDED Standard (UN/
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value |String |2 - 60 chars. |no |- |The value of the consignees' postcode. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value |String |2 - 17 chars. |no |- |The value of the consignees' postcode. |UN/CEFACT conform
+|===
+
+{nbsp}
+
+==== ConsigneeStreet
+
+This class defines the Consignee Street.
+This is based on the TDED 3042 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004603_UN01004543.
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|value|String|2 - 255 chars.|no|- |The name, expressed as text, of this street. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 256 characters.
+|===
+
+{nbsp}
+
+==== ConsigneeContactInformation
+
+This class defines the Contact Information for the Consignee Person.
+The email and phone fields are essential for communication purposes in logistics operations.
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|email|String|maximum 255 chars.|no|- |The email address of the consignee. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
+|phone|String|maximum 15 chars.|no|- |The phone number, expressed as text, of the consignee, adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
 |===
 // 'Two' end
 
@@ -329,9 +376,7 @@ It is based on the TDED 3251 definition and is defined in the TDED Standard (UN/
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card.
 
-|logisticsTakingOverTheGoods |<<LogisticsTakingOverTheGoods>> |- |yes* |1:1
-|logisticsTakingOverTheGoodsCountry |<<LogisticsTakingOverTheGoodsCountry>> |- |no |1:1
-|logisticsEventActualOccurrence |<<LogisticsEventActualOccurrence>> |- |no |1:1
+|takingOverTheGoodsPlace |<<TakingOverTheGoodsPlace>> |- |yes* |1:1
 |logisticsTimeOfArrivalDate |<<LogisticsTimeOfArrivalDate>> |- |no |1:1
 |logisticsTimeOfDepartureDate |<<LogisticsTimeOfDepartureDate>> |- |no |1:1
 |===
@@ -340,22 +385,7 @@ It is based on the TDED 3251 definition and is defined in the TDED Standard (UN/
 
 {nbsp}
 
-==== LogisticsEventActualOccurrence
-
-This class defines the Logistics Event Actual Occurrence.
-This is based on the TDED 2193 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004254_UN01004796.
-This field uses the ISO 8601 standard for date and time-related data.
-
-[cols="2,2,1,1,1,2,2"]
-|===
-|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
-
-|value |Instant |<<Defaults Values, default range>>|no |- |The value of the actual occurrence of the logistics event. |UN/CEFACT conform
-|===
-
-{nbsp}
-
-==== LogisticsTakingOverTheGoods
+==== TakingOverTheGoodsPlace
 
 This class defines the Logistics Taking Over The Goods.
 This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004235_UN01003681.
@@ -365,20 +395,6 @@ This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CE
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |value |String |2 - 60 chars. |no |- |The value of taking over the goods. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|===
-
-{nbsp}
-
-==== LogisticsTakingOverTheGoodsCountry
-
-This class defines the Logistics Taking Over The Goods Country.
-This is based on the TDED 3206 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004603_UN01004547.
-
-[cols="2,2,1,1,1,2,2"]
-|===
-|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
-
-|value |String |2 - 35 chars. |no |- |The country value for taking over the goods. |UN/CEFACT conform
 |===
 
 {nbsp}
@@ -420,28 +436,16 @@ This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card.
 
-|logisticsLocationName|<<LogisticsLocationName>>|-|yes*|1:1
+|logisticsLocationCity|<<LogisticsLocationCity>>|-|yes*|1:1
+|logisticsLocationOpeningHours|<<LogisticsLocationOpeningHours>>|-|yes*|1:1
+
 |===
 
 *Yes, only for specific roles, i.e. every role except Dispatcher (this is not shown here).
 
 {nbsp}
 
-==== LogisticsCountry
-
-This class defines the Logistics Country.
-This is based on the TDED 3206 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004603_UN01004547.
-
-[cols="2,2,1,1,1,2,2"]
-|===
-|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
-
-|value|String|2 - 35 chars.|no|- |The country of the logistics. |UN/CEFACT conform
-|===
-
-{nbsp}
-
-==== LogisticsLocationName
+==== LogisticsLocationCity
 
 This class defines the Logistics Location Name.
 This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004237_UN01003681.
@@ -461,7 +465,7 @@ This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CE
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|String|2 - 12 chars.|no|- |- |CUSTOM field / not UN/CEFACT connected
+|value|String|2 - 255 chars.|no|- |- |CUSTOM field / not UN/CEFACT connected
 |===
 // 'Four' end
 
@@ -490,7 +494,7 @@ This is based on the TDED 4400 definition and is defined in TDED Standard (UN/CE
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|String|2 - 35 chars.|no|- |The description of the transport instructions. |UN/CEFACT conform
+|value|String|2 - 255 chars.|no|- |The description of the transport instructions. | The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,which allows a maximum length of 35 characters.
 |===
 // 'Five' end
 
@@ -510,7 +514,7 @@ This is based on the TDED 4400 definition and is defined in TDED Standard (UN/CE
 |carrierStreetName |<<CarrierStreetName>> |- |no |1:1
 |carrierPostcode |<<CarrierPostcode>> |- |no |1:1
 |carrierCity |<<CarrierCity>> |- |no |1:1
-|carrierCountry |<<CarrierCountry>> |- |no |1:1
+|carrierCountryCode |<<CarrierCountryCode>> |- |no |1:1
 |carrierLicensePlate |<<CarrierLicensePlate>> |- |no |1:1
 |===
 
@@ -530,7 +534,7 @@ This is based on the TDED 3164 definition and is defined in the TDED Standard (U
 
 {nbsp}
 
-==== CarrierCountry
+==== CarrierCountryCode
 
 This class defines the Carrier Country.
 This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004214_UN01004603_UN01004547.
@@ -539,7 +543,8 @@ This is based on the TDED 3206 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value |String |2 - 60 chars. |no |- |The country, expressed as text, of this carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value |String |2 - 2 chars. |no |- |The code of the carrier country based on ISO 3166-1. |The maximum length of 2 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|region|String|2 - 60 chars.|no|- |The region or state of the carrier.|The Variable is Non-conformance to UN/CEFACT Standard and is a custom change
 |===
 
 {nbsp}
@@ -550,7 +555,7 @@ This is based on the TDED 3206 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value |String |2 - 9 chars. |no |- |- |CUSTOM field / not UN/CEFACT connected
+|value |String |2 - 15 chars. |no |- |- |CUSTOM field / not UN/CEFACT connected
 |===
 
 {nbsp}
@@ -606,7 +611,22 @@ This is based on the TDED 3412 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value |String |2 - 60 chars. |no |- |The street name, expressed as text, of this carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value |String |2 - 255 chars. |no |- |The street name, expressed as text, of this carrier. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|===
+
+{nbsp}
+
+==== CarrierContactInformation
+
+This class defines the Contact Information for the Carrier Person.
+The email and phone fields are essential for communication purposes in logistics operations.
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|email|String|maximum 255 chars.|no|- |The email address of the carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
+|phone|String|maximum 15 chars.|no|- |The phone number, expressed as text, of the carrier,adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
 |===
 // 'Six' end
 
@@ -622,7 +642,7 @@ This is based on the TDED 3412 definition and is defined in the TDED Standard (U
 |*Name* |Datatype |Value Range |Null./Opt.  |Card.
 
 |successiveCarrierCity|<<SuccessiveCarrierCity>>|-|no|1:1
-|successiveCarrierCountry|<<SuccessiveCarrierCountry>>|-|no|1:1
+|successiveCarrierCountry|<<SuccessiveCarrierCountryCode>>|-|no|1:1
 |successiveCarrierName|<<SuccessiveCarrierName>>|-|no|1:1
 |successiveCarrierPersonName|<<SuccessiveCarrierPersonName>>|-|no|1:1
 |successiveCarrierPostcode|<<SuccessiveCarrierPostcode>>|-|no|1:1
@@ -647,7 +667,7 @@ This is based on the TDED 3164 definition and is defined in the TDED Standard (U
 
 {nbsp}
 
-==== SuccessiveCarrierCountry
+==== SuccessiveCarrierCountryCode
 
 This class defines the Successive Carrier Country.
 This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004603_UN01004547.
@@ -656,7 +676,8 @@ This is based on the TDED 3206 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|String|2 - 60 chars.|no|- |The country, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value|String|2 - 60 chars.|no|- |The code of the successive carrier country based on ISO 3166-1. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|region|String|2 - 60 chars.|no|- |The region or state of the successive carrier.|The Variable is Non-conformance to UN/CEFACT Standard and is a custom change
 |===
 
 {nbsp}
@@ -747,6 +768,21 @@ This is based on the TDED 2193 definition and is defined in the TDED Standard (U
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |value |<<Signature>> |2 - 1000 |no |- |- |CUSTOM field / not UN/CEFACT connected
+|===
+
+{nbsp}
+
+==== SenderContactInformation
+
+This class defines the Contact Information for the Successive Carrier Person.
+The email and phone fields are essential for communication purposes in logistics operations.
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|email|String|maximum 255 chars.|no|- |The email address of the successive carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
+|phone|String|maximum 15 chars.|no|- |The phone number, expressed as text, of the successive carrier, adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
 |===
 // 'Seven' end
 
@@ -896,7 +932,7 @@ This is based on the TDED 7224 definition and is defined in TDED Standard (UN/CE
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The quantity of the logistics package item. |UN/CEFACT conform
+|value|Integer|0 - 4|no|- |The quantity of the logistics package item. |The maximum length of 4 integers is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 8 integers.
 |===
 // 'Eleven' end
 
@@ -989,7 +1025,7 @@ This is based on the TDED 6292 definition and is defined in TDED Standard (UN/CE
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The gross weight of the supply chain consignment item. |UN/CEFACT conform
+|value|Integer|1 - 99 999|no|- |The gross weight of the supply chain consignment item. |UN/CEFACT conform
 |===
 // 'Fourteen' end
 
@@ -1012,13 +1048,14 @@ This is based on the TDED 6292 definition and is defined in TDED Standard (UN/CE
 ==== SupplyChainConsignmentItemGrossVolume
 
 This class defines the Supply Chain Consignment Item Gross Volume.
+The value has the datatype float.
 This is based on the TDED 6322 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004258_UN01004124.
 
 [cols="2,2,1,1,1,2,2"]
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The gross volume of the supply chain consignment item. |UN/CEFACT conform
+|value|float|1 - 9 999|no|- |The gross volume of the supply chain consignment item. |UN/CEFACT Non-conformance (which is integer instead of float).
 |===
 // 'Fifteen' end
 
@@ -1044,7 +1081,7 @@ This is based on the TDED 6322 definition and is defined in TDED Standard (UN/CE
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|String|2 - 70 chars. |no|- |- |The maximum length of 70 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|value|String|2 - 255 chars. |no|- |- |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |===
 // 'Sixteen' end
 
@@ -1076,7 +1113,7 @@ This is based on the TDED 5034 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The value of the custom charge for carriage. |UN/CEFACT conform
+|value|Integer|1 - 99 999|no|- |The value of the custom charge for carriage. |UN/CEFACT conform
 |===
 
 {nbsp}
@@ -1090,7 +1127,7 @@ This is based on the TDED 5034 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The value of the custom charge for customs duties. |UN/CEFACT conform
+|value|Integer|1 - 99 999|no|- |The value of the custom charge for customs duties. |UN/CEFACT conform
 |===
 
 {nbsp}
@@ -1104,7 +1141,7 @@ This is based on the TDED 5034 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The value of the custom charges |UN/CEFACT conform
+|value|Integer|1 - 99 999|no|- |The value of the custom charges |UN/CEFACT conform
 |===
 
 {nbsp}
@@ -1118,7 +1155,7 @@ This is based on the TDED 5034 definition and is defined in the TDED Standard (U
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The value of the supplementary custom charge. |UN/CEFACT conform
+|value|Integer|1 - 99 999|no|- |The value of the supplementary custom charge. |UN/CEFACT conform
 |===
 // 'Seventeen' end
 
@@ -1177,7 +1214,7 @@ This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value|Integer|0 - 100 000 000|no|- |The custom value for cash on delivery. |UN/CEFACT conform
+|value|Integer|1 - 999 999 |no|- |The custom value for cash on delivery. |UN/CEFACT conform
 |===
 // 'Nineteen' end
 
@@ -1421,7 +1458,7 @@ This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|value |String |2 - 26 characters |no |- |- |CUSTOM field / not UN/CEFACT connected
+|value |String |1 - 35 characters |no |- |- |CUSTOM field / not UN/CEFACT connected
 |===
 // 'Twentysix' end
 

@@ -5,36 +5,34 @@
  * For details on the licensing terms, see the LICENSE file.
  * SPDX-License-Identifier: OLFL-1.3
  */
-package org.openlogisticsfoundation.ecmr.api.model.areas.six;
+package org.openlogisticsfoundation.ecmr.api.model.areas.four;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
-
 /**
- * This class defines the Carrier Country. This is based on the TDED 3206 definition and is defined in
- * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004214_UN01004603_UN01004547.
+ * This class defines the Logistics Location Name. This is based on the TDED 3224 definition and is defined in
+ * TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004237_UN01003681.
  */
 @Data
-public class CarrierCountry {
+public class LogisticsLocationCity {
 
     /**
      * UN/CEFACT reference.
      */
     @JsonIgnore
-    private final String cefact = "eCMR_UN01004159_UN01004214_UN01004603_UN01004547";
+    private final String cefact = "eCMR_UN01004159_UN01004237_UN01003681";
 
     /**
-     * The country, expressed as text, of this carrier.
+     * The name of the logistics location.
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
      * <p>
      * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
-     * which allows a maximum length of 35 characters.
+     * which allows a maximum length of 256 characters.
      */
-    @NotNull
+
     @Size(min = 2, max = 60)
     private String value;
 }
