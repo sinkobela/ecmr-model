@@ -21,9 +21,9 @@ public class TakingOverTheGoods {
 
 
     @Valid
-    private LogisticsTimeOfArrivalDate logisticsTimeOfArrivalDate;
+    private LogisticsTimeOfArrivalDateTime logisticsTimeOfArrivalDateTime;
 
 
     @Valid
-    private LogisticsTimeOfDepartureDate logisticsTimeOfDepartureDate;
+    private LogisticsTimeOfDepartureDateTime logisticsTimeOfDepartureDateTime;
 }

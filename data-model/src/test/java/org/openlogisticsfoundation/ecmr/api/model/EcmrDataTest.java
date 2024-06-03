@@ -44,8 +44,8 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.ten.LogisticsShippingMar
 import org.openlogisticsfoundation.ecmr.api.model.areas.ten.MarksAndNos;
 import org.openlogisticsfoundation.ecmr.api.model.areas.thirteen.NatureOfTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.thirteen.TransportCargoIdentification;
-import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTimeOfArrivalDate;
-import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTimeOfDepartureDate;
+import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTimeOfArrivalDateTime;
+import org.openlogisticsfoundation.ecmr.api.model.areas.three.LogisticsTimeOfDepartureDateTime;
 import org.openlogisticsfoundation.ecmr.api.model.areas.three.TakingOverTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.three.TakingOverTheGoodsPlace;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twelve.LogisticsPackageType;
@@ -146,15 +146,15 @@ class EcmrDataTest {
         // area 3
         final TakingOverTheGoodsPlace takingOverTheGoodsPlace = new TakingOverTheGoodsPlace();
         takingOverTheGoodsPlace.setValue("logistics taking over the goods");
-        final LogisticsTimeOfArrivalDate logisticsTimeOfArrivalDate = new LogisticsTimeOfArrivalDate();
-        logisticsTimeOfArrivalDate.setValue(now);
-        final LogisticsTimeOfDepartureDate logisticsTimeOfDepartureDate = new LogisticsTimeOfDepartureDate();
-        logisticsTimeOfDepartureDate.setValue(now);
+        final LogisticsTimeOfArrivalDateTime logisticsTimeOfArrivalDateTime = new LogisticsTimeOfArrivalDateTime();
+        logisticsTimeOfArrivalDateTime.setValue(now);
+        final LogisticsTimeOfDepartureDateTime logisticsTimeOfDepartureDateTime = new LogisticsTimeOfDepartureDateTime();
+        logisticsTimeOfDepartureDateTime.setValue(now);
         final TakingOverTheGoods takingOverTheGoods = new TakingOverTheGoods();
         takingOverTheGoods.setTakingOverTheGoodsPlace(takingOverTheGoodsPlace);
 
-        takingOverTheGoods.setLogisticsTimeOfArrivalDate(logisticsTimeOfArrivalDate);
-        takingOverTheGoods.setLogisticsTimeOfDepartureDate(logisticsTimeOfDepartureDate);
+        takingOverTheGoods.setLogisticsTimeOfArrivalDateTime(logisticsTimeOfArrivalDateTime);
+        takingOverTheGoods.setLogisticsTimeOfDepartureDateTime(logisticsTimeOfDepartureDateTime);
 
         // area 4
         final LogisticsLocationCity logisticsLocationCity = new LogisticsLocationCity();

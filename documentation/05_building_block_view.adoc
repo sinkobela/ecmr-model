@@ -377,8 +377,8 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card.
 
 |takingOverTheGoodsPlace |<<TakingOverTheGoodsPlace>> |- |yes* |1:1
-|logisticsTimeOfArrivalDate |<<LogisticsTimeOfArrivalDate>> |- |no |1:1
-|logisticsTimeOfDepartureDate |<<LogisticsTimeOfDepartureDate>> |- |no |1:1
+|logisticsTimeOfArrivalDateTime |<<LogisticsTimeOfArrivalDateTime>> |- |no |1:1
+|logisticsTimeOfDepartureDateTime |<<LogisticsTimeOfDepartureDateTime>> |- |no |1:1
 |===
 
 *Yes, only for specific roles, i.e. Dispatcher (this is not shown here).
@@ -399,7 +399,7 @@ This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CE
 
 {nbsp}
 
-==== LogisticsTimeOfArrivalDate
+==== LogisticsTimeOfArrivalDateTime
 
 This class defines the Logistics Time Of Arrival Date.
 This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004254_UN01004796 and uses the ISO 8601 standard for date and time-related data.
@@ -411,7 +411,7 @@ This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_
 |value |Instant |<<Defaults Values, default range>>|no |- |The time of arrival date. |UN/CEFACT conform
 |===
 
-==== LogisticsTimeOfDepartureDate
+==== LogisticsTimeOfDepartureDateTime
 
 This class defines the Logistics Time Of Departure Date.
 This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004254_UN01004796 and uses the ISO 8601 standard for date and time-related data.

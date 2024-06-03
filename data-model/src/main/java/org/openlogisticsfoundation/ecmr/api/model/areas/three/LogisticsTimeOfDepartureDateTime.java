@@ -18,7 +18,7 @@ import java.time.Instant;
  * * TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004254_UN01004796.
  */
 @Data
-public class LogisticsTimeOfDepartureDate {
+public class LogisticsTimeOfDepartureDateTime {
 
     /**
      * UN/CEFACT reference.
