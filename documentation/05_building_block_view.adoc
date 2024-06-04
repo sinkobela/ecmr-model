@@ -48,30 +48,30 @@ For every class each attribute including datatype, value range, constraints and 
 
 === EcmrConsignment
 
-[cols="2,2,1,1,1,2,2"]
+[cols="2,2,1,1,1,2,2,1"]
 |===
-|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint| Area
 
-|senderInformation|<<SenderInformation>>|-|no|1:1 |- |-
-|consigneeInformation|<<ConsigneeInformation>>|-|no|1:1 |- |-
-|takingOverTheGoods|<<TakingOverTheGoods>>|-|no|1:1 |- |-
-|deliveryOfTheGoods|<<DeliveryOfTheGoods>>|-|no|1:1 |- |-
-|sendersInstructions|<<SendersInstructions>>|-|no|1:1 |- |-
-|carrierInformation|<<CarrierInformation>>|-|no|1:1 |- |-
-|successiveCarriers|<<SuccessiveCarriers>>|-|yes|1:1 |- |-
-|carriersReservationsAndObservationsOnTakingOverTheGoods|<<CarriersReservationsAndObservationsOnTakingOverTheGoods>>|-|no|1:1 |- |-
-|documentsHandedToCarrier|<<DocumentsHandedToCarrier>>|-|no|1:1 |- |-
-|itemList|List<<<Item>>>|-|no|1:n* |- |-
-|specialAgreementsSenderCarrier|<<SpecialAgreementsSenderCarrier>>|-|no|1:1 |- |-
-|toBePaidBy|<<ToBePaidBy>>|-|no|1:1 |- |-
-|otherUsefulParticulars|<<OtherUsefulParticulars>>|-|no|1:1 |- |-
-|cashOnDelivery|<<CashOnDelivery>>|-|no|1:1 |- |-
-|established|<<Established>>|-|no|1:1 |- |-
-|signatureOrStampOfTheSender|<<SignatureOrStampOfTheSender>>|-|no|1:1 |- |-
-|signatureOrStampOfTheCarrier|<<SignatureOrStampOfTheCarrier>>|-|no|1:1 |- |-
-|goodsReceived|<<GoodsReceived>>|-|no|1:1 |- |-
-|nonContractualPartReservedForTheCarrier|<<NonContractualPartReservedForTheCarrier>>|-|no|1:1 |- |-
-|referenceIdentificationNumber|<<ReferenceIdentificationNumber>>|-|no|1:1 |- |CUSTOM field / not UN/CEFACT connected
+|senderInformation|<<SenderInformation>>|-|no|1:1 |- |-|One
+|consigneeInformation|<<ConsigneeInformation>>|-|no|1:1 |- |-|Two
+|takingOverTheGoods|<<TakingOverTheGoods>>|-|no|1:1 |- |-|Three
+|deliveryOfTheGoods|<<DeliveryOfTheGoods>>|-|no|1:1 |- |-|Four
+|sendersInstructions|<<SendersInstructions>>|-|no|1:1 |- |-|Five
+|carrierInformation|<<CarrierInformation>>|-|no|1:1 |- |-|Six
+|successiveCarriers|<<SuccessiveCarriers>>|-|yes|1:1 |- |-|Seven
+|carriersReservationsAndObservationsOnTakingOverTheGoods|<<CarriersReservationsAndObservationsOnTakingOverTheGoods>>|-|no|1:1 |- |-|Eight
+|documentsHandedToCarrier|<<DocumentsHandedToCarrier>>|-|no|1:1 |- |-|Nine
+|itemList|List<<<Item>>>|-|no|1:n* |- |-|Ten, Eleven, Twelve, Thirteen, Fourteen, Fifteen
+|specialAgreementsSenderCarrier|<<SpecialAgreementsSenderCarrier>>|-|no|1:1 |- |-|Sixteen
+|toBePaidBy|<<ToBePaidBy>>|-|no|1:1 |- |-|Seventeen
+|otherUsefulParticulars|<<OtherUsefulParticulars>>|-|no|1:1 |- |-|Eighteen
+|cashOnDelivery|<<CashOnDelivery>>|-|no|1:1 |- |-|Nineteen
+|established|<<Established>>|-|no|1:1 |- |-|Twentyone
+|signatureOrStampOfTheSender|<<SignatureOrStampOfTheSender>>|-|no|1:1 |- |-|Twentytwo
+|signatureOrStampOfTheCarrier|<<SignatureOrStampOfTheCarrier>>|-|no|1:1 |- |-|Twentythree
+|goodsReceived|<<GoodsReceived>>|-|no|1:1 |- |-|Twentyfour
+|nonContractualPartReservedForTheCarrier|<<NonContractualPartReservedForTheCarrier>>|-|no|1:1 |- |-|Twentyfive
+|referenceIdentificationNumber|<<ReferenceIdentificationNumber>>|-|no|1:1 |- |CUSTOM field / not UN/CEFACT connected|Twentysix
 |===
 
 *n is an arbitrarily high, integer value
