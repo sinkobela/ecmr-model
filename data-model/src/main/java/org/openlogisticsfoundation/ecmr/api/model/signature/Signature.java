@@ -19,24 +19,17 @@ import java.time.Instant;
 @Data
 public class Signature {
 
-
     private String type;
-
 
     private String userName;
 
-
     private String userCompany;
-
 
     private String userStreet;
 
-
     private String userPostCode;
 
-
     private String userCity;
-
 
     private String userCountry;
 
@@ -44,10 +37,8 @@ public class Signature {
      * Timestamp of the signature using the ISO 8601 Standard for date and time-related data with
      * this pattern \"yyyy-MM-dd'T'HH:mm:ss.SSSZ\" and UTC as timezone.
      */
-
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ", timezone = "UTC")
     private Instant timestamp;
-
 
     @Size(min = 2, max = 1000)
     private String data;

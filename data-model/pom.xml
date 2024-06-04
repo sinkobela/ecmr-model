@@ -13,7 +13,7 @@
 
     <groupId>org.openlogisticsfoundation.ecmr.data-model</groupId>
     <artifactId>data-model</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
 
     <name>data-model</name>
     <description>eCMR Data Model</description>
@@ -48,7 +48,6 @@
             <url>${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/maven</url>
         </snapshotRepository>
     </distributionManagement>
-
 
     <dependencies>
         <dependency>
