@@ -37,7 +37,6 @@ public class CarrierInformation {
     @Valid
     private CarrierLicensePlate carrierLicensePlate;
 
-
     @Valid
     private CarrierContactInformation carrierContactInformation;
 }

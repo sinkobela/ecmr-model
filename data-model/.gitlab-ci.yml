@@ -98,13 +98,15 @@ third-party-license-check:
     REFERENCE_LICENSES_FILE: $CI_PROJECT_DIR/data-model/third-party-licenses/third-party-licenses.txt
     GENERATED_LICENSES_FILE: $CI_PROJECT_DIR/data-model/target/generated-sources/license/THIRD-PARTY.txt
   script:
-    - 'mvn $MAVEN_CLI_OPTS -f pom.xml org.codehaus.mojo:license-maven-plugin:add-third-party'
+    - 'mvn $MAVEN_CLI_OPTS -f data-model/pom.xml org.codehaus.mojo:license-maven-plugin:add-third-party'
     - 'cmp --silent $REFERENCE_LICENSES_FILE $GENERATED_LICENSES_FILE || export LICENSES_CHANGED=true'
     - 'if [ ! -z ${LICENSES_CHANGED} ]; then
         echo Some licenses used by the third-party dependencies have changed.;
         echo Please refer to the README and generate/update them accordingly.;
-        git diff --no-index --unified=0 $REFERENCE_LICENSES_FILE $GENERATED_LICENSES_FILE;
+        git diff --no-index --unified=0 $REFERENCE_LICENSES_FILE $GENERATED_LICENSES_FILE
       fi'
+    - 'echo Displaying the contents of THIRD-PARTY.txt:'
+    - 'cat $GENERATED_LICENSES_FILE'
   rules:
     # License check must succeed in main and MRs
     - if: ($CI_COMMIT_BRANCH == "main") || $CI_MERGE_REQUEST_IID
