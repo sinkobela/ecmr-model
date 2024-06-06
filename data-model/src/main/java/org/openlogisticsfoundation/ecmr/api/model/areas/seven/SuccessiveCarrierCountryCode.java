@@ -25,7 +25,6 @@ public class SuccessiveCarrierCountryCode {
     @JsonIgnore
     private final String cefact = "eCMR_UN01004159_UN01004227_UN01004603_UN01004547";
 
-
     /**
      * The region or state of the successive carrier.
      * <p>
@@ -33,7 +32,6 @@ public class SuccessiveCarrierCountryCode {
      * <p>
      * This field can include spaces, letters, and hyphens.
      */
-
     @Size(min = 2, max = 60)
     private String region;
 
@@ -45,7 +43,6 @@ public class SuccessiveCarrierCountryCode {
      * The maximum length of 2 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-
     @Size(min = 2, max = 2)
     @Pattern(regexp = "^[A-Z]{2}$")
     private String value;

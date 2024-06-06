@@ -49,7 +49,6 @@
         </snapshotRepository>
     </distributionManagement>
 
-
     <dependencies>
         <dependency>
             <groupId>jakarta.validation</groupId>
