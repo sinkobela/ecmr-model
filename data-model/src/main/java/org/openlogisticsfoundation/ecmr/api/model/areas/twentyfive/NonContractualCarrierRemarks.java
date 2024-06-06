@@ -27,6 +27,7 @@ public class NonContractualCarrierRemarks {
     @JsonIgnore
     private final String cefact = "eCMR_UN01004159_UNO1004258_UN01004149_UN01006029_UN01006020";
 
+
     /**
      * The value of the non-contractual carrier remarks.
      * <p>

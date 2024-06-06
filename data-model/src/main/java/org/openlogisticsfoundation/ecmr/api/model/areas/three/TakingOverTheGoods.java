@@ -19,8 +19,10 @@ public class TakingOverTheGoods {
     @Valid
     private TakingOverTheGoodsPlace takingOverTheGoodsPlace;
 
+
     @Valid
     private LogisticsTimeOfArrivalDateTime logisticsTimeOfArrivalDateTime;
+
 
     @Valid
     private LogisticsTimeOfDepartureDateTime logisticsTimeOfDepartureDateTime;
