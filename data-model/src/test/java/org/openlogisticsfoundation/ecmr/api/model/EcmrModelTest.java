@@ -53,10 +53,10 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * This class is used to test the functionality of the EcmrData class.
+ * This class is used to test the functionality of the EcmrModel class.
  * It ensures that the classes created can be used correctly and provides an example of the resulting JSON document.
  */
-class EcmrDataTest {
+class EcmrModelTest {
 
     @SneakyThrows
     @Test
@@ -304,14 +304,14 @@ class EcmrDataTest {
         // area 26
         ecmrConsignment.setReferenceIdentificationNumber(referenceIdentificationNumber);
 
-        final EcmrData ecmrData = new EcmrData();
-        ecmrData.setEcmrConsignment(ecmrConsignment);
+        final EcmrModel ecmrModel = new EcmrModel();
+        ecmrModel.setEcmrConsignment(ecmrConsignment);
         final ObjectWriter objectWriter = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .writerWithDefaultPrettyPrinter();
 
         // act
-        final String json = objectWriter.writeValueAsString(ecmrData);
+        final String json = objectWriter.writeValueAsString(ecmrModel);
         System.out.println(json);
     }
 }

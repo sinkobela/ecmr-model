@@ -1,5 +1,17 @@
 # eCMR data model Versions:
 
+0.2.2 (2024-06-13)
+---------------------------
+Changes based on internal discussion
+
+* Rename class `EcmrData` to `EcmrModel`.
+
+0.2.1 (2024-06-13)
+---------------------------
+Changes based on internal discussion
+
+* Remove nearly all classes in package `areas`  (except `twentysix.ReferenceIdentificationNumber`) containing only a single mutable attribute. Replaced by fields in the using classes with same validation constraints and information as before.
+
 0.2.0 (2024-05-23)
 ---------------------------
 Changes based on first working group <i>Electronic Transport Documents</i> feedback
