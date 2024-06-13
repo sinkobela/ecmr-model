@@ -14,7 +14,7 @@ import lombok.SneakyThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eight.CarriersReservationsAndObservationsOnTakingOverTheGoods;
-import org.openlogisticsfoundation.ecmr.api.model.areas.eigthteen.OtherUsefulParticulars;
+import org.openlogisticsfoundation.ecmr.api.model.areas.eighteen.OtherUsefulParticulars;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eleven.NumberOfPackages;
 import org.openlogisticsfoundation.ecmr.api.model.areas.fifteen.VolumeInM3;
 import org.openlogisticsfoundation.ecmr.api.model.areas.five.SendersInstructions;

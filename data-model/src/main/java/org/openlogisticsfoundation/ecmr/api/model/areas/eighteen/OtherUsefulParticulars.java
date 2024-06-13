@@ -5,7 +5,7 @@
  * For details on the licensing terms, see the LICENSE file.
  * SPDX-License-Identifier: OLFL-1.3
  */
-package org.openlogisticsfoundation.ecmr.api.model.areas.eigthteen;
+package org.openlogisticsfoundation.ecmr.api.model.areas.eighteen;
 
 import lombok.Data;
 

@@ -10,7 +10,7 @@ package org.openlogisticsfoundation.ecmr.api.model;
 import jakarta.validation.Valid;
 import lombok.Data;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eight.CarriersReservationsAndObservationsOnTakingOverTheGoods;
-import org.openlogisticsfoundation.ecmr.api.model.areas.eigthteen.OtherUsefulParticulars;
+import org.openlogisticsfoundation.ecmr.api.model.areas.eighteen.OtherUsefulParticulars;
 import org.openlogisticsfoundation.ecmr.api.model.areas.five.SendersInstructions;
 import org.openlogisticsfoundation.ecmr.api.model.areas.four.DeliveryOfTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.nine.DocumentsHandedToCarrier;

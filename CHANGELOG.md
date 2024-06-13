@@ -1,5 +1,10 @@
 # eCMR data model Versions:
 
+0.2.3 (2024-06-13)
+---------------------------
+
+* Fix typo: rename package `eigthteen` to `eighteen`.
+
 0.2.2 (2024-06-13)
 ---------------------------
 Changes based on internal discussion
