@@ -1,5 +1,10 @@
 # eCMR data model Versions:
 
+0.2.4 (2024-06-13)
+---------------------------
+
+* Fix: remove falsely added annotation (mislead by JavaDoc in changed context)
+
 0.2.3 (2024-06-13)
 ---------------------------
 
