@@ -14,7 +14,7 @@ import lombok.Data;
 
 /**
  * This class defines the Sender Country. This is based on the TDED 3206 definition and is defined in
- * TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004603_UN01004547.
+ * TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004603_UN01004547.
  */
 @Data
 public class SenderCountryCode {

@@ -7,8 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo;
 
-import jakarta.validation.Valid;
 import lombok.Data;
+import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
+
+import jakarta.validation.constraints.Size;
 
 /**
  * eCMR area 22.
@@ -16,6 +18,11 @@ import lombok.Data;
 @Data
 public class SignatureOrStampOfTheSender {
 
-    @Valid
-    private SenderSignature senderSignature;
+    /**
+     * The value of the sender signature. Defined as CUSTOM_18.
+     * <p>
+     * The data type is Signature, representing the signature information.
+     */
+    @Size(min = 2, max = 1000)
+    private Signature senderSignature;
 }

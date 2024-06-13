@@ -7,8 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.seventeen;
 
-import jakarta.validation.Valid;
 import lombok.Data;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 
 /**
  * eCMR area 17.
@@ -16,15 +18,55 @@ import lombok.Data;
 @Data
 public class ToBePaidBy {
 
-    @Valid
-    private CustomChargeCarriage customChargeCarriage;
+    /**
+     * This field defines the Custom Charge Carriage. This is based on the TDED 5034 definition and is defined in the
+     * TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004285_UN01003730.
+     * <p>
+     * The data type is Integer, with a minimum value of 1 and a maximum value of 99,999.
+     * <p>
+     * The maximum length of 99,999 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length
+     * of 18 characters.
+     */
+    @Min(1)
+    @Max(99_999)
+    private Integer customChargeCarriage;
 
-    @Valid
-    private CustomChargeSupplementary customChargeSupplementary;
+    /**
+     * This field defines the Custom Charge Supplementary. This is based on the TDED 5034 definition and is defined in
+     * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004285_UN01003730.
+     * <p>
+     * The data type is Integer, with a minimum value of 1 and a maximum value of 99,999.
+     * <p>
+     * The maximum length of 99,999 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length
+     * of 18 characters.
+     */
+    @Min(1)
+    @Max(99_999)
+    private Integer customChargeSupplementary;
 
-    @Valid
-    private CustomChargeCustomsDuties customChargeCustomsDuties;
+    /**
+     * This field defines the Custom Charge Customs Duties. This is based on the TDED 5034 definition and is defined in
+     * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004285_UN01003730.
+     * <p>
+     * The data type is Integer, with a minimum value of 1 and a maximum value of 99,999.
+     * <p>
+     * The maximum length of 99,999 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length
+     * of 18 characters.
+     */
+    @Min(1)
+    @Max(99_999)
+    private Integer customChargeCustomsDuties;
 
-    @Valid
-    private CustomChargeOther customChargeOther;
+    /**
+     * This field defines the Custom Charge Other. This is based on the TDED 5034 definition and is defined in the TDED
+     * Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004285_UN01003730.
+     * <p>
+     * The data type is Integer, with a minimum value of 1 and a maximum value of 99,999.
+     * <p>
+     * The maximum length of 99,999 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length
+     * of 18 characters.
+     */
+    @Min(1)
+    @Max(99_999)
+    private Integer customChargeOther;
 }

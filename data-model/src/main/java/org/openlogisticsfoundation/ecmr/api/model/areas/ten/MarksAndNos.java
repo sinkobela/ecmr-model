@@ -7,8 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.ten;
 
-import jakarta.validation.Valid;
 import lombok.Data;
+
+import jakarta.validation.constraints.Size;
 
 /**
  * eCMR area 10.
@@ -16,9 +17,21 @@ import lombok.Data;
 @Data
 public class MarksAndNos {
 
-    @Valid
-    private LogisticsShippingMarksMarking logisticsShippingMarksMarking;
+    /**
+     * This field defines the Logistics Shipping Marks Marking. This is based on the TDED 7102 definition and is defined
+     * in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01003705_UN01003742.
+     * <p>
+     * The data type is string, with a minimum length of 2 characters and a maximum length of 512 characters.
+     */
+    @Size(min = 2, max = 512)
+    private String logisticsShippingMarksMarking;
 
-    @Valid
-    private LogisticsShippingMarksCustomBarcode logisticsShippingMarksCustomBarcode;
+    /**
+     * This field defines the Logistics Shipping Marks Custom Barcode. This is based on the TDED 7402 definition and is
+     * defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01003705_UN01003744_UN01003676.
+     * <p>
+     * The data type is string, with a minimum length of 2 characters and a maximum length of 35 characters.
+     */
+    @Size(min = 2, max = 35)
+    private String logisticsShippingMarksCustomBarcode;
 }

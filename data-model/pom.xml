@@ -13,7 +13,7 @@
 
     <groupId>org.openlogisticsfoundation.ecmr.data-model</groupId>
     <artifactId>data-model</artifactId>
-    <version>0.2.0</version>
+    <version>0.2.1</version>
 
     <name>data-model</name>
     <description>eCMR Data Model</description>

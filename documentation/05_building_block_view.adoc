@@ -150,7 +150,7 @@ _This class may be adapted in the course of the changeover to seals in accordanc
 ==== SenderNameCompany
 
 This class defines the Sender Company Name.
-This is based on the TDED 3036 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is based on the TDED 3036 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -164,7 +164,7 @@ This is based on the TDED 3036 definition and is defined in TDED Standard (UN/CE
 ==== SenderNamePerson
 
 This class defines the Sender Person Name.
-This is based on the TDED 3412 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is based on the TDED 3412 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -192,7 +192,7 @@ This is based on the TDED 3042 definition and is defined in the TDED Standard (U
 ==== SenderPostcode
 
 This class defines the Sender Postcode.
-This is based on the TDED 3251 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004603_UN01004535.
+This is based on the TDED 3251 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004603_UN01004535.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -206,7 +206,7 @@ This is based on the TDED 3251 definition and is defined in TDED Standard (UN/CE
 ==== SenderCity
 
 This class defines the Sender City.
-This is based on the TDED 3164 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004603_UN01004544.
+This is based on the TDED 3164 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004603_UN01004544.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -220,7 +220,7 @@ This is based on the TDED 3164 definition and is defined in TDED Standard (UN/CE
 ==== SenderCountryCode
 
 This class defines the Sender Country.
-This is based on the TDED 3206 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is based on the TDED 3206 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -390,7 +390,7 @@ The email and phone fields are essential for communication purposes in logistics
 ==== TakingOverTheGoodsPlace
 
 This class defines the Logistics Taking Over The Goods.
-This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004235_UN01003681.
+This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004235_UN01003681.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -404,7 +404,7 @@ This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CE
 ==== LogisticsTimeOfArrivalDateTime
 
 This class defines the Logistics Time Of Arrival Date.
-This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004254_UN01004796 and uses the ISO 8601 standard for date and time-related data.
+This is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004254_UN01004796 and uses the ISO 8601 standard for date and time-related data.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -416,7 +416,7 @@ This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_
 ==== LogisticsTimeOfDepartureDateTime
 
 This class defines the Logistics Time Of Departure Date.
-This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004254_UN01004796 and uses the ISO 8601 standard for date and time-related data.
+This is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004254_UN01004796 and uses the ISO 8601 standard for date and time-related data.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -450,7 +450,7 @@ This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_
 ==== LogisticsLocationCity
 
 This class defines the Logistics Location Name.
-This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004237_UN01003681.
+This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004237_UN01003681.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -490,7 +490,7 @@ This is based on the TDED 3224 definition and is defined in TDED Standard (UN/CE
 ==== TransportInstructionsDescription
 
 This class defines the Transport Instructions Description.
-This is based on the TDED 4400 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is based on the TDED 4400 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -801,7 +801,7 @@ The email and phone fields are essential for communication purposes in logistics
 ==== CarrierReservationsObservations
 
 This class defines the Carrier Reservations Observations.
-This is based on the TDED 4440 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01012581_UN010012572.
+This is based on the TDED 4440 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01012581_UN010012572.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -844,7 +844,7 @@ This is based on the TDED 4440 definition and is defined in TDED Standard (UN/CE
 ==== DocumentsRemarks
 
 This class defines the Documents Remarks.
-This is based on the TDED 4142 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is based on the TDED 4142 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -876,7 +876,7 @@ This is based on the TDED 4142 definition and is defined in TDED Standard (UN/CE
 ==== LogisticsShippingMarksMarking
 
 This class defines the Logistics Shipping Marks Marking.
-This is based on the TDED 7102 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01003705_UN01003742.
+This is based on the TDED 7102 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01003705_UN01003742.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -890,7 +890,7 @@ This is based on the TDED 7102 definition and is defined in TDED Standard (UN/CE
 ==== LogisticsShippingMarksCustomBarcode
 
 This class defines the LogisticsS hipping Marks Custom Barcode.
-This is based on the TDED 3412 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01003705_UN01003744_UN01003676.
+This is based on the TDED 3412 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01003705_UN01003744_UN01003676.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -921,7 +921,7 @@ This is based on the TDED 3412 definition and is defined in TDED Standard (UN/CE
 ==== LogisticsPackageItemQuantity
 
 This class defines the Logistics Package Item Quantity.
-This is based on the TDED 7224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004258_UN01004152_UN01003690.
+This is based on the TDED 7224 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004258_UN01004152_UN01003690.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -952,7 +952,7 @@ This is based on the TDED 7224 definition and is defined in TDED Standard (UN/CE
 ==== LogisticsPackageType
 
 This class defines the Logistics Package Type.
-This is based on the TDED 7064 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004258_UN01004152_UN01003698.
+This is based on the TDED 7064 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004258_UN01004152_UN01003698.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -983,7 +983,7 @@ This is based on the TDED 7064 definition and is defined in TDED Standard (UN/CE
 ==== TransportCargoIdentification
 
 This class defines the Transport Cargo Identification.
-This is based on the TDED 7002 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004258_UN01004130_UN01004759.
+This is based on the TDED 7002 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004258_UN01004130_UN01004759.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -1014,7 +1014,7 @@ This is based on the TDED 7002 definition and is defined in TDED Standard (UN/CE
 ==== SupplyChainConsignmentItemGrossWeight
 
 This class defines the Supply Chain Consignment Item Gross Weight.
-This is based on the TDED 6292 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is based on the TDED 6292 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -1044,7 +1044,7 @@ This is based on the TDED 6292 definition and is defined in TDED Standard (UN/CE
 
 This class defines the Supply Chain Consignment Item Gross Volume.
 The value has the datatype float.
-This is based on the TDED 6322 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004258_UN01004124.
+This is based on the TDED 6322 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004258_UN01004124.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -1203,7 +1203,7 @@ This is based on the TDED 5034 definition and is defined in the TDED Standard (U
 ==== CustomCashOnDelivery
 
 This class defines the Custom Cash On Delivery.
-This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004189.
+This is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004189.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -1350,7 +1350,7 @@ This filed uses the ISO 8601 standard for date and time-related data.
 ==== ConsigneeReservationsObservations
 
 This class defines the Consignee Reservations Observations.
-This is based on the TDED 4440 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01012574_UN01002522.
+This is based on the TDED 4440 definition and is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01012574_UN01002522.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -1432,7 +1432,7 @@ This is based on the UN/CEFACT reference "eCMR_UN01004159_UN01004251_UN01004796"
 ==== NonContractualCarrierRemarks
 
 This class defines the Non-Contractual Carrier Remarks.
-This is defined in TDED Standard (UN/CEFACT) Code Hierarchie as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+This is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
 
 [cols="2,2,1,1,1,2,2"]
 |===
