@@ -82,12 +82,12 @@ public class SuccessiveCarriers {
      * This field defines the Successive Carrier Signature Date. This is based on the TDED 2193 definition and is
      * defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004254_UN01004796.
      * <p>
-     * Using the ISO 8601 Standard for date and time-related data with this pattern \"yyyy-MM-dd'T'HH:mm:ss.SSSZ\" and
+     * Using the ISO 8601 Standard for date and time-related data with this pattern \"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'\" and
      * UTC as timezone.
      * <p>
      * The data type is Instant.
      */
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ", timezone = "UTC")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC")
     private Instant successiveCarrierSignatureDate;
 
     /**

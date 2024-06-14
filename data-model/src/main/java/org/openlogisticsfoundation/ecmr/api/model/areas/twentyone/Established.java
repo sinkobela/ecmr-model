@@ -21,11 +21,11 @@ public class Established {
 
     /**
      * The value of the custom established date using the ISO 8601 Standard for date and time-related data with this
-     * pattern \"yyyy-MM-dd'T'HH:mm:ss.SSSZ\" and UTC as timezone. Defined as CUSTOM_16.
+     * pattern \"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'\" and UTC as timezone. Defined as CUSTOM_16.
      * <p>
      * The data type is Instant, representing a point in time.
      */
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ", timezone = "UTC")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC")
     private Instant customEstablishedDate;
 
     /**

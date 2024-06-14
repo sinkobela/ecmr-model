@@ -1,5 +1,11 @@
 # eCMR data model Versions:
 
+0.2.5 (2024-06-14)
+---------------------------
+
+* Fix: Pattern of fields with type `java.time.Instant` changed from `yyyy-MM-dd'T'HH:mm:ss.SSSZ` to `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`
+  * Note: The `'Z'` in single quotes means that the letter Z should appear literally in the date string, indicating Coordinated Universal Time (UTC).
+
 0.2.4 (2024-06-13)
 ---------------------------
 

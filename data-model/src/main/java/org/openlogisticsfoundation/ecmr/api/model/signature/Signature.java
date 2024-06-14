@@ -35,9 +35,9 @@ public class Signature {
 
     /**
      * Timestamp of the signature using the ISO 8601 Standard for date and time-related data with
-     * this pattern \"yyyy-MM-dd'T'HH:mm:ss.SSSZ\" and UTC as timezone.
+     * this pattern \"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'\" and UTC as timezone.
      */
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSZ", timezone = "UTC")
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC")
     private Instant timestamp;
 
     @Size(min = 2, max = 1000)
