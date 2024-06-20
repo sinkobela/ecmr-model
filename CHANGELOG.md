@@ -1,5 +1,27 @@
 # eCMR data model Versions:
 
+0.2.6 (2024-06-20)
+---------------------------
+
+### Breaking Change:
+* Renaming to be consistent with _Consignee_ and _Sender_:
+  * SIX:
+    * `CarrierInformation`
+        * `carrierName` to `carrierNameCompany`
+        * `carrierPersonName` to `carrierNamePerson`
+        * `carrierStreetName` to `carrierStreet`
+  * SEVEN:
+    * `SuccessiveCarriers` to `SuccessiveCarrierInformation`
+* Refactoring:
+  * SEVENTEEN:
+    * Introduce class `CustomCharge` with attributes `value: Float`, `currency: String` and `payer: PayerType`.
+    * Replace type of attributes of `ToBePaidBy` with new type `CustomCharge`.
+
+### Fix:
+* Area:
+  * ELEVEN:
+    * `NumberOfPackages.logisticsPackageItemQuantity` set value range to `0`-`9999` (instead of `0`-`4`).
+
 0.2.5 (2024-06-14)
 ---------------------------
 

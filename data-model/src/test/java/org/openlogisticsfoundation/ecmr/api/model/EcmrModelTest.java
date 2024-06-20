@@ -27,7 +27,9 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderCountryCode;
 import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierContactInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierCountryCode;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarriers;
+import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierInformation;
+import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.CustomCharge;
+import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.PayerType;
 import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.ToBePaidBy;
 import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierContactInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierCountryCode;
@@ -134,10 +136,10 @@ class EcmrModelTest {
         carrierContactInformation.setPhone("+49000000000000");
 
         final CarrierInformation carrierInformation = new CarrierInformation();
-        carrierInformation.setCarrierName("Carrier Name");
-        carrierInformation.setCarrierPersonName("Carrier Person (Name)");
+        carrierInformation.setCarrierNameCompany("Carrier Name");
+        carrierInformation.setCarrierNamePerson("Carrier Person (Name)");
         carrierInformation.setCarrierPostcode("Carrier Postcode");
-        carrierInformation.setCarrierStreetName("Carrier Street Name");
+        carrierInformation.setCarrierStreet("Carrier Street Name");
         carrierInformation.setCarrierCity("Carrier City");
         carrierInformation.setCarrierLicensePlate("Carrier License Plate");
         carrierInformation.setCarrierCountryCode(carrierCountryCode);
@@ -151,16 +153,16 @@ class EcmrModelTest {
         successiveCarrierContactInformation.setEmail("successiveCarrier@email.info");
         successiveCarrierContactInformation.setPhone("+49000000000000");
 
-        final SuccessiveCarriers successiveCarriers = new SuccessiveCarriers();
-        successiveCarriers.setSuccessiveCarrierCity("successive carrier city");
-        successiveCarriers.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
-        successiveCarriers.setSuccessiveCarrierName("successive carrier name");
-        successiveCarriers.setSuccessiveCarrierPersonName("successive carrier person name");
-        successiveCarriers.setSuccessiveCarrierPostcode("successive carrier postcode");
-        successiveCarriers.setSuccessiveCarrierSignature(signature);
-        successiveCarriers.setSuccessiveCarrierSignatureDate(now);
-        successiveCarriers.setSuccessiveCarrierStreetName("successive carrier street name");
-        successiveCarriers.setSuccessiveCarrierContactInformation(successiveCarrierContactInformation);
+        final SuccessiveCarrierInformation successiveCarrierInformation = new SuccessiveCarrierInformation();
+        successiveCarrierInformation.setSuccessiveCarrierCity("successive carrier city");
+        successiveCarrierInformation.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
+        successiveCarrierInformation.setSuccessiveCarrierName("successive carrier name");
+        successiveCarrierInformation.setSuccessiveCarrierPersonName("successive carrier person name");
+        successiveCarrierInformation.setSuccessiveCarrierPostcode("successive carrier postcode");
+        successiveCarrierInformation.setSuccessiveCarrierSignature(signature);
+        successiveCarrierInformation.setSuccessiveCarrierSignatureDate(now);
+        successiveCarrierInformation.setSuccessiveCarrierStreetName("successive carrier street name");
+        successiveCarrierInformation.setSuccessiveCarrierContactInformation(successiveCarrierContactInformation);
 
         // area 8
         final CarriersReservationsAndObservationsOnTakingOverTheGoods carriersReservationsAndObservationsOnTakingOverTheGoods = new CarriersReservationsAndObservationsOnTakingOverTheGoods();
@@ -202,10 +204,26 @@ class EcmrModelTest {
 
         // area 17
         final ToBePaidBy toBePaidBy = new ToBePaidBy();
-        toBePaidBy.setCustomChargeCarriage(100_000_000);
-        toBePaidBy.setCustomChargeSupplementary(100_000_000);
-        toBePaidBy.setCustomChargeCustomsDuties(100_000_000);
-        toBePaidBy.setCustomChargeOther(100_000_000);
+        CustomCharge customChargeCarriage = new CustomCharge();
+        customChargeCarriage.setCurrency("EUR");
+        customChargeCarriage.setPayer(PayerType.Consignee);
+        customChargeCarriage.setValue(1f);
+        toBePaidBy.setCustomChargeCarriage(customChargeCarriage);
+        CustomCharge customChargeSupplementary = new CustomCharge();
+        customChargeSupplementary.setCurrency("EUR");
+        customChargeSupplementary.setPayer(PayerType.Sender);
+        customChargeSupplementary.setValue(5f);
+        toBePaidBy.setCustomChargeSupplementary(customChargeSupplementary);
+        CustomCharge customChargeDuties = new CustomCharge();
+        customChargeDuties.setCurrency("EUR");
+        customChargeDuties.setPayer(PayerType.Consignee);
+        customChargeDuties.setValue(100f);
+        toBePaidBy.setCustomChargeCustomsDuties(customChargeDuties);
+        CustomCharge customChargeOther = new CustomCharge();
+        customChargeOther.setCurrency("EUR");
+        customChargeOther.setPayer(PayerType.Consignee);
+        customChargeOther.setValue(1f);
+        toBePaidBy.setCustomChargeOther(customChargeOther);
 
         // area 18
         final OtherUsefulParticulars otherUsefulParticulars = new OtherUsefulParticulars();
@@ -260,7 +278,7 @@ class EcmrModelTest {
         // area 6
         ecmrConsignment.setCarrierInformation(carrierInformation);
         // area 7
-        ecmrConsignment.setSuccessiveCarriers(successiveCarriers);
+        ecmrConsignment.setSuccessiveCarrierInformation(successiveCarrierInformation);
         // area 8
         ecmrConsignment.setCarriersReservationsAndObservationsOnTakingOverTheGoods(carriersReservationsAndObservationsOnTakingOverTheGoods);
         // area 9

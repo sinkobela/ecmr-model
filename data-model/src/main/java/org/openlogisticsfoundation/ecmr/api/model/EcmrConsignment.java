@@ -16,7 +16,7 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.four.DeliveryOfTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.nine.DocumentsHandedToCarrier;
 import org.openlogisticsfoundation.ecmr.api.model.areas.nineteen.CashOnDelivery;
 import org.openlogisticsfoundation.ecmr.api.model.areas.one.SenderInformation;
-import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarriers;
+import org.openlogisticsfoundation.ecmr.api.model.areas.seven.SuccessiveCarrierInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.seventeen.ToBePaidBy;
 import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.sixteen.SpecialAgreementsSenderCarrier;
@@ -67,7 +67,7 @@ public class EcmrConsignment {
 
     // area 7
     @Valid
-    private SuccessiveCarriers successiveCarriers;
+    private SuccessiveCarrierInformation successiveCarrierInformation;
 
     // area 8
 

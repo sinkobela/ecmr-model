@@ -20,7 +20,7 @@ import java.time.Instant;
  * eCMR area 7.
  */
 @Data
-public class SuccessiveCarriers {
+public class SuccessiveCarrierInformation {
 
     /**
      * This field defines the Successive Carrier. This is based on the TDED 3164 definition and is defined in
