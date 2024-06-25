@@ -1,5 +1,10 @@
 # eCMR data model Versions:
 
+0.2.8 (2024-06-25)
+---------------------------
+
+* Update documentation to reflect changes from 0.2.1 up to 0.2.7
+
 0.2.7 (2024-06-25)
 ---------------------------
 

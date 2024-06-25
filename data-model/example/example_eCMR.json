@@ -1,308 +1,194 @@
 {
-  "ecmrId": null,
-  "ecmrConsignment": {
-    "senderInformation": {
-      "senderNameCompany": {
-        "value": "sender name company"
+  "ecmrId" : null,
+  "ecmrConsignment" : {
+    "senderInformation" : {
+      "senderNameCompany" : "sender name company",
+      "senderNamePerson" : "sender name person",
+      "senderStreet" : "sender street",
+      "senderPostcode" : "sender postcode",
+      "senderCity" : "sender city",
+      "senderCountryCode" : {
+        "region" : "Example region",
+        "value" : "EX"
       },
-      "senderNamePerson": {
-        "value": "sender name person"
-      },
-      "senderStreet": {
-        "value": "sender street"
-      },
-      "senderPostcode": {
-        "value": "sender postcode"
-      },
-      "senderCity": {
-        "value": "sender city"
-      },
-      "senderCountryCode": {
-        "region": "Example region",
-        "value": "EX"
-      },
-      "senderContactInformation": {
-        "email": "sender@email.info",
-        "phone": "+49000000000000"
+      "senderContactInformation" : {
+        "email" : "sender@email.info",
+        "phone" : "+49000000000000"
       }
     },
-    "consigneeInformation": {
-      "consigneeNameCompany": {
-        "value": "consignee name"
+    "consigneeInformation" : {
+      "consigneeNameCompany" : "consignee name",
+      "consigneeNamePerson" : "consignee name person",
+      "consigneePostcode" : "consignee postcode",
+      "consigneeCity" : "consignee city",
+      "consigneeCountryCode" : {
+        "region" : "Example region",
+        "value" : "EX"
       },
-      "consigneeNamePerson": {
-        "value": "consignee name person"
-      },
-      "consigneePostcode": {
-        "value": "consignee postcode"
-      },
-      "consigneeCity": {
-        "value": "consignee city"
-      },
-      "consigneeCountryCode": {
-        "region": "Example region",
-        "value": "EX"
-      },
-      "consigneeStreet": {
-        "value": "consignee street"
-      },
-      "consigneeContactInformation": null
+      "consigneeStreet" : "consignee street",
+      "consigneeContactInformation" : null
     },
-    "takingOverTheGoods": {
-      "takingOverTheGoodsPlace": {
-        "value": "logistics taking over the goods"
+    "takingOverTheGoods" : {
+      "takingOverTheGoodsPlace" : "logistics taking over the goods",
+      "logisticsTimeOfArrivalDateTime" : "2024-06-13T13:56:31.465+0000",
+      "logisticsTimeOfDepartureDateTime" : "2024-06-13T13:56:31.465+0000"
+    },
+    "deliveryOfTheGoods" : {
+      "logisticsLocationCity" : "logistics location name",
+      "logisticsLocationOpeningHours" : "logistics location opening hours"
+    },
+    "sendersInstructions" : {
+      "transportInstructionsDescription" : "Transport Instructions Description"
+    },
+    "carrierInformation" : {
+      "carrierName" : "Carrier Name",
+      "carrierPersonName" : "Carrier Person (Name)",
+      "carrierStreetName" : "Carrier Street Name",
+      "carrierPostcode" : "Carrier Postcode",
+      "carrierCity" : "Carrier City",
+      "carrierCountryCode" : {
+        "region" : "Example region",
+        "value" : "EX"
       },
-      "logisticsTimeOfArrivalDate": {
-        "value": "2024-05-23T06:41:51.570+0000"
-      },
-      "logisticsTimeOfDepartureDate": {
-        "value": "2024-05-23T06:41:51.570+0000"
+      "carrierLicensePlate" : "Carrier License Plate",
+      "carrierContactInformation" : {
+        "email" : "carrier@email.info",
+        "phone" : "+49000000000000"
       }
     },
-    "deliveryOfTheGoods": {
-      "logisticsLocationCity": {
-        "value": "logistics location name"
+    "successiveCarriers" : {
+      "successiveCarrierCity" : "successive carrier city",
+      "successiveCarrierCountryCode" : {
+        "region" : "Example region",
+        "value" : "EX"
       },
-      "logisticsLocationOpeningHours": {
-        "value": "logistics location opening hours"
+      "successiveCarrierName" : "successive carrier name",
+      "successiveCarrierPersonName" : "successive carrier person name",
+      "successiveCarrierPostcode" : "successive carrier postcode",
+      "successiveCarrierSignature" : {
+        "type" : "signature-type",
+        "userName" : "userName",
+        "userCompany" : "userCompany",
+        "userStreet" : "userStreet",
+        "userPostCode" : "userPostCode",
+        "userCity" : "userCity",
+        "userCountry" : "userCountry",
+        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "data" : ""
+      },
+      "successiveCarrierSignatureDate" : "2024-06-13T13:56:31.465+0000",
+      "successiveCarrierStreetName" : "successive carrier street name",
+      "successiveCarrierContactInformation" : {
+        "email" : "successiveCarrier@email.info",
+        "phone" : "+49000000000000"
       }
     },
-    "sendersInstructions": {
-      "transportInstructionsDescription": {
-        "value": "Transport Instructions Description"
+    "carriersReservationsAndObservationsOnTakingOverTheGoods" : {
+      "carrierReservationsObservations" : "Carrier Reservation Observation",
+      "senderReservationsObservationsSignature" : {
+        "type" : "signature-type",
+        "userName" : "userName",
+        "userCompany" : "userCompany",
+        "userStreet" : "userStreet",
+        "userPostCode" : "userPostCode",
+        "userCity" : "userCity",
+        "userCountry" : "userCountry",
+        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "data" : ""
       }
     },
-    "carrierInformation": {
-      "carrierName": {
-        "value": "Carrier Name"
+    "documentsHandedToCarrier" : {
+      "documentsRemarks" : "documents remarks"
+    },
+    "itemList" : [ {
+      "marksAndNos" : {
+        "logisticsShippingMarksMarking" : "logistics shipping marks marking",
+        "logisticsShippingMarksCustomBarcode" : "logistics shipping marks custom barcode"
       },
-      "carrierPersonName": {
-        "value": "Carrier Person (Name)"
+      "numberOfPackages" : {
+        "logisticsPackageItemQuantity" : 100000000
       },
-      "carrierStreetName": {
-        "value": "Carrier Street Name"
+      "methodOfPacking" : {
+        "logisticsPackageType" : "logistics package type"
       },
-      "carrierPostcode": {
-        "value": "Carrier Postcode"
+      "natureOfTheGoods" : {
+        "transportCargoIdentification" : "transport cargo identification"
       },
-      "carrierCity": {
-        "value": "Carrier City"
+      "grossWeightInKg" : {
+        "supplyChainConsignmentItemGrossWeight" : 100000000
       },
-      "carrierCountryCode": {
-        "region": "Example region",
-        "value": "EX"
-      },
-      "carrierLicensePlate": {
-        "value": "Carrier License Plate"
-      },
-      "carrierContactInformation": {
-        "email": "carrier@email.info",
-        "phone": "+49000000000000"
+      "volumeInM3" : {
+        "supplyChainConsignmentItemGrossVolume" : 1.0E8
+      }
+    } ],
+    "specialAgreementsSenderCarrier" : {
+      "customSpecialAgreement" : "custom special agreement"
+    },
+    "toBePaidBy" : {
+      "customChargeCarriage" : 100000000,
+      "customChargeSupplementary" : 100000000,
+      "customChargeCustomsDuties" : 100000000,
+      "customChargeOther" : 100000000
+    },
+    "otherUsefulParticulars" : {
+      "customParticulars" : "custom particular"
+    },
+    "cashOnDelivery" : {
+      "customCashOnDelivery" : 100000000
+    },
+    "established" : {
+      "customEstablishedDate" : "2024-06-13T13:56:31.465+0000",
+      "customEstablishedIn" : "custom established in"
+    },
+    "signatureOrStampOfTheSender" : {
+      "senderSignature" : {
+        "type" : "signature-type",
+        "userName" : "userName",
+        "userCompany" : "userCompany",
+        "userStreet" : "userStreet",
+        "userPostCode" : "userPostCode",
+        "userCity" : "userCity",
+        "userCountry" : "userCountry",
+        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "data" : ""
       }
     },
-    "successiveCarriers": {
-      "successiveCarrierCity": {
-        "value": "successive carrier city"
-      },
-      "successiveCarrierCountryCode": {
-        "region": "Example region",
-        "value": "EX"
-      },
-      "successiveCarrierName": {
-        "value": "successive carrier name"
-      },
-      "successiveCarrierPersonName": {
-        "value": "successive carrier person name"
-      },
-      "successiveCarrierPostcode": {
-        "value": "successive carrier postcode"
-      },
-      "successiveCarrierSignature": {
-        "value": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-05-23T06:41:51.570+0000",
-          "data": ""
-        }
-      },
-      "successiveCarrierSignatureDate": {
-        "value": "2024-05-23T06:41:51.570+0000"
-      },
-      "successiveCarrierStreetName": {
-        "value": "successive carrier street name"
-      },
-      "successiveCarrierContactInformation": {
-        "email": "successiveCarrier@email.info",
-        "phone": "+49000000000000"
+    "signatureOrStampOfTheCarrier" : {
+      "carrierSignature" : {
+        "type" : "signature-type",
+        "userName" : "userName",
+        "userCompany" : "userCompany",
+        "userStreet" : "userStreet",
+        "userPostCode" : "userPostCode",
+        "userCity" : "userCity",
+        "userCountry" : "userCountry",
+        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "data" : ""
       }
     },
-    "carriersReservationsAndObservationsOnTakingOverTheGoods": {
-      "carrierReservationsObservations": {
-        "value": "Carrier Reservation Observation"
+    "goodsReceived" : {
+      "confirmedLogisticsLocationName" : "consignee reservations observations",
+      "consigneeReservationsObservations" : "confirmed logistics location name",
+      "consigneeSignature" : {
+        "type" : "signature-type",
+        "userName" : "userName",
+        "userCompany" : "userCompany",
+        "userStreet" : "userStreet",
+        "userPostCode" : "userPostCode",
+        "userCity" : "userCity",
+        "userCountry" : "userCountry",
+        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "data" : ""
       },
-      "senderReservationsObservationsSignature": {
-        "value": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-05-23T06:41:51.570+0000",
-          "data": ""
-        }
-      }
+      "consigneeSignatureDate" : "2024-06-13T13:56:31.465+0000",
+      "consigneeTimeOfArrival" : "2024-06-13T13:56:31.465+0000",
+      "consigneeTimeOfDeparture" : "2024-06-13T13:56:31.465+0000"
     },
-    "documentsHandedToCarrier": {
-      "documentsRemarks": {
-        "value": "documents remarks"
-      }
+    "nonContractualPartReservedForTheCarrier" : {
+      "nonContractualCarrierRemarks" : "non contractual carrier remarks"
     },
-    "itemList": [
-      {
-        "marksAndNos": {
-          "logisticsShippingMarksMarking": {
-            "value": "logistics shipping marks marking"
-          },
-          "logisticsShippingMarksCustomBarcode": {
-            "value": "logistics shipping marks custom barcode"
-          }
-        },
-        "numberOfPackages": {
-          "logisticsPackageItemQuantity": {
-            "value": 100000000
-          }
-        },
-        "methodOfPacking": {
-          "logisticsPackageType": {
-            "value": "logistics package type"
-          }
-        },
-        "natureOfTheGoods": {
-          "transportCargoIdentification": {
-            "value": "transport cargo identification"
-          }
-        },
-        "grossWeightInKg": {
-          "supplyChainConsignmentItemGrossWeight": {
-            "value": 100000000
-          }
-        },
-        "volumeInM3": {
-          "supplyChainConsignmentItemGrossVolume": {
-            "value": 1.0E8
-          }
-        }
-      }
-    ],
-    "specialAgreementsSenderCarrier": {
-      "customSpecialAgreement": {
-        "value": "custom special agreement"
-      }
-    },
-    "toBePaidBy": {
-      "customChargeCarriage": {
-        "value": 100000000
-      },
-      "customChargeSupplementary": {
-        "value": 100000000
-      },
-      "customChargeCustomsDuties": {
-        "value": 100000000
-      },
-      "customChargeOther": {
-        "value": 100000000
-      }
-    },
-    "otherUsefulParticulars": {
-      "customParticulars": {
-        "value": "custom particular"
-      }
-    },
-    "cashOnDelivery": {
-      "customCashOnDelivery": {
-        "value": 100000000
-      }
-    },
-    "established": {
-      "customEstablishedDate": {
-        "value": "2024-05-23T06:41:51.570+0000"
-      },
-      "customEstablishedIn": {
-        "value": "custom established in"
-      }
-    },
-    "signatureOrStampOfTheSender": {
-      "senderSignature": {
-        "value": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-05-23T06:41:51.570+0000",
-          "data": ""
-        }
-      }
-    },
-    "signatureOrStampOfTheCarrier": {
-      "carrierSignature": {
-        "value": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-05-23T06:41:51.570+0000",
-          "data": ""
-        }
-      }
-    },
-    "goodsReceived": {
-      "confirmedLogisticsLocationName": {
-        "value": "confirmed logistics location name"
-      },
-      "consigneeReservationsObservations": {
-        "value": "consignee reservations observations"
-      },
-      "consigneeSignature": {
-        "value": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-05-23T06:41:51.570+0000",
-          "data": ""
-        }
-      },
-      "consigneeSignatureDate": {
-        "value": "2024-05-23T06:41:51.570+0000"
-      },
-      "consigneeTimeOfArrival": {
-        "value": "2024-05-23T06:41:51.570+0000"
-      },
-      "consigneeTimeOfDeparture": {
-        "value": "2024-05-23T06:41:51.570+0000"
-      }
-    },
-    "nonContractualPartReservedForTheCarrier": {
-      "nonContractualCarrierRemarks": {
-        "value": "non contractual carrier remarks"
-      }
-    },
-    "referenceIdentificationNumber": null
+    "referenceIdentificationNumber" : {
+      "value" : "reference identification number"
+    }
   }
 }
