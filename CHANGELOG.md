@@ -1,5 +1,16 @@
 # eCMR data model Versions:
 
+0.2.7 (2024-06-25)
+---------------------------
+
+### Breaking Change:
+* Renaming to be consistent with _Consignee_ and _Sender_:
+  * SEVEN:
+    * `CarrierInformation`
+      * `successiveCarrierName` to `successiveCarrierNameCompany`
+      * `successiveCarrierPersonName` to `successiveCarrierNamePerson`
+      * `successiveCarrierStreetName` to `successiveCarrierStreet`
+
 0.2.6 (2024-06-20)
 ---------------------------
 

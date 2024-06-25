@@ -38,7 +38,7 @@ public class SuccessiveCarrierInformation {
     private SuccessiveCarrierCountryCode successiveCarrierCountryCode;
 
     /**
-     * This field defines the Successive Carrier Name. This is based on the TDED 3036 definition and is defined in
+     * This field defines the Successive Carrier Name Company. This is based on the TDED 3036 definition and is defined in
      * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004598.
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
@@ -47,10 +47,10 @@ public class SuccessiveCarrierInformation {
      * which allows a maximum length of 35 characters.
      */
     @Size(min = 2, max = 60)
-    private String successiveCarrierName;
+    private String successiveCarrierNameCompany;
 
     /**
-     * This field defines the Successive Carrier Person Name. This is based on the TDED 3412 definition and is defined in
+     * This field defines the Successive Carrier Name Person. This is based on the TDED 3412 definition and is defined in
      * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004602_UN01001642.
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
@@ -59,7 +59,7 @@ public class SuccessiveCarrierInformation {
      * which allows a maximum length of 35 characters.
      */
     @Size(min = 2, max = 60)
-    private String successiveCarrierPersonName;
+    private String successiveCarrierNamePerson;
 
     /**
      * This field defines the Successive Carrier Postcode. This is based on the TDED 3251 definition and is defined in
@@ -91,7 +91,7 @@ public class SuccessiveCarrierInformation {
     private Instant successiveCarrierSignatureDate;
 
     /**
-     * This field defines the Successive Carrier Street Name. This is based on the TDED 3042 definition and is defined
+     * This field defines the Successive Carrier Street. This is based on the TDED 3042 definition and is defined
      * in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004603_UN01004543.
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
@@ -100,7 +100,7 @@ public class SuccessiveCarrierInformation {
      * which allows a maximum length of 256 characters.
      */
     @Size(min = 2, max = 60)
-    private String successiveCarrierStreetName;
+    private String successiveCarrierStreet;
 
     @Valid
     private SuccessiveCarrierContactInformation successiveCarrierContactInformation;

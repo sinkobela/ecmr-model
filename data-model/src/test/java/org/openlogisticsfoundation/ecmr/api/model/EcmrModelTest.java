@@ -156,12 +156,12 @@ class EcmrModelTest {
         final SuccessiveCarrierInformation successiveCarrierInformation = new SuccessiveCarrierInformation();
         successiveCarrierInformation.setSuccessiveCarrierCity("successive carrier city");
         successiveCarrierInformation.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
-        successiveCarrierInformation.setSuccessiveCarrierName("successive carrier name");
-        successiveCarrierInformation.setSuccessiveCarrierPersonName("successive carrier person name");
+        successiveCarrierInformation.setSuccessiveCarrierNameCompany("successive carrier name company");
+        successiveCarrierInformation.setSuccessiveCarrierNamePerson("successive carrier name person");
         successiveCarrierInformation.setSuccessiveCarrierPostcode("successive carrier postcode");
         successiveCarrierInformation.setSuccessiveCarrierSignature(signature);
         successiveCarrierInformation.setSuccessiveCarrierSignatureDate(now);
-        successiveCarrierInformation.setSuccessiveCarrierStreetName("successive carrier street name");
+        successiveCarrierInformation.setSuccessiveCarrierStreet("successive carrier street");
         successiveCarrierInformation.setSuccessiveCarrierContactInformation(successiveCarrierContactInformation);
 
         // area 8
