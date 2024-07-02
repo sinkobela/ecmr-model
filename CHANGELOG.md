@@ -1,5 +1,11 @@
 # eCMR data model Versions:
 
+0.2.9 (2024-06-28)
+---------------------------
+
+* Add `EcmrStatus` as field of `EcmrModel`.
+  * Possible values are: `NEW`, `LOADING`, `IN_TRANSPORT`, `ARRIVED_AT_DESTINATION`
+
 0.2.8 (2024-06-25)
 ---------------------------
 

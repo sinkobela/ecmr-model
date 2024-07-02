@@ -19,4 +19,6 @@ public class EcmrModel {
     @NotNull
     @Valid
     private EcmrConsignment ecmrConsignment;
+
+    private EcmrStatus ecmrStatus;
 }
