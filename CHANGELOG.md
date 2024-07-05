@@ -1,5 +1,14 @@
 # eCMR data model Versions:
 
+0.2.11 (2024-07-05)
+---------------------------
+
+* Make `PayerType` enum fields upper case:
+  * Sender -> SENDER
+  * Consignee -> CONSIGNEE
+* Declare field `ecmrStatus` of 'EcmrModel' to use `JsonFormat.Shape.STRING`
+* Update documentation
+
 0.2.10 (2024-07-05)
 ---------------------------
 

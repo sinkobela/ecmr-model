@@ -41,11 +41,25 @@ For every class each attribute including datatype, value range, constraints and 
 |*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
 
 |ecmrId|String|<<Defaults Values, default range>>|no|- |- |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|ecmrStatus|<<EcmrStatus>>|-|-|-|An enum of the <<EcmrStatus>> to describe the ecmr status|The Format is set to JsonFormat in shape of a String
 |ecmrConsignment|<<EcmrConsignment>>|-|no|1:1 |- |-
 |createdBy|String|-|no| |- |The author of the eCMR
 |createdAt|Instant|-|no|- |- |The point in time the eCMR was created
 |editedBy|String|-|no| |- |The editor of this version of the eCMR
 |editedAt|Instant|-|no|- |- |The point in time this version of the eCMR was edited
+|===
+
+{nbsp}
+
+==== EcmrStatus
+[cols="1,1,1"]
+|===
+| EcmrStatus |Datatype | Description
+
+|NEW|<<EcmrStatus>> (Enum)|Newly created eCMR
+|LOADING|<<EcmrStatus>> (Enum)|eCMR with loading status
+|IN_TRANSPORT|<<EcmrStatus>> (Enum)|eCMR with in transport status
+|ARRIVED_AT_DESTINATION|<<EcmrStatus>> (Enum)|eCMR with arrived at destination status
 |===
 
 {nbsp}
@@ -554,8 +568,8 @@ customChargeCustomsDuties|<<CustomCharge>>|-|-|- |The value of the custom charge
 |===
 | PayerType |Datatype | Description
 
-|Sender|<<PayerType>> (Enum)|The sender of the transaction
-|Consignee|<<PayerType>> (Enum)|The consignee of the transaction
+|SENDER|<<PayerType>> (Enum)|The sender of the transaction
+|CONSIGNEE|<<PayerType>> (Enum)|The consignee of the transaction
 |===
 
 

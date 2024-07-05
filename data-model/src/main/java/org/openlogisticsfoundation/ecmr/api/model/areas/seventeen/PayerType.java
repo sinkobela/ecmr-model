@@ -11,6 +11,6 @@ package org.openlogisticsfoundation.ecmr.api.model.areas.seventeen;
  * Enum representing the types of payers in a transaction.
  */
 public enum PayerType {
-    Sender,
-    Consignee
+    SENDER,
+    CONSIGNEE
 }

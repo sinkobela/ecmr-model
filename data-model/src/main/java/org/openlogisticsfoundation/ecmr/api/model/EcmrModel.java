@@ -24,6 +24,7 @@ public class EcmrModel {
     @Valid
     private EcmrConsignment ecmrConsignment;
 
+    @JsonFormat(shape = JsonFormat.Shape.STRING)
     private EcmrStatus ecmrStatus;
 
     /**

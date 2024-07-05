@@ -52,6 +52,8 @@ import org.openlogisticsfoundation.ecmr.api.model.compositions.Item;
 import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalUnit;
 import java.util.List;
 
 /**
@@ -206,22 +208,22 @@ class EcmrModelTest {
         final ToBePaidBy toBePaidBy = new ToBePaidBy();
         CustomCharge customChargeCarriage = new CustomCharge();
         customChargeCarriage.setCurrency("EUR");
-        customChargeCarriage.setPayer(PayerType.Consignee);
+        customChargeCarriage.setPayer(PayerType.CONSIGNEE);
         customChargeCarriage.setValue(1f);
         toBePaidBy.setCustomChargeCarriage(customChargeCarriage);
         CustomCharge customChargeSupplementary = new CustomCharge();
         customChargeSupplementary.setCurrency("EUR");
-        customChargeSupplementary.setPayer(PayerType.Sender);
+        customChargeSupplementary.setPayer(PayerType.SENDER);
         customChargeSupplementary.setValue(5f);
         toBePaidBy.setCustomChargeSupplementary(customChargeSupplementary);
         CustomCharge customChargeDuties = new CustomCharge();
         customChargeDuties.setCurrency("EUR");
-        customChargeDuties.setPayer(PayerType.Consignee);
+        customChargeDuties.setPayer(PayerType.CONSIGNEE);
         customChargeDuties.setValue(100f);
         toBePaidBy.setCustomChargeCustomsDuties(customChargeDuties);
         CustomCharge customChargeOther = new CustomCharge();
         customChargeOther.setCurrency("EUR");
-        customChargeOther.setPayer(PayerType.Consignee);
+        customChargeOther.setPayer(PayerType.CONSIGNEE);
         customChargeOther.setValue(1f);
         toBePaidBy.setCustomChargeOther(customChargeOther);
 
@@ -324,6 +326,11 @@ class EcmrModelTest {
 
         final EcmrModel ecmrModel = new EcmrModel();
         ecmrModel.setEcmrConsignment(ecmrConsignment);
+        ecmrModel.setEcmrStatus(EcmrStatus.NEW);
+        ecmrModel.setCreatedAt(now);
+        ecmrModel.setCreatedBy("Creator");
+        ecmrModel.setEditedAt(now.plus(2, ChronoUnit.HOURS));
+        ecmrModel.setEditedBy("Editor");
         final ObjectWriter objectWriter = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .writerWithDefaultPrettyPrinter();
