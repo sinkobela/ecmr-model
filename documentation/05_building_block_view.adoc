@@ -42,6 +42,10 @@ For every class each attribute including datatype, value range, constraints and 
 
 |ecmrId|String|<<Defaults Values, default range>>|no|- |- |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |ecmrConsignment|<<EcmrConsignment>>|-|no|1:1 |- |-
+|createdBy|String|-|no| |- |The author of the eCMR
+|createdAt|Instant|-|no|- |- |The point in time the eCMR was created
+|editedBy|String|-|no| |- |The editor of this version of the eCMR
+|editedAt|Instant|-|no|- |- |The point in time this version of the eCMR was edited
 |===
 
 {nbsp}

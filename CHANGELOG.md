@@ -1,5 +1,10 @@
 # eCMR data model Versions:
 
+0.2.10 (2024-07-05)
+---------------------------
+
+* Add fields `createdAt`, `createdBy`, `editedAt`, `editedBy` to `EcmrModel`.
+
 0.2.9 (2024-06-28)
 ---------------------------
 
