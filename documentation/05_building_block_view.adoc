@@ -215,7 +215,7 @@ The email and phone fields are essential for communication purposes in logistics
 ==== ConsigneeCountryCode
 
 This class represents the Consignee Country.
-This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004603_UN01004547.
+This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004603_UN01004546.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -316,7 +316,7 @@ The email and phone fields are essential for communication purposes in logistics
 ==== CarrierCountryCode
 
 This class defines the Carrier Country.
-This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004214_UN01004603_UN01004547.
+This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004214_UN01004603_UN01004546.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -369,7 +369,7 @@ The email and phone fields are essential for communication purposes in logistics
 ==== SuccessiveCarrierCountryCode
 
 This class defines the Successive Carrier Country.
-This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004603_UN01004547.
+This is based on the TDED 3206 definition and is defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004603_UN01004546.
 
 [cols="2,2,1,1,1,2,2"]
 |===
@@ -712,7 +712,7 @@ Area Twenty is currently not in use.
 |===
 |*Name*|Variable|UN/CEFACT|TDED
 // One start
-|senderNameCompany|<<SenderInformation>> -> senderNameCompany |eCMR_UN01004159_UN01004212_UN01004602_UN01001642
+|senderNameCompany|<<SenderInformation>> -> senderNameCompany |eCMR_UN01004159_UN01004212_UN01004598
 |3036
 
 |senderNamePerson|<<SenderInformation>> -> senderNamePerson|eCMR_UN01004159_UN01004212_UN01004602_UN01001642|3412
@@ -723,7 +723,7 @@ Area Twenty is currently not in use.
 
 |senderCity|<<SenderInformation>> -> senderCity|eCMR_UN01004159_UN01004212_UN01004603_UN01004544|3164
 
-|senderCountryCode|<<SenderCountryCode>> -> senderCountryCode|eCMR_UN01004159_UN01004212_UN01004603_UN01004547|3206
+|senderCountryCode|<<SenderCountryCode>> -> senderCountryCode|eCMR_UN01004159_UN01004212_UN01004603_UN01004546|3206
 // One end
 // Two start
 |consigneeNameCompany|<<ConsigneeInformation>> -> consigneeNameCompany|eCMR_UN01004159_UN01004213_UN01004598|3036
@@ -760,12 +760,12 @@ Area Twenty is currently not in use.
 
 |carrierCity|<<CarrierInformation>> -> carrierCity|eCMR_UN01004159_UN01004214_UN01004603_UN01004544|3164
 
-|carrierCountryCode|<<CarrierCountryCode>> -> carrierCountryCode|eCMR_UN01004159_UN01004214_UN01004603_UN01004547|3206
+|carrierCountryCode|<<CarrierCountryCode>> -> carrierCountryCode|eCMR_UN01004159_UN01004214_UN01004603_UN01004546|3206
 // Six end
 // Seven start
 |successiveCarrierCity|<<SuccessiveCarrierInformation>> -> successiveCarrierCity|eCMR_UN01004159_UN01004227_UN01004603_UN01004544|3164
 
-|successiveCarrierCountryCode|<<SuccessiveCarrierCountryCode>> -> successiveCarrierCountryCode|eCMR_UN01004159_UN01004227_UN01004603_UN01004547|3206
+|successiveCarrierCountryCode|<<SuccessiveCarrierCountryCode>> -> successiveCarrierCountryCode|eCMR_UN01004159_UN01004227_UN01004603_UN01004546|3206
 
 |successiveCarrierNameCompany|<<SuccessiveCarrierInformation>> -> successiveCarrierNameCompany|eCMR_UN01004159_UN01004227_UN01004598|3036
 

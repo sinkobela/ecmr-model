@@ -30,8 +30,8 @@
     },
     "takingOverTheGoods" : {
       "takingOverTheGoodsPlace" : "logistics taking over the goods",
-      "logisticsTimeOfArrivalDateTime" : "2024-06-13T13:56:31.465+0000",
-      "logisticsTimeOfDepartureDateTime" : "2024-06-13T13:56:31.465+0000"
+      "logisticsTimeOfArrivalDateTime" : "2024-07-10T09:56:58.638Z",
+      "logisticsTimeOfDepartureDateTime" : "2024-07-10T09:56:58.638Z"
     },
     "deliveryOfTheGoods" : {
       "logisticsLocationCity" : "logistics location name",
@@ -41,9 +41,9 @@
       "transportInstructionsDescription" : "Transport Instructions Description"
     },
     "carrierInformation" : {
-      "carrierName" : "Carrier Name",
-      "carrierPersonName" : "Carrier Person (Name)",
-      "carrierStreetName" : "Carrier Street Name",
+      "carrierNameCompany" : "Carrier Name",
+      "carrierNamePerson" : "Carrier Person (Name)",
+      "carrierStreet" : "Carrier Street",
       "carrierPostcode" : "Carrier Postcode",
       "carrierCity" : "Carrier City",
       "carrierCountryCode" : {
@@ -56,14 +56,14 @@
         "phone" : "+49000000000000"
       }
     },
-    "successiveCarriers" : {
+    "successiveCarrierInformation" : {
       "successiveCarrierCity" : "successive carrier city",
       "successiveCarrierCountryCode" : {
         "region" : "Example region",
         "value" : "EX"
       },
-      "successiveCarrierName" : "successive carrier name",
-      "successiveCarrierPersonName" : "successive carrier person name",
+      "successiveCarrierNameCompany" : "successive carrier name company",
+      "successiveCarrierNamePerson" : "successive carrier name person",
       "successiveCarrierPostcode" : "successive carrier postcode",
       "successiveCarrierSignature" : {
         "type" : "signature-type",
@@ -73,11 +73,11 @@
         "userPostCode" : "userPostCode",
         "userCity" : "userCity",
         "userCountry" : "userCountry",
-        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "timestamp" : "2024-07-10T09:56:58.638Z",
         "data" : ""
       },
-      "successiveCarrierSignatureDate" : "2024-06-13T13:56:31.465+0000",
-      "successiveCarrierStreetName" : "successive carrier street name",
+      "successiveCarrierSignatureDate" : "2024-07-10T09:56:58.638Z",
+      "successiveCarrierStreet" : "successive carrier street",
       "successiveCarrierContactInformation" : {
         "email" : "successiveCarrier@email.info",
         "phone" : "+49000000000000"
@@ -93,7 +93,7 @@
         "userPostCode" : "userPostCode",
         "userCity" : "userCity",
         "userCountry" : "userCountry",
-        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "timestamp" : "2024-07-10T09:56:58.638Z",
         "data" : ""
       }
     },
@@ -125,10 +125,26 @@
       "customSpecialAgreement" : "custom special agreement"
     },
     "toBePaidBy" : {
-      "customChargeCarriage" : 100000000,
-      "customChargeSupplementary" : 100000000,
-      "customChargeCustomsDuties" : 100000000,
-      "customChargeOther" : 100000000
+      "customChargeCarriage" : {
+        "value" : 1.0,
+        "currency" : "EUR",
+        "payer" : "CONSIGNEE"
+      },
+      "customChargeSupplementary" : {
+        "value" : 5.0,
+        "currency" : "EUR",
+        "payer" : "SENDER"
+      },
+      "customChargeCustomsDuties" : {
+        "value" : 100.0,
+        "currency" : "EUR",
+        "payer" : "CONSIGNEE"
+      },
+      "customChargeOther" : {
+        "value" : 1.0,
+        "currency" : "EUR",
+        "payer" : "CONSIGNEE"
+      }
     },
     "otherUsefulParticulars" : {
       "customParticulars" : "custom particular"
@@ -137,7 +153,7 @@
       "customCashOnDelivery" : 100000000
     },
     "established" : {
-      "customEstablishedDate" : "2024-06-13T13:56:31.465+0000",
+      "customEstablishedDate" : "2024-07-10T09:56:58.638Z",
       "customEstablishedIn" : "custom established in"
     },
     "signatureOrStampOfTheSender" : {
@@ -149,7 +165,7 @@
         "userPostCode" : "userPostCode",
         "userCity" : "userCity",
         "userCountry" : "userCountry",
-        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "timestamp" : "2024-07-10T09:56:58.638Z",
         "data" : ""
       }
     },
@@ -162,7 +178,7 @@
         "userPostCode" : "userPostCode",
         "userCity" : "userCity",
         "userCountry" : "userCountry",
-        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "timestamp" : "2024-07-10T09:56:58.638Z",
         "data" : ""
       }
     },
@@ -177,12 +193,12 @@
         "userPostCode" : "userPostCode",
         "userCity" : "userCity",
         "userCountry" : "userCountry",
-        "timestamp" : "2024-06-13T13:56:31.465+0000",
+        "timestamp" : "2024-07-10T09:56:58.638Z",
         "data" : ""
       },
-      "consigneeSignatureDate" : "2024-06-13T13:56:31.465+0000",
-      "consigneeTimeOfArrival" : "2024-06-13T13:56:31.465+0000",
-      "consigneeTimeOfDeparture" : "2024-06-13T13:56:31.465+0000"
+      "consigneeSignatureDate" : "2024-07-10T09:56:58.638Z",
+      "consigneeTimeOfArrival" : "2024-07-10T09:56:58.638Z",
+      "consigneeTimeOfDeparture" : "2024-07-10T09:56:58.638Z"
     },
     "nonContractualPartReservedForTheCarrier" : {
       "nonContractualCarrierRemarks" : "non contractual carrier remarks"
@@ -190,5 +206,10 @@
     "referenceIdentificationNumber" : {
       "value" : "reference identification number"
     }
-  }
+  },
+  "ecmrStatus" : "NEW",
+  "createdAt" : "2024-07-10T09:56:58.638Z",
+  "createdBy" : "Creator",
+  "editedAt" : "2024-07-10T11:56:58.638Z",
+  "editedBy" : "Editor"
 }

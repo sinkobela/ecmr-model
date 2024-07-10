@@ -1,12 +1,24 @@
 # eCMR data model Versions:
 
+0.2.12 (2024-07-10)
+---------------------------
+
+**Source-Code:**
+  * Remove cefact fields from `*CountryCode` types (they were remove in all other types in version `0.2.1`).
+
+**Documentation:**
+* Fix cefact numbers:
+  * `*CountryCode` (ends with `UN01004546` instead of `UN01004547` (Country Name)).
+  * `senderNameCompany` (formerly falsely used the same as `senderNamePerson`).
+* Update JSON example to be in sync with previously changes.
+
 0.2.11 (2024-07-05)
 ---------------------------
 
 * Make `PayerType` enum fields upper case:
   * Sender -> SENDER
   * Consignee -> CONSIGNEE
-* Declare field `ecmrStatus` of 'EcmrModel' to use `JsonFormat.Shape.STRING`
+* Declare field `ecmrStatus` of `EcmrModel` to use `JsonFormat.Shape.STRING`
 * Update documentation
 
 0.2.10 (2024-07-05)

@@ -7,23 +7,17 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Data;
+
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
 
 /**
  * This class defines the Carrier Country. This is based on the TDED 3206 definition and is defined in
- * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004214_UN01004603_UN01004547.
+ * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004214_UN01004603_UN01004546.
  */
 @Data
 public class CarrierCountryCode {
-
-    /**
-     * UN/CEFACT reference.
-     */
-    @JsonIgnore
-    private final String cefact = "eCMR_UN01004159_UN01004214_UN01004603_UN01004547";
 
     /**
      * The region or state of the carrier.
@@ -32,7 +26,6 @@ public class CarrierCountryCode {
      * <p>
      * This field can include spaces, letters, and hyphens.
      */
-
     @Size(min = 2, max = 60)
     private String region;
 
@@ -48,7 +41,6 @@ public class CarrierCountryCode {
      * The maximum length of 2 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-
     @Size(min = 2, max = 2)
     @Pattern(regexp = "^[A-Z]{2}$")
     private String value;

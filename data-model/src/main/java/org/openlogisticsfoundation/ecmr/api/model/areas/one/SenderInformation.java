@@ -20,7 +20,7 @@ public class SenderInformation {
 
     /**
      * This field defines the Sender Name Company. This is based on the TDED 3036 definition and is defined in
-     * TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004602_UN01001642.
+     * TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004212_UN01004598.
      * <p>
      * The data type is string, with a maximum length of 255 characters.
      * <p>

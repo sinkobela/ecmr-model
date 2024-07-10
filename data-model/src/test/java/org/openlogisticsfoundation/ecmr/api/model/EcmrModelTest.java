@@ -53,7 +53,6 @@ import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.time.temporal.TemporalUnit;
 import java.util.List;
 
 /**
@@ -67,7 +66,7 @@ class EcmrModelTest {
     @DisplayName("print ecmr data as json")
     void printEcmrDataAsJson() {
         // arrange
-        final Instant now = Instant.now();
+        final Instant now = Instant.parse("2024-07-10T09:56:58.638Z");
         final Signature signature = new Signature();
         signature.setType("signature-type");
         signature.setUserName("userName");
@@ -141,7 +140,7 @@ class EcmrModelTest {
         carrierInformation.setCarrierNameCompany("Carrier Name");
         carrierInformation.setCarrierNamePerson("Carrier Person (Name)");
         carrierInformation.setCarrierPostcode("Carrier Postcode");
-        carrierInformation.setCarrierStreet("Carrier Street Name");
+        carrierInformation.setCarrierStreet("Carrier Street");
         carrierInformation.setCarrierCity("Carrier City");
         carrierInformation.setCarrierLicensePlate("Carrier License Plate");
         carrierInformation.setCarrierCountryCode(carrierCountryCode);
