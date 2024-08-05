@@ -1,10 +1,15 @@
 # eCMR data model Versions:
 
+0.2.13 (2024-08-05)
+---------------------------
+
+* Fix: Fields with type `Signature` should have `@Valid` annotation
+
 0.2.12 (2024-07-10)
 ---------------------------
 
 **Source-Code:**
-  * Remove cefact fields from `*CountryCode` types (they were remove in all other types in version `0.2.1`).
+* Remove cefact fields from `*CountryCode` types (they were remove in all other types in version `0.2.1`).
 
 **Documentation:**
 * Fix cefact numbers:

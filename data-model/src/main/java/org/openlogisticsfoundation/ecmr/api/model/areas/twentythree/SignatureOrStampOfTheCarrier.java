@@ -10,7 +10,7 @@ package org.openlogisticsfoundation.ecmr.api.model.areas.twentythree;
 import lombok.Data;
 import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
-import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
 
 /**
  * eCMR area 23.
@@ -23,6 +23,6 @@ public class SignatureOrStampOfTheCarrier {
      * <p>
      * The data type is Signature, representing the signature information.
      */
-    @Size(min = 2, max = 1000)
+    @Valid
     private Signature carrierSignature;
 }
