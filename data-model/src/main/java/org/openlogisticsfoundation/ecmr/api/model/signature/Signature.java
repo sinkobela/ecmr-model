@@ -8,7 +8,6 @@
 package org.openlogisticsfoundation.ecmr.api.model.signature;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 import java.time.Instant;
@@ -40,6 +39,5 @@ public class Signature {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC")
     private Instant timestamp;
 
-    @Size(min = 2, max = 1000)
     private String data;
 }

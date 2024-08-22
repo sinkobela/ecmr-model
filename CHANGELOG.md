@@ -1,5 +1,10 @@
 # eCMR data model Versions:
 
+0.2.14 (2024-08-22)
+---------------------------
+
+* Fix: Remove validation of `Signature` fields entirely
+
 0.2.13 (2024-08-05)
 ---------------------------
 

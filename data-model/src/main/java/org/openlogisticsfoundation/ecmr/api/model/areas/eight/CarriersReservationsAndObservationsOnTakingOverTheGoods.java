@@ -35,6 +35,5 @@ public class CarriersReservationsAndObservationsOnTakingOverTheGoods {
      * <p>
      * The data type is Signature.
      */
-    @Size(min = 2, max = 512)
     private Signature senderReservationsObservationsSignature;
 }

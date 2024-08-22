@@ -75,7 +75,6 @@ public class SuccessiveCarrierInformation {
      * <p>
      * The data type is Signature, with a minimum length of 2 characters and a maximum length of 1000 characters.
      */
-    @Valid
     private Signature successiveCarrierSignature;
 
     /**

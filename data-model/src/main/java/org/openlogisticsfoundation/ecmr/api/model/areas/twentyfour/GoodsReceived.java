@@ -11,7 +11,6 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 import java.time.Instant;
 
@@ -43,7 +42,6 @@ public class GoodsReceived {
      * <p>
      * The data type is Signature, representing the signature information.
      */
-    @Valid
     private Signature consigneeSignature;
 
     /**
