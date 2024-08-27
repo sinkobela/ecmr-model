@@ -43,10 +43,9 @@ public class SuccessiveCarrierInformation {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
      * <p>
-     * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
+     * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-    @Size(min = 2, max = 60)
     private String successiveCarrierNameCompany;
 
     /**
@@ -95,10 +94,9 @@ public class SuccessiveCarrierInformation {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
      * <p>
-     * The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard,
-     * which allows a maximum length of 256 characters.
+     * The maximum length of 255 characters is conformance to UN/CEFACT Standard.
      */
-    @Size(min = 2, max = 60)
+    @Size(min = 2, max = 255)
     private String successiveCarrierStreet;
 
     @Valid

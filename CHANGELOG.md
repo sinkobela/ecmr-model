@@ -1,5 +1,10 @@
 # eCMR data model Versions:
 
+0.2.15 (2024-08-27)
+---------------------------
+
+* Fix: Set `...CompanyName` validation to default 255 characters
+
 0.2.14 (2024-08-22)
 ---------------------------
 

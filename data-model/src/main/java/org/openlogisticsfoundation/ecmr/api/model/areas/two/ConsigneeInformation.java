@@ -22,7 +22,10 @@ public class ConsigneeInformation {
      * This field represents the Consignee Name or Company. This is based on the TDED 3036 definition and is defined in
      * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004213_UN01004598.
      * <p>
-     * It is a string with a maximum length of 255 characters.
+     * The data type is string, with a maximum length of 255 characters.
+     * <p>
+     * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
+     * which allows a maximum length of 35 characters.
      */
     private String consigneeNameCompany;
 

@@ -24,8 +24,8 @@ public class CarrierInformation {
      * <p>
      * The data type is string, with a maximum length of 255 characters.
      * <p>
-     * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of
-     * 255 characters.
+     * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
+     * which allows a maximum length of 35 characters.
      */
     private String carrierNameCompany;
 

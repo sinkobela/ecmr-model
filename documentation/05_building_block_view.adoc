@@ -355,7 +355,7 @@ The email and phone fields are essential for communication purposes in logistics
 
 |successiveCarrierCity|String|2 - 60 chars.|-|-|The city, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |successiveCarrierCountry|<<SuccessiveCarrierCountryCode>>|-|-|1:1|-|-
-|successiveCarrierNameCompany|String|2 - 60 chars.|-|-|The name, expressed as text, of the successive carriers company. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|successiveCarrierNameCompany|String|2 - 255 chars.|-|-|The name, expressed as text, of the successive carriers company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |successiveCarrierNamePerson|String|2 - 60 chars.|-|-|The name, expressed as text, of this successive carrier person. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |successiveCarrierPostcode|String|2 - 17 chars.|-|-|The postcode, expressed as text, of this successive carrier. |UN/CEFACT conform
 |successiveCarrierSignature|<<Signature>>|2 - 1000 chars.|-|-|- |CUSTOM field / not UN/CEFACT connected
