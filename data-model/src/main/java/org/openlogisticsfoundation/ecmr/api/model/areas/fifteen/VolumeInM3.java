@@ -29,5 +29,5 @@ public class VolumeInM3 {
      */
     @Min(1)
     @Max(9_999)
-    private float supplyChainConsignmentItemGrossVolume;
+    private Integer supplyChainConsignmentItemGrossVolume;
 }

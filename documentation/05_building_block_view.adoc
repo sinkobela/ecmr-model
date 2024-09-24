@@ -515,7 +515,7 @@ The email and phone fields are essential for communication purposes in logistics
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|supplyChainConsignmentItemGrossVolume|float|1 - 9 999|-|- |The gross volume of the supply chain consignment item. |UN/CEFACT Non-conformance (which is integer instead of float).
+|supplyChainConsignmentItemGrossVolume|Integer|1 - 9 999|-|- |The gross volume of the supply chain consignment item. |UN/CEFACT Non-conformance (which is integer instead of float).
 |===
 // 'Fifteen' end
 

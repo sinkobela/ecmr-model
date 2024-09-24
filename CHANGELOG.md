@@ -1,5 +1,15 @@
 # eCMR data model Versions:
 
+0.2.17 (2024-09-24)
+---------------------------
+
+* Fix: Change data type of `...supplyChainConsignmentItemGrossVolume` from float to Integer
+
+0.2.16 (2024-08-29)
+---------------------------
+
+* Fix: CI Pipeline fixes. No changes to the data model.
+
 0.2.15 (2024-08-27)
 ---------------------------
 
