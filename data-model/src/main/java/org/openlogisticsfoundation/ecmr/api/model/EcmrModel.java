@@ -56,4 +56,6 @@ public class EcmrModel {
      * This field defines the editor of this state of the eCMR.
      */
     private String editedBy;
+
+    private String originUrl;
 }
