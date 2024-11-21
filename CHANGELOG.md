@@ -1,4 +1,11 @@
 # eCMR data model Versions:
+0.2.18 (2024-11-20)
+---------------------------
+
+### Added
+- Integration of the `SealedECMR` class into the `EcmrModelTest` to encapsulate ECMR data along with metadata, including the sealer's name and timestamp.
+- Added a new part to the test method `printEcmrDataAsJson` in `EcmrModelTest` to demonstrate the serialization of a `SealedECMR` object to JSON, showcasing the complete ECMR data structure with associated metadata.
+- Updating the documentation to reflect the changes made
 
 0.2.17 (2024-09-24)
 ---------------------------

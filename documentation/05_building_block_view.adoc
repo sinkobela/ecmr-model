@@ -34,6 +34,30 @@ For every class each attribute including datatype, value range, constraints and 
 
 {nbsp}
 
+=== SealedECMR
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
+
+|metadata|<<Metadata>>|-|no|1:1 |- |Contains metadata about the sealed document, including the sealer's name and timestamp.
+|ecmr|<<EcmrModel>>|-|no|1:1 |- |The original eCMR data structure that is sealed.
+|===
+
+{nbsp}
+
+=== Metadata
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
+
+|sealer|String|-|no|- |- |The name of the person who sealed the document.
+|timestamp|Instant|-|no|- |- |The point in time when the document was sealed.
+|===
+
+{nbsp}
+
 === EcmrModel
 
 [cols="2,2,1,1,1,2,2"]

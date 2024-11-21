@@ -124,7 +124,6 @@ class EcmrModelTest {
         deliveryOfTheGoods.setLogisticsLocationOpeningHours("logistics location opening hours");
 
         // area 5
-
         final SendersInstructions sendersInstructions = new SendersInstructions();
         sendersInstructions.setTransportInstructionsDescription("Transport Instructions Description");
 
@@ -330,12 +329,23 @@ class EcmrModelTest {
         ecmrModel.setCreatedBy("Creator");
         ecmrModel.setEditedAt(now.plus(2, ChronoUnit.HOURS));
         ecmrModel.setEditedBy("Editor");
+
+        // metadata setup
+        final SealedEcmr.Metadata metadata = new SealedEcmr.Metadata();
+        metadata.setSealer("Max Mustermann");
+        metadata.setTimestamp(now);
+
+        // create sealed ecmr
+        final SealedEcmr sealedEcmr = new SealedEcmr();
+        sealedEcmr.setMetadata(metadata);
+        sealedEcmr.setEcmr(ecmrModel);
+
         final ObjectWriter objectWriter = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .writerWithDefaultPrettyPrinter();
 
         // act
-        final String json = objectWriter.writeValueAsString(ecmrModel);
+        final String json = objectWriter.writeValueAsString(sealedEcmr);
         System.out.println(json);
     }
 }
