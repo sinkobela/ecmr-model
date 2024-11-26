@@ -1,6 +1,11 @@
 # eCMR with origin information
 
 # eCMR data model Versions:
+0.3.0 (2024-11-18)
+---------------------------
+
+* Add origin information (`originUrl`) as String to `EcmrModel` to support sharing eCMRs between different instances
+
 0.2.18 (2024-11-20)
 ---------------------------
 
@@ -8,11 +13,6 @@
 - Integration of the `SealedECMR` class into the `EcmrModelTest` to encapsulate ECMR data along with metadata, including the sealer's name and timestamp.
 - Added a new part to the test method `printEcmrDataAsJson` in `EcmrModelTest` to demonstrate the serialization of a `SealedECMR` object to JSON, showcasing the complete ECMR data structure with associated metadata.
 - Updating the documentation to reflect the changes made
-
-0.3.0 (2024-11-18)
----------------------------
-
-* Add origin information (`originUrl`) as String to `EcmrModel` to support sharing eCMRs between different instances
 
 0.2.17 (2024-09-24)
 ---------------------------
