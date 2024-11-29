@@ -38,7 +38,7 @@ cache:
 test:
   stage: test
   tags:
-    - ecmr
+    - active
   script:
     - 'cd data-model'
     #    - 'mvn $MAVEN_CLI_OPTS verify'
@@ -67,7 +67,7 @@ coverage:
   # The `visualize` stage does not exist by default.
   stage: visualize
   tags:
-    - ecmr
+    - active
   image: registry.gitlab.com/haynes/jacoco2cobertura:1.0.9
   script:
     # convert report from jacoco to cobertura, using relative project path
@@ -84,23 +84,15 @@ coverage:
 code_quality:
   stage: test
   tags:
-    - ecmr
+    - active
   variables:
     CODECLIMATE_REGISTRY_USERNAME: $CI_REGISTRY_USER
     CODECLIMATE_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
 
-#code_quality_html:
-#  stage: test
-#  extends: code_quality
-#  variables:
-#    REPORT_FORMAT: html
-#  tags:
-#    - ecmr
-
 third-party-license-check:
   stage: test
   tags:
-    - ecmr
+    - active
   variables:
     REFERENCE_LICENSES_FILE: $CI_PROJECT_DIR/data-model/third-party-licenses/third-party-licenses.txt
     GENERATED_LICENSES_FILE: $CI_PROJECT_DIR/data-model/target/generated-sources/license/THIRD-PARTY.txt
@@ -126,7 +118,6 @@ third-party-license-check:
     - when: on_success
       allow_failure: true
 
-
 # To deploy packages from CI, create a `ci_settings.xml` file
 # For deploying packages to GitLab's Maven Repository: See https://docs.gitlab.com/ee/user/packages/maven_repository/index.html#create-maven-packages-with-gitlab-cicd for more details.
 # Please note: The GitLab Maven Repository is currently only available in GitLab Premium / Ultimate.
@@ -134,7 +125,7 @@ third-party-license-check:
 deploy:
   stage: archive
   tags:
-    - ecmr
+    - active
   script:
     - 'cd data-model'
     - 'mvn deploy -s ci_settings.xml'
