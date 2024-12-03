@@ -25,8 +25,7 @@ variables:
     -DinstallAtEnd=true
     -DdeployAtEnd=true
 
-# Use the same image that is used to build from docker
-image: maven:3.8.6-openjdk-18-slim
+image: maven:3.9.9-eclipse-temurin-21-alpine
 
 # Cache downloaded dependencies and plugins between builds.
 # To keep cache across branches add 'key: "$CI_JOB_NAME"'
@@ -49,11 +48,9 @@ test:
       junit:
         - $CI_PROJECT_DIR/data-model/target/site/jacoco/jacoco.xml
         - $CI_PROJECT_DIR/data-model/target/surefire-reports/TEST-*.xml
-        - $CI_PROJECT_DIR/data-model/target/failsafe-reports/TEST-*.xml
     paths:
       - $CI_PROJECT_DIR/data-model/target/site/jacoco/jacoco.xml
       - $CI_PROJECT_DIR/data-model/target/surefire-reports/TEST-*.xml
-      - $CI_PROJECT_DIR/data-model/target/failsafe-reports/TEST-*.xml
   rules:
     # Make this job available in branch pipelines (variable CI_COMMIT_BRANCH exists) and merge request pipelines (variable CI_MERGE_REQUEST_IID exists)
     # Job is not allowed to fail in MRs
@@ -68,7 +65,7 @@ coverage:
   stage: visualize
   tags:
     - active
-  image: registry.gitlab.com/haynes/jacoco2cobertura:1.0.9
+  image: registry.gitlab.com/haynes/jacoco2cobertura
   script:
     # convert report from jacoco to cobertura, using relative project path
     - python /opt/cover2cover.py $CI_PROJECT_DIR/data-model/target/site/jacoco/jacoco.xml $CI_PROJECT_DIR/src/main/java/ > $CI_PROJECT_DIR/cobertura.xml
