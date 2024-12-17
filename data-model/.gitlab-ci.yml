@@ -9,6 +9,8 @@ stages:
   - deploy
 
 variables:
+  
+  DOCKER_HOST: "unix:///var/run/docker.sock"
 
   MAVEN_OPTS: >-
     -Dhttps.protocols=TLSv1.2
@@ -86,6 +88,7 @@ code_quality:
     CODECLIMATE_REGISTRY_USERNAME: $CI_REGISTRY_USER
     CODECLIMATE_REGISTRY_PASSWORD: $CI_REGISTRY_PASSWORD
     DOCKER_HOST: "tcp://docker:2375"
+  rules:
 
 third-party-license-check:
   stage: test

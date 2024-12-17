@@ -8,7 +8,6 @@ variables:
   DOCKER_TLS_CERTDIR: ""
   # Set Docker Host to GitLab Registry
   # DOCKER_HOST: "tcp://0.0.0.0:2375"
-  DOCKER_HOST: "unix:///var/run/docker.sock"
   # See Code Quality Image
   # DOCKER_DRIVER: overlay2
   # DOCKER_TLS_VERIFY: 1
