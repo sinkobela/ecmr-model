@@ -28,11 +28,14 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.twentysix.ReferenceIdent
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentythree.SignatureOrStampOfTheCarrier;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo.SignatureOrStampOfTheSender;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeInformation;
+import org.openlogisticsfoundation.ecmr.api.model.areas.two.MultiConsigneeShipment;
 import org.openlogisticsfoundation.ecmr.api.model.compositions.Item;
+import org.openlogisticsfoundation.ecmr.api.model.validation.ValidMultiConsigneeShipment;
 
 import java.util.List;
 
 @Data
+@ValidMultiConsigneeShipment
 public class EcmrConsignment {
 
     // area 1
@@ -41,6 +44,9 @@ public class EcmrConsignment {
     private SenderInformation senderInformation;
 
     // area 2
+
+    @Valid
+    private MultiConsigneeShipment multiConsigneeShipment;
 
     @Valid
     private ConsigneeInformation consigneeInformation;

@@ -48,6 +48,7 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo.SignatureOrSta
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeContactInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeCountryCode;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeInformation;
+import org.openlogisticsfoundation.ecmr.api.model.areas.two.MultiConsigneeShipment;
 import org.openlogisticsfoundation.ecmr.api.model.compositions.Item;
 import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
@@ -96,6 +97,9 @@ class EcmrModelTest {
         senderInformation.setSenderContactInformation(senderContactInformation);
 
         // area 2
+        final MultiConsigneeShipment multiConsigneeShipment = new MultiConsigneeShipment();
+        multiConsigneeShipment.setIsMultiConsigneeShipment(false);
+
         final ConsigneeCountryCode consigneeCountryCode = new ConsigneeCountryCode();
         consigneeCountryCode.setValue("EX");
         consigneeCountryCode.setRegion("Example region");
@@ -268,6 +272,7 @@ class EcmrModelTest {
         // area 1
         ecmrConsignment.setSenderInformation(senderInformation);
         // area 2
+        ecmrConsignment.setMultiConsigneeShipment(multiConsigneeShipment);
         ecmrConsignment.setConsigneeInformation(consigneeInformation);
         // area 3
         ecmrConsignment.setTakingOverTheGoods(takingOverTheGoods);

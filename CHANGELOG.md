@@ -1,6 +1,16 @@
 # eCMR with origin information
 
 # eCMR data model Versions:
+0.3.2 (2024-12-20)
+---------------------------
+
+* Add `multiConsigneeShipment` with a Boolean field `isMultiConsigneeShipment` to the area TWO
+
+0.3.1 (2024-12-10)
+---------------------------
+
+* Add `SealedDocument`
+
 0.3.0 (2024-11-18)
 ---------------------------
 

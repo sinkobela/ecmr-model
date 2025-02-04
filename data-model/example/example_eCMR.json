@@ -16,6 +16,9 @@
         "phone" : "+49000000000000"
       }
     },
+    "multiConsigneeShipment": {
+      "isMultiConsigneeShipment": false
+    },
     "consigneeInformation" : {
       "consigneeNameCompany" : "consignee name",
       "consigneeNamePerson" : "consignee name person",

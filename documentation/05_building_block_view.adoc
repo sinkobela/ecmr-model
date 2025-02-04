@@ -95,6 +95,7 @@ For every class each attribute including datatype, value range, constraints and 
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |senderInformation|<<SenderInformation>>|-|no|1:1 |- |-
+|multiConsigneeShipment|<<MultiConsigneeShipment>>|-|yes|1:1|- |CUSTOM field / not UN/CEFACT connected, affects usage of consigneeInformation
 |consigneeInformation|<<ConsigneeInformation>>|-|no|1:1 |- |-
 |takingOverTheGoods|<<TakingOverTheGoods>>|-|no|1:1 |- |-
 |deliveryOfTheGoods|<<DeliveryOfTheGoods>>|-|no|1:1 |- |-
@@ -219,6 +220,16 @@ The email and phone fields are essential for communication purposes in logistics
 
 // 'Two' start
 === Two
+
+==== MultiConsigneeShipment
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|isMultiConsigneeShipment |Boolean|- |- |-| Boolean flag indicating whether this shipment has multiple consignees. | If the value is true, then consigneeInformation in the <<EcmrConsignment>> should be empty. In this case, all information about consignees can be found in the documents carried by the driver.
+|===
+{nbsp}
 
 ==== ConsigneeInformation
 
@@ -431,7 +442,7 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |carrierReservationsObservations |String |2 - 512 chars. |- |- |The observations made by the carrier regarding the reservations.|The maximum length of 512 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|senderReservationsObservationsSignature|<<Signature>>|2 - 512 chars.|-|-|-|The signature of the sender reservations and observations. |CUSTOM field / not UN/CEFACT-connected
+|senderReservationsObservationsSignature|<<Signature>>|2 - 512 chars.|-|-|The signature of the sender reservations and observations. |CUSTOM field / not UN/CEFACT-connected
 |===
 // 'Eight' end
 
