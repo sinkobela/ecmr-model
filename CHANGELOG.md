@@ -1,6 +1,12 @@
 # eCMR with origin information
 
 # eCMR data model Versions:
+
+0.3.3 (2025-04-15)
+---------------------------
+
+* Extend max length of `CarrierLicensePlate` to 30 Characters
+
 0.3.2 (2024-12-20)
 ---------------------------
 

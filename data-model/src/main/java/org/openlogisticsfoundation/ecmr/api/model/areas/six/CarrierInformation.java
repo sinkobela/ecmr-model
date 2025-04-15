@@ -79,7 +79,7 @@ public class CarrierInformation {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 15 characters.
      */
-    @Size(min = 2, max = 15)
+    @Size(min = 2, max = 30)
     private String carrierLicensePlate;
 
     @Valid
