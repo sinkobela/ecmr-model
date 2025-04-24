@@ -215,9 +215,7 @@ The email and phone fields are essential for communication purposes in logistics
 
 |email|String|maximum 255 chars.|no|- |The email address of the sender. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
 |phone|String|maximum 32 chars.|no|- |The phone number, expressed as text, of
-the sender, adhering to the ITU-T E.164 standard. |The data type is string,
-which should only contain numbers and can start with a leading '+'. The
-length should not exceed 32 digits.
+the sender, adhering to the ITU-T E.164 standard. | The data type is string, may start with a plus (+), must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
 |===
 // 'One' end
 
@@ -280,9 +278,7 @@ The email and phone fields are essential for communication purposes in logistics
 
 |email|String|maximum 255 chars.|-|- |The email address of the consignee. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
 |phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
-the consignee, adhering to the ITU-T E.164 standard. |The data type is
-string, which should only contain numbers and can start with a leading '+'.
-The length should not exceed 32 digits.
+the consignee, adhering to the ITU-T E.164 standard. |The data type is string, may start with a plus (+), must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
 |===
 // 'Two' end
 
@@ -384,9 +380,7 @@ The email and phone fields are essential for communication purposes in logistics
 
 |email|String|maximum 255 chars.|-|- |The email address of the carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
 |phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
-the carrier,adhering to the ITU-T E.164 standard. |The data type is string,
-which should only contain numbers and can start with a leading '+'. The
-length should not exceed 32 digits.
+the carrier,adhering to the ITU-T E.164 standard. |The data type is string, may start with a plus (+), must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
 |===
 // 'Six' end
 
@@ -441,8 +435,7 @@ The email and phone fields are essential for communication purposes in logistics
 |email|String|maximum 255 chars.|-|- |The email address of the successive carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
 |phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
 the successive carrier, adhering to the ITU-T E.164 standard. |The data type
-is string, which should only contain numbers and can start with a leading '+'
-. The length should not exceed 32 digits.
+is string, may start with a plus (+), must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 charactersT
 |===
 // 'Seven' end
 
