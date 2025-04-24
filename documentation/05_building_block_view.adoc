@@ -76,6 +76,7 @@ For every class each attribute including datatype, value range, constraints and 
 {nbsp}
 
 ==== EcmrStatus
+
 [cols="1,1,1"]
 |===
 | EcmrStatus |Datatype | Description
@@ -185,6 +186,7 @@ _This class may be adapted in the course of the changeover to seals in accordanc
 |senderCountryCode|<<SenderCountryCode>>|-|-|1:1|-|-
 |senderContactInformation|<<SenderContactInformation>>|-|-|1:1|-|-
 |===
+
 {nbsp}
 
 ==== SenderCountryCode
@@ -212,7 +214,10 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |email|String|maximum 255 chars.|no|- |The email address of the sender. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
-|phone|String|maximum 15 chars.|no|- |The phone number, expressed as text, of the sender, adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
+|phone|String|maximum 32 chars.|no|- |The phone number, expressed as text, of
+the sender, adhering to the ITU-T E.164 standard. |The data type is string,
+which should only contain numbers and can start with a leading '+'. The
+length should not exceed 32 digits.
 |===
 // 'One' end
 
@@ -229,6 +234,7 @@ The email and phone fields are essential for communication purposes in logistics
 
 |isMultiConsigneeShipment |Boolean|- |- |-| Boolean flag indicating whether this shipment has multiple consignees. | If the value is true, then consigneeInformation in the <<EcmrConsignment>> should be empty. In this case, all information about consignees can be found in the documents carried by the driver.
 |===
+
 {nbsp}
 
 ==== ConsigneeInformation
@@ -245,6 +251,7 @@ The email and phone fields are essential for communication purposes in logistics
 |consigneeStreet |String|<<Defaults Values, default range>>|- |-|The name, expressed as text, of this street. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 256 characters.
 |consigneeContactInformation|<<ConsigneeContactInformation>>|-|-|1:1|-|-
 |===
+
 {nbsp}
 
 ==== ConsigneeCountryCode
@@ -272,7 +279,10 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |email|String|maximum 255 chars.|-|- |The email address of the consignee. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
-|phone|String|maximum 15 chars.|-|- |The phone number, expressed as text, of the consignee, adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
+|phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the consignee, adhering to the ITU-T E.164 standard. |The data type is
+string, which should only contain numbers and can start with a leading '+'.
+The length should not exceed 32 digits.
 |===
 // 'Two' end
 
@@ -373,7 +383,10 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |email|String|maximum 255 chars.|-|- |The email address of the carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
-|phone|String|maximum 15 chars.|-|- |The phone number, expressed as text, of the carrier,adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
+|phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the carrier,adhering to the ITU-T E.164 standard. |The data type is string,
+which should only contain numbers and can start with a leading '+'. The
+length should not exceed 32 digits.
 |===
 // 'Six' end
 
@@ -426,7 +439,10 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |email|String|maximum 255 chars.|-|- |The email address of the successive carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
-|phone|String|maximum 15 chars.|-|- |The phone number, expressed as text, of the successive carrier, adhering to the ITU-T E.164 standard. |The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
+|phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the successive carrier, adhering to the ITU-T E.164 standard. |The data type
+is string, which should only contain numbers and can start with a leading '+'
+. The length should not exceed 32 digits.
 |===
 // 'Seven' end
 
@@ -587,6 +603,7 @@ customChargeCustomsDuties|<<CustomCharge>>|-|-|- |The value of the custom charge
 |===
 
 ==== CustomCharge
+
 [cols="2,2,2,1,1,2,2"]
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
@@ -599,6 +616,7 @@ customChargeCustomsDuties|<<CustomCharge>>|-|-|- |The value of the custom charge
 {nbsp}
 
 ==== PayerType
+
 [cols="1,1,1"]
 |===
 | PayerType |Datatype | Description
@@ -743,6 +761,7 @@ Area Twenty is currently not in use.
 {nbsp}
 
 === UN/CEFACT Standard
+
 [cols="2,2,2,1"]
 |===
 |*Name*|Variable|UN/CEFACT|TDED
@@ -860,7 +879,6 @@ Area Twenty is currently not in use.
 |nonContractualCarrierRemarks|<<NonContractualPartReservedForTheCarrier>> -> nonContractualCarrierRemarks|eCMR_UN01004159_UNO1004258_UN01004149_UN01006029_UN01006020|4002
 // Twentyfive end
 |===
-
 
 {nbsp}
 

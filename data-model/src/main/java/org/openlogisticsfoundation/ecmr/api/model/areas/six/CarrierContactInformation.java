@@ -32,7 +32,7 @@ public class CarrierContactInformation {
      * <p>
      * The data type is string, which should only contain numbers and can start with a leading '+'. The length should not exceed 15 digits.
      */
-    @Size(max = 15)
-    @Pattern(regexp = "\\+?[0-9]{1,15}")
+    @Size(max = 32)
+    @Pattern(regexp = "^(\\+)?(?=.*\\d)[0-9\\s\\-().]+${1,32}")
     private String phone;
 }

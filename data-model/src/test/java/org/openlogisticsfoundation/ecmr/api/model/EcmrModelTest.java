@@ -10,6 +10,10 @@ package org.openlogisticsfoundation.ecmr.api.model;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
+import jakarta.validation.ValidatorFactory;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -55,6 +59,7 @@ import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Set;
 
 /**
  * This class is used to test the functionality of the EcmrModel class.
@@ -85,7 +90,7 @@ class EcmrModelTest {
         senderCountryCode.setRegion("Example region");
         final SenderContactInformation senderContactInformation = new SenderContactInformation();
         senderContactInformation.setEmail("sender@email.info");
-        senderContactInformation.setPhone("+49000000000000");
+        senderContactInformation.setPhone("+49 - (43210) - 0123456789");
 
         final SenderInformation senderInformation = new SenderInformation();
         senderInformation.setSenderNameCompany("sender name company");
@@ -105,15 +110,16 @@ class EcmrModelTest {
         consigneeCountryCode.setRegion("Example region");
         final ConsigneeContactInformation consigneeContactInformation = new ConsigneeContactInformation();
         consigneeContactInformation.setEmail("consignee@email.info");
-        consigneeContactInformation.setPhone("+49000000000000");
+        consigneeContactInformation.setPhone("+49 - (43210) - 0123456789");
 
         final ConsigneeInformation consigneeInformation = new ConsigneeInformation();
         consigneeInformation.setConsigneeNameCompany("consignee name");
         consigneeInformation.setConsigneeNamePerson("consignee name person");
-        consigneeInformation.setConsigneePostcode("consignee postcode");
+        consigneeInformation.setConsigneePostcode("postcode");
         consigneeInformation.setConsigneeCity("consignee city");
         consigneeInformation.setConsigneeCountryCode(consigneeCountryCode);
         consigneeInformation.setConsigneeStreet("consignee street");
+        consigneeInformation.setConsigneeContactInformation(consigneeContactInformation);
 
         // area 3
         final TakingOverTheGoods takingOverTheGoods = new TakingOverTheGoods();
@@ -137,7 +143,7 @@ class EcmrModelTest {
         carrierCountryCode.setRegion("Example region");
         final CarrierContactInformation carrierContactInformation = new CarrierContactInformation();
         carrierContactInformation.setEmail("carrier@email.info");
-        carrierContactInformation.setPhone("+49000000000000");
+        carrierContactInformation.setPhone("+49 - (43210) - 0123456789");
 
         final CarrierInformation carrierInformation = new CarrierInformation();
         carrierInformation.setCarrierNameCompany("Carrier Name");
@@ -155,14 +161,15 @@ class EcmrModelTest {
         successiveCarrierCountryCode.setRegion("Example region");
         final SuccessiveCarrierContactInformation successiveCarrierContactInformation = new SuccessiveCarrierContactInformation();
         successiveCarrierContactInformation.setEmail("successiveCarrier@email.info");
-        successiveCarrierContactInformation.setPhone("+49000000000000");
+        successiveCarrierContactInformation.setPhone("+49 - (43210) - " +
+            "0123456789");
 
         final SuccessiveCarrierInformation successiveCarrierInformation = new SuccessiveCarrierInformation();
         successiveCarrierInformation.setSuccessiveCarrierCity("successive carrier city");
         successiveCarrierInformation.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
         successiveCarrierInformation.setSuccessiveCarrierNameCompany("successive carrier name company");
         successiveCarrierInformation.setSuccessiveCarrierNamePerson("successive carrier name person");
-        successiveCarrierInformation.setSuccessiveCarrierPostcode("successive carrier postcode");
+        successiveCarrierInformation.setSuccessiveCarrierPostcode("Postcode");
         successiveCarrierInformation.setSuccessiveCarrierSignature(signature);
         successiveCarrierInformation.setSuccessiveCarrierSignatureDate(now);
         successiveCarrierInformation.setSuccessiveCarrierStreet("successive carrier street");
@@ -180,11 +187,11 @@ class EcmrModelTest {
         // area 10
         final MarksAndNos marksAndNos = new MarksAndNos();
         marksAndNos.setLogisticsShippingMarksMarking("logistics shipping marks marking");
-        marksAndNos.setLogisticsShippingMarksCustomBarcode("logistics shipping marks custom barcode");
+        marksAndNos.setLogisticsShippingMarksCustomBarcode("logistics shipping marks custom");
 
         // area 11
         final NumberOfPackages numberOfPackages = new NumberOfPackages();
-        numberOfPackages.setLogisticsPackageItemQuantity(100_000_000);
+        numberOfPackages.setLogisticsPackageItemQuantity(9999);
 
         // area 12
         final MethodOfPacking methodOfPacking = new MethodOfPacking();
@@ -196,11 +203,11 @@ class EcmrModelTest {
 
         // area 14
         final GrossWeightInKg grossWeightInKg = new GrossWeightInKg();
-        grossWeightInKg.setSupplyChainConsignmentItemGrossWeight(100_000_000);
+        grossWeightInKg.setSupplyChainConsignmentItemGrossWeight(99999);
 
         // area 15
         final VolumeInM3 volumeInM3 = new VolumeInM3();
-        volumeInM3.setSupplyChainConsignmentItemGrossVolume(100_000_000);
+        volumeInM3.setSupplyChainConsignmentItemGrossVolume(9999);
 
         // area 16
         final SpecialAgreementsSenderCarrier specialAgreementsSenderCarrier = new SpecialAgreementsSenderCarrier();
@@ -235,7 +242,7 @@ class EcmrModelTest {
 
         // area 19
         final CashOnDelivery cashOnDelivery = new CashOnDelivery();
-        cashOnDelivery.setCustomCashOnDelivery(100_000_000);
+        cashOnDelivery.setCustomCashOnDelivery(999999);
 
         // area 21
         final Established established = new Established();
@@ -352,5 +359,20 @@ class EcmrModelTest {
         // act
         final String json = objectWriter.writeValueAsString(sealedEcmr);
         System.out.println(json);
+
+        Validator validator;
+        try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
+
+            validator = factory.getValidator();
+
+            Set<ConstraintViolation<SealedEcmr>> violations =
+                validator.validate(sealedEcmr);
+
+            for (ConstraintViolation<SealedEcmr> violation : violations) {
+                System.out.println(violation.getPropertyPath() + ": " + violation.getMessage());
+            }
+
+            //  assertEquals(0, results);
+        }
     }
 }
