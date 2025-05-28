@@ -7,9 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.ten;
 
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-import jakarta.validation.constraints.Size;
+import java.util.List;
 
 /**
  * eCMR area 10.
@@ -32,6 +33,6 @@ public class MarksAndNos {
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 35 characters.
      */
-    @Size(min = 2, max = 35)
-    private String logisticsShippingMarksCustomBarcode;
+    @Size(min = 0, max = 32)
+    private List<LogisticsShippingMarksCustomBarcode> logisticsShippingMarksCustomBarcodeList;
 }

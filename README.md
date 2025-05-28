@@ -77,7 +77,7 @@ Electronic Transport Documents"**.
 Maintainers:
 
 * Björn Krämer: (bjoern.kraemer@iml.fraunhofer.de)
-* Jens Leveling: (sens.leveling@iml.fraunhofer.de)
+* Jens Leveling: (jens.leveling@iml.fraunhofer.de)
 
 For general inquiries, please contact info@openlogisticsfoundation.org or visit
 the [official website](https://openlogisticsfoundation.org).

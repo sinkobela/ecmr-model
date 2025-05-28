@@ -7,10 +7,9 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.six;
 
-import lombok.Data;
-
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
+import lombok.Data;
 
 /**
  * eCMR area 6.
@@ -36,7 +35,7 @@ public class CarrierInformation {
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
      */
     @Size(min = 2, max = 60)
-    private String carrierNamePerson;
+    private String carrierDriverName;
 
     /**
      * This field defines the Carrier Street Name. This is based on the TDED 3024 definition and is defined in the TDED

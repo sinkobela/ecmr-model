@@ -2,6 +2,41 @@
 
 # eCMR data model Versions:
 
+1.0 (2025-05-23)
+---------------------------
+
+* EcmrStatus:
+  * Renamed "ARRIVED_AT_DESTINATION" to "DELIVERED"
+* Area:
+  * SIX:
+    * Rename "CarrierPersonName" to "carrierDriverName" in CarrierInformation.
+    * Rename "phone" to "carrierPhone". The phone number of the company.
+    * Add "driverPhone" to CarrierContactInformation. The phone number of the driver (the person).
+  * SEVEN:
+    * Rename "successiveCarrierNamePerson" to "successiveCarrierDriverName" in SuccessiveCarrierInformation.
+    * Rename "phone" to "successiveCarrierPhone". The phone number of the company.
+    * Add "driverPhone" to SuccessiveCarrierContactInformation. The phone number of the driver (the person).
+  * TEN:
+    * Change from one to multiple (32 maximum) barcodes
+    * Change "logisticsShippingMarksCustomBarcode" to "logisticsShippingMarksCustomBarcodeList" ( List of
+      logisticsShippingMarksCustomBarcode), that might
+      contain
+      o to 32 logisticsShippingMarksCustomBarcode
+    * ADD "logisticsShippingMarksCustomBarcode" as a new Class with one attribute "barcode" with a range of 2 until 35
+      characters.
+  * FOURTEEN:
+    * GrossWeightInKg.supplyChainConsignmentItemGrossWeight change datatype from
+      Integer to Float to allow numbers with five integers and two fractions in
+      a range of 0.00 to 99999.00.
+  * FIFTEEN:
+    * VolumeInM3.supplyChainConsignmentItemGrossVolume change datatype from
+      Integer to Float to allow numbers with four integers and two fractions in
+      a range of 0.00 to 9999.00.
+  * NINETEEN:
+    * CashOnDelivery.customCashOnDelivery change datatype from
+      Integer to Float to allow numbers with six integers and two fractions in
+      a range of 0.00 to 999999.00.
+
 0.3.4 (2025-04-24)
 ---------------------------
 

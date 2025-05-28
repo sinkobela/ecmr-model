@@ -7,6 +7,7 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -17,6 +18,7 @@ import jakarta.validation.ValidatorFactory;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestReporter;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eight.CarriersReservationsAndObservationsOnTakingOverTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eighteen.OtherUsefulParticulars;
 import org.openlogisticsfoundation.ecmr.api.model.areas.eleven.NumberOfPackages;
@@ -39,6 +41,7 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierContactInform
 import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierCountryCode;
 import org.openlogisticsfoundation.ecmr.api.model.areas.six.CarrierInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.sixteen.SpecialAgreementsSenderCarrier;
+import org.openlogisticsfoundation.ecmr.api.model.areas.ten.LogisticsShippingMarksCustomBarcode;
 import org.openlogisticsfoundation.ecmr.api.model.areas.ten.MarksAndNos;
 import org.openlogisticsfoundation.ecmr.api.model.areas.thirteen.NatureOfTheGoods;
 import org.openlogisticsfoundation.ecmr.api.model.areas.three.TakingOverTheGoods;
@@ -58,8 +61,11 @@ import org.openlogisticsfoundation.ecmr.api.model.signature.Signature;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * This class is used to test the functionality of the EcmrModel class.
@@ -67,10 +73,26 @@ import java.util.Set;
  */
 class EcmrModelTest {
 
+    /**
+     * This method creates and prints an JSON document of the given SealedEcmr.
+     *
+     * @param sealedEcmr The ecmr to print as json
+     * @throws JsonProcessingException Will be thrown, if given sealedEcmr is
+     *                                 invalid.
+     */
+    private static void printJSONDocument(SealedEcmr sealedEcmr) throws JsonProcessingException {
+        final ObjectWriter objectWriter = new ObjectMapper()
+            .registerModule(new JavaTimeModule())
+            .writerWithDefaultPrettyPrinter();
+        // Create and print JSON via TestReporter.
+        final String json = objectWriter.writeValueAsString(sealedEcmr);
+        System.out.println(json);
+    }
+
     @SneakyThrows
     @Test
-    @DisplayName("print ecmr data as json")
-    void printEcmrDataAsJson() {
+    @DisplayName("Test sealedEcmr Constraints")
+    void testSealedEcmrConstraints(TestReporter testReporter) {
         // arrange
         final Instant now = Instant.parse("2024-07-10T09:56:58.638Z");
         final Signature signature = new Signature();
@@ -143,11 +165,12 @@ class EcmrModelTest {
         carrierCountryCode.setRegion("Example region");
         final CarrierContactInformation carrierContactInformation = new CarrierContactInformation();
         carrierContactInformation.setEmail("carrier@email.info");
-        carrierContactInformation.setPhone("+49 - (43210) - 0123456789");
+        carrierContactInformation.setCarrierPhone("+49 - (43210) - 0123456789");
+        carrierContactInformation.setDriverPhone("+49 - (43210) - 0123456789");
 
         final CarrierInformation carrierInformation = new CarrierInformation();
         carrierInformation.setCarrierNameCompany("Carrier Name");
-        carrierInformation.setCarrierNamePerson("Carrier Person (Name)");
+        carrierInformation.setCarrierDriverName("Carrier Person (Name)");
         carrierInformation.setCarrierPostcode("Carrier Postcode");
         carrierInformation.setCarrierStreet("Carrier Street");
         carrierInformation.setCarrierCity("Carrier City");
@@ -161,14 +184,16 @@ class EcmrModelTest {
         successiveCarrierCountryCode.setRegion("Example region");
         final SuccessiveCarrierContactInformation successiveCarrierContactInformation = new SuccessiveCarrierContactInformation();
         successiveCarrierContactInformation.setEmail("successiveCarrier@email.info");
-        successiveCarrierContactInformation.setPhone("+49 - (43210) - " +
+        successiveCarrierContactInformation.setCarrierPhone("+49 - (43210) - " +
+            "0123456789");
+        successiveCarrierContactInformation.setDriverPhone("+49 - (43210) - " +
             "0123456789");
 
         final SuccessiveCarrierInformation successiveCarrierInformation = new SuccessiveCarrierInformation();
         successiveCarrierInformation.setSuccessiveCarrierCity("successive carrier city");
         successiveCarrierInformation.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
         successiveCarrierInformation.setSuccessiveCarrierNameCompany("successive carrier name company");
-        successiveCarrierInformation.setSuccessiveCarrierNamePerson("successive carrier name person");
+        successiveCarrierInformation.setSuccessiveCarrierDriverName("successive carrier name person");
         successiveCarrierInformation.setSuccessiveCarrierPostcode("Postcode");
         successiveCarrierInformation.setSuccessiveCarrierSignature(signature);
         successiveCarrierInformation.setSuccessiveCarrierSignatureDate(now);
@@ -187,7 +212,27 @@ class EcmrModelTest {
         // area 10
         final MarksAndNos marksAndNos = new MarksAndNos();
         marksAndNos.setLogisticsShippingMarksMarking("logistics shipping marks marking");
-        marksAndNos.setLogisticsShippingMarksCustomBarcode("logistics shipping marks custom");
+
+        List<LogisticsShippingMarksCustomBarcode> barcodes = new ArrayList<LogisticsShippingMarksCustomBarcode>();
+        LogisticsShippingMarksCustomBarcode barcode = new LogisticsShippingMarksCustomBarcode();
+        barcode.setBarcode("barcode 1");
+        barcodes.add(barcode);
+        LogisticsShippingMarksCustomBarcode barcode2 = new LogisticsShippingMarksCustomBarcode();
+        barcode2.setBarcode("barcode 2");
+        barcodes.add(barcode2);
+        marksAndNos.setLogisticsShippingMarksCustomBarcodeList(barcodes);
+
+        final MarksAndNos marksAndNos2 = new MarksAndNos();
+        marksAndNos2.setLogisticsShippingMarksMarking("logistics shipping marks marking 2");
+
+        List<LogisticsShippingMarksCustomBarcode> barcodes2 = new ArrayList<LogisticsShippingMarksCustomBarcode>();
+        LogisticsShippingMarksCustomBarcode barcode3 = new LogisticsShippingMarksCustomBarcode();
+        barcode3.setBarcode("barcode 3");
+        barcodes2.add(barcode3);
+        LogisticsShippingMarksCustomBarcode barcode4 = new LogisticsShippingMarksCustomBarcode();
+        barcode4.setBarcode("barcode 4");
+        barcodes2.add(barcode4);
+        marksAndNos2.setLogisticsShippingMarksCustomBarcodeList(barcodes2);
 
         // area 11
         final NumberOfPackages numberOfPackages = new NumberOfPackages();
@@ -203,11 +248,11 @@ class EcmrModelTest {
 
         // area 14
         final GrossWeightInKg grossWeightInKg = new GrossWeightInKg();
-        grossWeightInKg.setSupplyChainConsignmentItemGrossWeight(99999);
+        grossWeightInKg.setSupplyChainConsignmentItemGrossWeight(0f);
 
         // area 15
         final VolumeInM3 volumeInM3 = new VolumeInM3();
-        volumeInM3.setSupplyChainConsignmentItemGrossVolume(9999);
+        volumeInM3.setSupplyChainConsignmentItemGrossVolume(0.00f);
 
         // area 16
         final SpecialAgreementsSenderCarrier specialAgreementsSenderCarrier = new SpecialAgreementsSenderCarrier();
@@ -242,7 +287,7 @@ class EcmrModelTest {
 
         // area 19
         final CashOnDelivery cashOnDelivery = new CashOnDelivery();
-        cashOnDelivery.setCustomCashOnDelivery(999999);
+        cashOnDelivery.setCustomCashOnDelivery(0f);
 
         // area 21
         final Established established = new Established();
@@ -309,7 +354,26 @@ class EcmrModelTest {
         firstItem.setGrossWeightInKg(grossWeightInKg);
         // area 15
         firstItem.setVolumeInM3(volumeInM3);
-        ecmrConsignment.setItemList(List.of(firstItem));
+
+        List<Item> items = new ArrayList<>();
+        items.add(firstItem);
+
+        final Item secondItem = new Item();
+        // area 10
+        secondItem.setMarksAndNos(marksAndNos2);
+        // area 11
+        secondItem.setNumberOfPackages(numberOfPackages);
+        // area 12
+        secondItem.setMethodOfPacking(methodOfPacking);
+        // area 13
+        secondItem.setNatureOfTheGoods(natureOfTheGoods);
+        // area 14
+        secondItem.setGrossWeightInKg(grossWeightInKg);
+        // area 15
+        secondItem.setVolumeInM3(volumeInM3);
+        items.add(secondItem);
+
+        ecmrConsignment.setItemList(items);
 
         // area 16
         ecmrConsignment.setSpecialAgreementsSenderCarrier(specialAgreementsSenderCarrier);
@@ -352,14 +416,6 @@ class EcmrModelTest {
         sealedEcmr.setMetadata(metadata);
         sealedEcmr.setEcmr(ecmrModel);
 
-        final ObjectWriter objectWriter = new ObjectMapper()
-            .registerModule(new JavaTimeModule())
-            .writerWithDefaultPrettyPrinter();
-
-        // act
-        final String json = objectWriter.writeValueAsString(sealedEcmr);
-        System.out.println(json);
-
         Validator validator;
         try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
 
@@ -368,11 +424,18 @@ class EcmrModelTest {
             Set<ConstraintViolation<SealedEcmr>> violations =
                 validator.validate(sealedEcmr);
 
-            for (ConstraintViolation<SealedEcmr> violation : violations) {
-                System.out.println(violation.getPropertyPath() + ": " + violation.getMessage());
-            }
+            // Verify, if no violations have been found. Fails, if the size
+            // is greater 0.
+            assertEquals(0, violations.size(), "There are Constraint " +
+                "Violations. Please see the TestReporter for more details.");
 
-            //  assertEquals(0, results);
+            // Print all violations via TestReporter
+            for (ConstraintViolation<SealedEcmr> violation : violations) {
+
+                testReporter.publishEntry(violation.getPropertyPath() + ": " + violation.getMessage());
+            }
         }
+
+        printJSONDocument(sealedEcmr);
     }
 }

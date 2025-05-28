@@ -65,7 +65,9 @@ For every class each attribute including datatype, value range, constraints and 
 |*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
 
 |ecmrId|String|<<Defaults Values, default range>>|no|- |- |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|ecmrStatus|<<EcmrStatus>>|-|-|-|An enum of the <<EcmrStatus>> to describe the ecmr status|The Format is set to JsonFormat in shape of a String
+|ecmrStatus|<<EcmrStatus>>|-|-|-|An enum of the <<EcmrStatus>> to describe the ecmr status. This represents the
+current state of the consignment within the transport process.|The Format is set to
+JsonFormat in shape of a String
 |ecmrConsignment|<<EcmrConsignment>>|-|no|1:1 |- |-
 |createdBy|String|-|no| |- |The author of the eCMR
 |createdAt|Instant|-|no|- |- |The point in time the eCMR was created
@@ -77,14 +79,16 @@ For every class each attribute including datatype, value range, constraints and 
 
 ==== EcmrStatus
 
+The EcmrStatus represents the current state of the eCMR within the transport process and enables tracking of the eCMR’s lifecycle.
+
 [cols="1,1,1"]
 |===
 | EcmrStatus |Datatype | Description
 
-|NEW|<<EcmrStatus>> (Enum)|Newly created eCMR
-|LOADING|<<EcmrStatus>> (Enum)|eCMR with loading status
-|IN_TRANSPORT|<<EcmrStatus>> (Enum)|eCMR with in transport status
-|ARRIVED_AT_DESTINATION|<<EcmrStatus>> (Enum)|eCMR with arrived at destination status
+|NEW|<<EcmrStatus>> (Enum)|Newly created eCMR. The eCMR has been created but no transport activity has started yet.
+|LOADING|<<EcmrStatus>> (Enum)|eCMR with loading status.
+|IN_TRANSPORT|<<EcmrStatus>> (Enum)|eCMR with in transport status. The eCMR is in transit to its destination.
+|DELIVERED|<<EcmrStatus>> (Enum)|The goods have been delivered to the consignee.
 |===
 
 {nbsp}
@@ -343,7 +347,8 @@ the consignee, adhering to the ITU-T E.164 standard. |The data type is string, m
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |carrierNameCompany |String |1 - 255 chars. |- |-|The company name, expressed as text, of this carrier. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|carrierNamePerson |String |2 - 60 chars. |yes|-|The name, expressed as text, of this carrier person. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|carrierDriverName |String |2 - 60 chars. |yes|-|The name, expressed as text, of this carrier driver name (the
+person). |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |carrierStreet |String |<<Defaults Values, default range>> |-|-|The street name, expressed as text, of this carrier. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |carrierPostcode |String |2 - 17 chars. |-|-|The postcode, expressed as text, of this carrier. |UN/CEFACT conform
 |carrierCity |String |2 - 60 chars. |-|-|The city, expressed as text, of this carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
@@ -371,7 +376,7 @@ This is based on the TDED 3206 definition and is defined in the TDED Standard (U
 
 ==== CarrierContactInformation
 
-This class defines the Contact Information for the Carrier Person.
+This class defines the Contact Information for the carrier.
 The email and phone fields are essential for communication purposes in logistics operations.
 
 [cols="2,2,1,1,1,2,2"]
@@ -379,8 +384,12 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |email|String|maximum 255 chars.|-|- |The email address of the carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
-|phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
-the carrier,adhering to the ITU-T E.164 standard. |The data type is string, may start with a plus (+), must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
+|carrierPhone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the carrier (the company),adhering to the ITU-T E.164 standard. |The data type is string, may start with a plus (+),
+must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
+|driverPhone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the driver (the person). |The data type is string, may start with a plus (+),
+must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
 |===
 // 'Six' end
 
@@ -398,7 +407,9 @@ the carrier,adhering to the ITU-T E.164 standard. |The data type is string, may 
 |successiveCarrierCity|String|2 - 60 chars.|-|-|The city, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |successiveCarrierCountry|<<SuccessiveCarrierCountryCode>>|-|-|1:1|-|-
 |successiveCarrierNameCompany|String|2 - 255 chars.|-|-|The name, expressed as text, of the successive carriers company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|successiveCarrierNamePerson|String|2 - 60 chars.|-|-|The name, expressed as text, of this successive carrier person. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|successiveCarrierDriverName|String|2 - 60 chars.|-|-|The name, expressed as text, of this successive carrier driver
+name. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of
+35 characters.
 |successiveCarrierPostcode|String|2 - 17 chars.|-|-|The postcode, expressed as text, of this successive carrier. |UN/CEFACT conform
 |successiveCarrierSignature|<<Signature>>|2 - 1000 chars.|-|-|- |CUSTOM field / not UN/CEFACT connected
 |successiveCarrierSignatureDate|Instant|<<Defaults Values, default range>>|-|-|The date and time of the signature by the successive carrier. |UN/CEFACT conform
@@ -425,7 +436,7 @@ This is based on the TDED 3206 definition and is defined in the TDED Standard (U
 
 ==== SuccessiveCarrierContactInformation
 
-This class defines the Contact Information for the Successive Carrier Person.
+This class defines the Contact Information for the successive carrier.
 The email and phone fields are essential for communication purposes in logistics operations.
 
 [cols="2,2,1,1,1,2,2"]
@@ -433,9 +444,13 @@ The email and phone fields are essential for communication purposes in logistics
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |email|String|maximum 255 chars.|-|- |The email address of the successive carrier. |The data type is string, with a maximum length of 255 characters. The field is an individual determination
-|phone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
-the successive carrier, adhering to the ITU-T E.164 standard. |The data type
-is string, may start with a plus (+), must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 charactersT
+|carrierPhone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the successive Carrier (the company),adhering to the ITU-T E.164 standard. |The data type is string, may start with a
+plus (+),
+must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
+|driverPhone|String|maximum 32 chars.|-|- |The phone number, expressed as text, of
+the driver (the person). |The data type is string, may start with a plus (+),
+must contain at least one digit, may include spaces, dashes, parentheses and has a total length limit of 1 to 32 characters
 |===
 // 'Seven' end
 
@@ -484,9 +499,23 @@ is string, may start with a plus (+), must contain at least one digit, may inclu
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
 |logisticsShippingMarksMarking|String|2 - 512 chars.|-|- |The value of the marking. |The maximum length of 512 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|logisticsShippingMarksCustomBarcode|String|2 - 35 chars.|-|- |The value of the custom barcode. |UN/CEFACT conform
+|logisticsShippingMarksCustomBarcodeList|logisticsShippingMarksCustomBarcode|0 - 32|-|- |A list of barcodes. |UN/CEFACT
+nonconform. UN/CEFACT only has one barcode and not a List.
 |===
+
+==== LogisticsShippingMarksCustomBarcode
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
+
+|Barcode|String|2 - 35 chars.|-|- |The value of the custom barcode.
+|UN/CEFACT conform
+|===
+
 // 'Ten' end
+
+
 
 {nbsp}
 
@@ -544,7 +573,8 @@ is string, may start with a plus (+), must contain at least one digit, may inclu
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|supplyChainConsignmentItemGrossWeight|Integer|1 - 99 999|-|- |The gross weight of the supply chain consignment item. |UN/CEFACT conform
+|supplyChainConsignmentItemGrossWeight|Float|0.00 - 99 999.00|-|- |The gross
+weight of the supply chain consignment item. |UN/CEFACT non-conformance (which is integer instead of float).
 |===
 // 'Fourteen' end
 
@@ -559,7 +589,8 @@ is string, may start with a plus (+), must contain at least one digit, may inclu
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|supplyChainConsignmentItemGrossVolume|Integer|1 - 9 999|-|- |The gross volume of the supply chain consignment item. |UN/CEFACT Non-conformance (which is integer instead of float).
+|supplyChainConsignmentItemGrossVolume|Float|0.00 - 9 999.00|-|- |The gross
+volume of the supply chain consignment item. |UN/CEFACT Non-conformance (which is integer instead of float).
 |===
 // 'Fifteen' end
 
@@ -647,7 +678,8 @@ customChargeCustomsDuties|<<CustomCharge>>|-|-|- |The value of the custom charge
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|customCashOnDelivery|Integer|1 - 999 999 |-|- |The custom value for cash on delivery. |UN/CEFACT conform
+|customCashOnDelivery|Float |0.00 - 999 999.00 |-|- |The custom value for cash
+on delivery. |UN/CEFACT non-conformance  (which is integer instead of float).
 |===
 // 'Nineteen' end
 

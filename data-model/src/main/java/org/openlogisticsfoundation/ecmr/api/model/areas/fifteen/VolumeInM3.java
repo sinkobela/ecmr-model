@@ -7,10 +7,10 @@
  */
 package org.openlogisticsfoundation.ecmr.api.model.areas.fifteen;
 
-import lombok.Data;
-
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import lombok.Data;
 
 /**
  * eCMR area 15.
@@ -22,12 +22,15 @@ public class VolumeInM3 {
      * This field defines the Supply Chain Consignment Item Gross Volume. This is based on the TDED 6322 definition and
      * is defined in TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004258_UN01004124.
      * <p>
-     * The data type is float, with a minimum value of 1 and a maximum value of 9999.
+     * The data type is float, with a minimum value of 0.00 and a maximum value
+     * of 9999.00.
      * <p>
-     * The maximum length of 9,999 is Non-conformance to UN/CEFACT Standard, which allows a maximum length of numbers up
-     * to 9,999 characters.
+     * The maximum length of four characters (and two fractions) is
+     * conformance to UN/CEFACT Standard, which allows a maximum length of numbers up
+     * to four characters.
      */
-    @Min(1)
+    @Min(0)
     @Max(9_999)
-    private Integer supplyChainConsignmentItemGrossVolume;
+    @Digits(integer = 4, fraction = 2)
+    private Float supplyChainConsignmentItemGrossVolume;
 }

@@ -42,8 +42,7 @@ The following advantages arise compared to the paper-based variant:
 
 . Legal requirements
 
-.. According to Section § 408 (3) of the German Commercial Code (HGB), a eCMR is already equivalent to one in paper form for national transports.
-.. For cross-border transports both countries have to be CMR member states and approve the eCMR protocol in order to make eCMR usage possible.
+.. For cross-border transports, at least one of the countries involved—either the country of origin or the destination—must be a CMR contracting party and must have ratified the eCMR protocol in order for the use of eCMR to be legally permissible.
 .. According to the current status 34 CMR members approved to the Additional Protocol on eCMR (as of 04/2024, https://treaties.un.org/pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XI-B-11-b&chapter=11&clang=_en[Source])
 
 .. In Germany the German Federal Council ratified the eCMR protocol on 17.09.2021 (https://www.bmvi.de/SharedDocs/DE/Pressemitteilungen/2021/113-scheuer-e-frachtbrief.html[Source]).

@@ -9,7 +9,7 @@ stages:
   - deploy
 
 variables:
-  
+
   DOCKER_HOST: "unix:///var/run/docker.sock"
 
   MAVEN_OPTS: >-
@@ -107,8 +107,8 @@ third-party-license-check:
       fi'
   artifacts:
     paths:
-      - "${CI_PROJECT_DIR}/target/generated-sources/license/"
-      - "${CI_PROJECT_DIR}/third-party-licenses/"
+      - "${CI_PROJECT_DIR}/data-model/target/generated-sources/license/"
+      - "${CI_PROJECT_DIR}/data-model/third-party-licenses/"
     expire_in: 1 week
     when: on_failure
   rules:

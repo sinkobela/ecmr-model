@@ -49,7 +49,8 @@ public class SuccessiveCarrierInformation {
     private String successiveCarrierNameCompany;
 
     /**
-     * This field defines the Successive Carrier Name Person. This is based on the TDED 3412 definition and is defined in
+     * This field defines the Successive Carrier Driver Name. This is based on the TDED 3412 definition and is
+     * defined in
      * the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004602_UN01001642.
      * <p>
      * The data type is string, with a minimum length of 2 characters and a maximum length of 60 characters.
@@ -58,7 +59,7 @@ public class SuccessiveCarrierInformation {
      * which allows a maximum length of 35 characters.
      */
     @Size(min = 2, max = 60)
-    private String successiveCarrierNamePerson;
+    private String successiveCarrierDriverName;
 
     /**
      * This field defines the Successive Carrier Postcode. This is based on the TDED 3251 definition and is defined in
