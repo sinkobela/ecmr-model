@@ -2,6 +2,41 @@
 
 # eCMR data model Versions:
 
+1.0.1 (2025-06-18)
+---------------------------
+* TransportRole (new)
+  * This new enumeration is used to define all roles in a transport.
+  * Values are: **SENDER**, **CARRIER**, **SUCCESSIVE_CARRIER** and **CONSIGNEE**
+* SealedEcmr
+  * Rename to EcmrSeal
+  * Metadata: Add TransportRole to set the role of the sealing company in the ecmr document.
+  * Rename MetaData to SealMetadata to make class purpose clear.
+  * Move **ecmr** to SealedDocument
+* **SealedDocument**
+  * Add entry **senderSeal** for storing the EcmrSeal (formely named SealedEcmr) for the Sender including the seal and its metadata (as SealMetadata)
+  * Add entry **carrierSeal** for storing the EcmrSeal (formely named SealedEcmr) for the Carrier including the seal and its metadata (as SealMetadata)
+  * Add entry **successiveCarrierSeal** for storing the EcmrSeal (formely named SealedEcmr) for the Successive Carrier including the seal and its metadata (as SealMetadata)
+  * Add entry **consigneeSeal** for storing the EcmrSeal (formely named SealedEcmr) for the Consignee including the seal and its metadata (as SealMetadata)
+  * Add **ecmr** (EcmrModel), was in SealedEcmr before
+* Area:
+  * ONE
+    * SenderInformation: rename senderNameCompany to senderCompanyName
+    * SenderInformation: rename senderNamePerson to senderPersonName
+  * TWO
+    * ConsigneeInformation: rename consigneeNameCompany to consigneeCompanyName
+    * ConsigneeInformation: rename consigneeNamePerson to consigneePersonName
+  * SIX
+    * CarrierInformation: rename carrierNameCompany to carrierCompanyName
+  * SEVEN
+    * SuccessiveCarrierInformation: rename successiveCarrierNameCompany to successiveCarrierCompanyName
+  * TWENTYTWO
+    * Signature is removed for Sender, as using eSeals is mandatory for the signing process.
+    * Area is currently empty
+  * TWENTYTHREE
+    * Signature is removed for Carrier, as using eSeals is mandatory for the signing process.
+    * Area is currently empty
+
+
 1.0 (2025-05-23)
 ---------------------------
 
@@ -86,10 +121,10 @@
 ### Added
 
 - Integration of the `SealedECMR` class into the `EcmrModelTest` to encapsulate
-  ECMR data along with metadata, including the sealer's name and timestamp.
+  ECMR data along with sealMetadata, including the sealer's name and timestamp.
 - Added a new part to the test method `printEcmrDataAsJson` in `EcmrModelTest`
   to demonstrate the serialization of a `SealedECMR` object to JSON, showcasing
-  the complete ECMR data structure with associated metadata.
+  the complete ECMR data structure with associated sealMetadata.
 - Updating the documentation to reflect the changes made
 
 0.2.17 (2024-09-24)

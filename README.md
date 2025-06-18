@@ -46,7 +46,7 @@ Here's an example of an eCMR:
 These technologies are used
 
 - Java 17
-- Spring Boot 3.x
+- Spring Boot 3.4.5
 
 ## Documentation
 

@@ -1,239 +1,239 @@
 {
-  "metadata": {
-    "sealer": "Max Mustermann",
-    "timestamp": "2024-07-10T09:56:58.638Z"
+  "senderSeal" : {
+    "sealMetadata" : {
+      "sealer" : "Max Mustermann",
+      "role" : "SENDER",
+      "timestamp" : "2024-07-10T09:56:58.638Z"
+    },
+    "seal" : "eyJhbGciOiJFUzI1NiIsImN0eSI6Impzb24iLCJraWQiOiJNREV3SmFRak1DRXhIekFkQmdOVkJBTVRGbVZEVFZJZ1ZHVnpkQ0JKYm5SbGNtMWxaR2xoZEdVQ0NBeVRFT01EbFZXdyIsIng1dCNTMjU2Ijoic3hnUm9jbTVENXJMX0duMTF2cHRQSlltNlRzMTVxNjFmVmRnV09vQzFGdyIsIng1YyI6WyJNSUlCaXpDQ0FUS2dBd0lCQWdJSURKTVE0d09WVmJBd0NnWUlLb1pJemowRUF3SXdJVEVmTUIwR0ExVUVBeE1XWlVOTlVpQlVaWE4wSUVsdWRHVnliV1ZrYVdGMFpUQWVGdzB5TkRFeE1EZ3hNVFEzTURCYUZ3MDBOREV4TURneE1UUTNNREJhTUJzeEdUQVhCZ05WQkFNVEVHVkRUVklnVkdWemRDQlRhV2R1WlhJd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSNmJRTGFSWnFwUDJTM25kUVFMNHFwYXllYVBNOVltUHFIMG4xRzA0UkpaZXJFbW9iVHFTTnd6L1dpb0d3K2VIeGZOdFFTeEN1elhJamZzVnZ4NVVzY28xb3dXREFKQmdOVkhSTUVBakFBTUIwR0ExVWREZ1FXQkJRYmR6cHZDazBZbitLdTJ6Y0hyTWZpbVc3dzhEQWZCZ05WSFNNRUdEQVdnQlNDWGh6RVVFM3drVFRIMk05VFVZdnJVRC9kTlRBTEJnTlZIUThFQkFNQ0JzQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdkeUFUWXRmUVZHbEo2VXk5TXlpVjFhTE84aVBPNll0RzR2TkVoVGhFOWk0Q0lIUWxZcGRQczEzampCSW5HNVlXYk9BdXBOTWNWM2pNUWNHZVZZeHlxUE05IiwiTUlJQnRUQ0NBVnVnQXdJQkFnSUlTZ3VsVEJmaHdxQXdDZ1lJS29aSXpqMEVBd0l3R1RFWE1CVUdBMVVFQXhNT1pVTk5VaUJVWlhOMElGSnZiM1F3SGhjTk1qUXhNVEE0TVRFME5EQXdXaGNOTkRreE1UQTRNVEUwTkRBd1dqQWhNUjh3SFFZRFZRUURFeFpsUTAxU0lGUmxjM1FnU1c1MFpYSnRaV1JwWVhSbE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRXM3MlNhbzJrMXJCU2trOTdqZnRwVklhUUZ4aXI5TGpvQzdOQjQvY3FFcmY1SDdPZ2FZY2Y3MkVzcys3L2NlaGVNRFducTF3T1daemszYW02dC9hTWc2T0JoRENCZ1RBU0JnTlZIUk1CQWY4RUNEQUdBUUgvQWdFQU1CMEdBMVVkRGdRV0JCU0NYaHpFVUUzd2tUVEgyTTlUVVl2clVEL2ROVEFmQmdOVkhTTUVHREFXZ0JUS1FjNWxzWnpXaGIvVk5iMUEwUlFzbHF3anZ6QUxCZ05WSFE4RUJBTUNBUVl3SGdZSllJWklBWWI0UWdFTkJCRVdEM2hqWVNCalpYSjBhV1pwWTJGMFpUQUtCZ2dxaGtqT1BRUURBZ05JQURCRkFpQm5oMnl0TFVpZ21zS3laN1QvK3FLcWVhUDBsUUcvaVY3WmxzZDJOanIvTXdJaEFPL2puL0x5TzBsZ2lXZm5OT1RPSzJBaGViRDV3SjNXMlhSZ2U5MXExVHJVIiwiTUlJQml6Q0NBVEtnQXdJQkFnSUlVM28yYUsxUTZBd3dDZ1lJS29aSXpqMEVBd0l3R1RFWE1CVUdBMVVFQXhNT1pVTk5VaUJVWlhOMElGSnZiM1F3SUJjTk1qUXhNVEE0TVRFME1UQXdXaGdQTWpBMU5ERXhNRGd4TVRReE1EQmFNQmt4RnpBVkJnTlZCQU1URG1WRFRWSWdWR1Z6ZENCU2IyOTBNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUV0eXg1RUJSR0RLS0lBV2JhWGliUG91V2JuS0hsbEZsU1hSbnZid3hlVFRYZTllUkNhcDl5TTdQRGwxdHBseG90U0krWHEwSTdBbDFnSjh0SU1LNDZvcU5pTUdBd0VnWURWUjBUQVFIL0JBZ3dCZ0VCL3dJQkFUQWRCZ05WSFE0RUZnUVV5a0hPWmJHYzFvVy8xVFc5UU5FVUxKYXNJNzh3Q3dZRFZSMFBCQVFEQWdFR01CNEdDV0NHU0FHRytFSUJEUVFSRmc5NFkyRWdZMlZ5ZEdsbWFXTmhkR1V3Q2dZSUtvWkl6ajBFQXdJRFJ3QXdSQUlnVno0RlRyUERZWllCOEJueTEwVmdSSVFreUsrMFRvRmFlNDFoYkNFYStRa0NJQng2SXRTdkZpb0kyNnJUV2tUazJ5cTAxTWFaSmVrTGx2VWdQQ2lMaXFtbSJdLCJ0eXAiOiJqb3NlIiwiaWF0IjoxNzMyNTUxOTA3fQ.eyJjbGFpbTEiOiJ2YWx1ZTEiLCJjbGFpbTIiOiJ2YWx1ZTIiLCJjbGFpbTMiOnsibmVzdGVkMSI6Im5lc3RlZFZhbHVlMSJ9LCJjbGFpbTQiOiJ2YWx1ZTQiLCJwcmVjZWRpbmdfZXNlYWwiOnsiYWxnIjoiUzI1NiIsImRpZ2VzdCI6IjQ2ZGUxZDdkZDI3YTY5Y2UwMDM0NWJjZmUxODk4ZGY2OWI5ZjEwOGE2NGMyM2Y2ZmZhNTQ0M2I4MWJmZDI4ZWQifX0.qi_TyumhXzq35t9QJGvgsjScIPOakTcqsQ0qBvbWHSK1ZxYvtZZILh6gDguYh_Zj3WiLRrzmKDLGHkVfjAEPzw"
   },
-  "ecmr": {
-    "ecmrId": null,
-    "ecmrConsignment": {
-      "senderInformation": {
-        "senderNameCompany": "sender name company",
-        "senderNamePerson": "sender name person",
-        "senderStreet": "sender street",
-        "senderPostcode": "sender postcode",
-        "senderCity": "sender city",
-        "senderCountryCode": {
-          "region": "Example region",
-          "value": "EX"
+  "carrierSeal" : null,
+  "successiveCarrierSeal" : null,
+  "consigneeSeal" : null,
+  "ecmr" : {
+    "ecmrId" : null,
+    "ecmrConsignment" : {
+      "senderInformation" : {
+        "senderCompanyName" : "sender name company",
+        "senderPersonName" : "sender name person",
+        "senderStreet" : "sender street",
+        "senderPostcode" : "sender postcode",
+        "senderCity" : "sender city",
+        "senderCountryCode" : {
+          "region" : "Example region",
+          "value" : "EX"
         },
-        "senderContactInformation": {
-          "email": "sender@email.info",
-          "phone": "+49 - (43210) - 0123456789"
+        "senderContactInformation" : {
+          "email" : "sender@email.info",
+          "phone" : "+49 - (43210) - 0123456789"
         }
       },
-      "multiConsigneeShipment": {
-        "isMultiConsigneeShipment": false
+      "multiConsigneeShipment" : {
+        "isMultiConsigneeShipment" : false
       },
-      "consigneeInformation": {
-        "consigneeNameCompany": "consignee name",
-        "consigneeNamePerson": "consignee name person",
-        "consigneePostcode": "postcode",
-        "consigneeCity": "consignee city",
-        "consigneeCountryCode": {
-          "region": "Example region",
-          "value": "EX"
+      "consigneeInformation" : {
+        "consigneeCompanyName" : "consignee name",
+        "consigneePersonName" : "consignee name person",
+        "consigneePostcode" : "postcode",
+        "consigneeCity" : "consignee city",
+        "consigneeCountryCode" : {
+          "region" : "Example region",
+          "value" : "EX"
         },
-        "consigneeStreet": "consignee street",
-        "consigneeContactInformation": {
-          "email": "consignee@email.info",
-          "phone": "+49 - (43210) - 0123456789"
+        "consigneeStreet" : "consignee street",
+        "consigneeContactInformation" : {
+          "email" : "consignee@email.info",
+          "phone" : "+49 - (43210) - 0123456789"
         }
       },
-      "takingOverTheGoods": {
-        "takingOverTheGoodsPlace": "logistics taking over the goods",
-        "logisticsTimeOfArrivalDateTime": "2024-07-10T09:56:58.638Z",
-        "logisticsTimeOfDepartureDateTime": "2024-07-10T09:56:58.638Z"
+      "takingOverTheGoods" : {
+        "takingOverTheGoodsPlace" : "logistics taking over the goods",
+        "logisticsTimeOfArrivalDateTime" : "2024-07-10T09:56:58.638Z",
+        "logisticsTimeOfDepartureDateTime" : "2024-07-10T09:56:58.638Z"
       },
-      "deliveryOfTheGoods": {
-        "logisticsLocationCity": "logistics location name",
-        "logisticsLocationOpeningHours": "logistics location opening hours"
+      "deliveryOfTheGoods" : {
+        "logisticsLocationCity" : "logistics location name",
+        "logisticsLocationOpeningHours" : "logistics location opening hours"
       },
-      "sendersInstructions": {
-        "transportInstructionsDescription": "Transport Instructions Description"
+      "sendersInstructions" : {
+        "transportInstructionsDescription" : "Transport Instructions Description"
       },
-      "carrierInformation": {
-        "carrierNameCompany": "Carrier Name",
-        "carrierDriverName": "Carrier Person (Name)",
-        "carrierStreet": "Carrier Street",
-        "carrierPostcode": "Carrier Postcode",
-        "carrierCity": "Carrier City",
-        "carrierCountryCode": {
-          "region": "Example region",
-          "value": "EX"
+      "carrierInformation" : {
+        "carrierCompanyName" : "Carrier Name",
+        "carrierDriverName" : "Carrier Person (Name)",
+        "carrierStreet" : "Carrier Street",
+        "carrierPostcode" : "Carrier Postcode",
+        "carrierCity" : "Carrier City",
+        "carrierCountryCode" : {
+          "region" : "Example region",
+          "value" : "EX"
         },
-        "carrierLicensePlate": "Carrier License Plate",
-        "carrierContactInformation": {
-          "email": "carrier@email.info",
-          "carrierPhone": "+49 - (43210) - 0123456789",
-          "driverPhone": "+49 - (43210) - 0123456789"
+        "carrierLicensePlate" : "Carrier License Plate",
+        "carrierContactInformation" : {
+          "email" : "carrier@email.info",
+          "carrierPhone" : "+49 - (43210) - 0123456789",
+          "driverPhone" : "+49 - (43210) - 0123456789"
         }
       },
-      "successiveCarrierInformation": {
-        "successiveCarrierCity": "successive carrier city",
-        "successiveCarrierCountryCode": {
-          "region": "Example region",
-          "value": "EX"
+      "successiveCarrierInformation" : {
+        "successiveCarrierCity" : "successive carrier city",
+        "successiveCarrierCountryCode" : {
+          "region" : "Example region",
+          "value" : "EX"
         },
-        "successiveCarrierNameCompany": "successive carrier name company",
-        "successiveCarrierDriverName": "successive carrier name person",
-        "successiveCarrierPostcode": "Postcode",
-        "successiveCarrierSignature": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-07-10T09:56:58.638Z",
-          "data": ""
+        "successiveCarrierCompanyName" : "successive carrier name company",
+        "successiveCarrierDriverName" : "successive carrier name person",
+        "successiveCarrierPostcode" : "Postcode",
+        "successiveCarrierSignature" : {
+          "type" : "signature-type",
+          "userName" : "userName",
+          "userCompany" : "userCompany",
+          "userStreet" : "userStreet",
+          "userPostCode" : "userPostCode",
+          "userCity" : "userCity",
+          "userCountry" : "userCountry",
+          "timestamp" : "2024-07-10T09:56:58.638Z",
+          "data" : ""
         },
-        "successiveCarrierSignatureDate": "2024-07-10T09:56:58.638Z",
-        "successiveCarrierStreet": "successive carrier street",
-        "successiveCarrierContactInformation": {
-          "email": "successiveCarrier@email.info",
-          "carrierPhone": "+49 - (43210) - 0123456789",
-          "driverPhone": "+49 - (43210) - 0123456789"
+        "successiveCarrierSignatureDate" : "2024-07-10T09:56:58.638Z",
+        "successiveCarrierStreet" : "successive carrier street",
+        "successiveCarrierContactInformation" : {
+          "email" : "successiveCarrier@email.info",
+          "carrierPhone" : "+49 - (43210) - 0123456789",
+          "driverPhone" : "+49 - (43210) - 0123456789"
         }
       },
-      "carriersReservationsAndObservationsOnTakingOverTheGoods": {
-        "carrierReservationsObservations": "Carrier Reservation Observation",
-        "senderReservationsObservationsSignature": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-07-10T09:56:58.638Z",
-          "data": ""
+      "carriersReservationsAndObservationsOnTakingOverTheGoods" : {
+        "carrierReservationsObservations" : "Carrier Reservation Observation",
+        "senderReservationsObservationsSignature" : {
+          "type" : "signature-type",
+          "userName" : "userName",
+          "userCompany" : "userCompany",
+          "userStreet" : "userStreet",
+          "userPostCode" : "userPostCode",
+          "userCity" : "userCity",
+          "userCountry" : "userCountry",
+          "timestamp" : "2024-07-10T09:56:58.638Z",
+          "data" : ""
         }
       },
-      "documentsHandedToCarrier": {
-        "documentsRemarks": "documents remarks"
+      "documentsHandedToCarrier" : {
+        "documentsRemarks" : "documents remarks"
       },
-      "itemList": [
-        {
-          "marksAndNos": {
-            "logisticsShippingMarksMarking": "logistics shipping marks marking",
-            "logisticsShippingMarksCustomBarcodeList": [
-              {
-                "barcode": "barcode 1"
-              },
-              {
-                "barcode": "barcode 2"
-              }
-            ]
-          },
-          "numberOfPackages": {
-            "logisticsPackageItemQuantity": 9999
-          },
-          "methodOfPacking": {
-            "logisticsPackageType": "logistics package type"
-          },
-          "natureOfTheGoods": {
-            "transportCargoIdentification": "transport cargo identification"
-          },
-          "grossWeightInKg": {
-            "supplyChainConsignmentItemGrossWeight": 0.0
-          },
-          "volumeInM3": {
-            "supplyChainConsignmentItemGrossVolume": 0.0
-          }
-        }
-      ],
-      "specialAgreementsSenderCarrier": {
-        "customSpecialAgreement": "custom special agreement"
-      },
-      "toBePaidBy": {
-        "customChargeCarriage": {
-          "value": 1.0,
-          "currency": "EUR",
-          "payer": "CONSIGNEE"
+      "itemList" : [ {
+        "marksAndNos" : {
+          "logisticsShippingMarksMarking" : "logistics shipping marks marking",
+          "logisticsShippingMarksCustomBarcodeList" : [ {
+            "barcode" : "barcode 1"
+          }, {
+            "barcode" : "barcode 2"
+          } ]
         },
-        "customChargeSupplementary": {
-          "value": 5.0,
-          "currency": "EUR",
-          "payer": "SENDER"
+        "numberOfPackages" : {
+          "logisticsPackageItemQuantity" : 9999
         },
-        "customChargeCustomsDuties": {
-          "value": 100.0,
-          "currency": "EUR",
-          "payer": "CONSIGNEE"
+        "methodOfPacking" : {
+          "logisticsPackageType" : "logistics package type"
         },
-        "customChargeOther": {
-          "value": 1.0,
-          "currency": "EUR",
-          "payer": "CONSIGNEE"
+        "natureOfTheGoods" : {
+          "transportCargoIdentification" : "transport cargo identification"
+        },
+        "grossWeightInKg" : {
+          "supplyChainConsignmentItemGrossWeight" : 0.0
+        },
+        "volumeInM3" : {
+          "supplyChainConsignmentItemGrossVolume" : 0.0
+        }
+      }, {
+        "marksAndNos" : {
+          "logisticsShippingMarksMarking" : "logistics shipping marks marking 2",
+          "logisticsShippingMarksCustomBarcodeList" : [ {
+            "barcode" : "barcode 3"
+          }, {
+            "barcode" : "barcode 4"
+          } ]
+        },
+        "numberOfPackages" : {
+          "logisticsPackageItemQuantity" : 9999
+        },
+        "methodOfPacking" : {
+          "logisticsPackageType" : "logistics package type"
+        },
+        "natureOfTheGoods" : {
+          "transportCargoIdentification" : "transport cargo identification"
+        },
+        "grossWeightInKg" : {
+          "supplyChainConsignmentItemGrossWeight" : 0.0
+        },
+        "volumeInM3" : {
+          "supplyChainConsignmentItemGrossVolume" : 0.0
+        }
+      } ],
+      "specialAgreementsSenderCarrier" : {
+        "customSpecialAgreement" : "custom special agreement"
+      },
+      "toBePaidBy" : {
+        "customChargeCarriage" : {
+          "value" : 1.0,
+          "currency" : "EUR",
+          "payer" : "CONSIGNEE"
+        },
+        "customChargeSupplementary" : {
+          "value" : 5.0,
+          "currency" : "EUR",
+          "payer" : "SENDER"
+        },
+        "customChargeCustomsDuties" : {
+          "value" : 100.0,
+          "currency" : "EUR",
+          "payer" : "CONSIGNEE"
+        },
+        "customChargeOther" : {
+          "value" : 1.0,
+          "currency" : "EUR",
+          "payer" : "CONSIGNEE"
         }
       },
-      "otherUsefulParticulars": {
-        "customParticulars": "custom particular"
+      "otherUsefulParticulars" : {
+        "customParticulars" : "custom particular"
       },
-      "cashOnDelivery": {
-        "customCashOnDelivery": 0.0
+      "cashOnDelivery" : {
+        "customCashOnDelivery" : 0.0
       },
-      "established": {
-        "customEstablishedDate": "2024-07-10T09:56:58.638Z",
-        "customEstablishedIn": "custom established in"
+      "established" : {
+        "customEstablishedDate" : "2024-07-10T09:56:58.638Z",
+        "customEstablishedIn" : "custom established in"
       },
-      "signatureOrStampOfTheSender": {
-        "senderSignature": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-07-10T09:56:58.638Z",
-          "data": ""
-        }
-      },
-      "signatureOrStampOfTheCarrier": {
-        "carrierSignature": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-07-10T09:56:58.638Z",
-          "data": ""
-        }
-      },
-      "goodsReceived": {
-        "confirmedLogisticsLocationName": "consignee reservations observations",
-        "consigneeReservationsObservations": "confirmed logistics location name",
-        "consigneeSignature": {
-          "type": "signature-type",
-          "userName": "userName",
-          "userCompany": "userCompany",
-          "userStreet": "userStreet",
-          "userPostCode": "userPostCode",
-          "userCity": "userCity",
-          "userCountry": "userCountry",
-          "timestamp": "2024-07-10T09:56:58.638Z",
-          "data": ""
+      "goodsReceived" : {
+        "confirmedLogisticsLocationName" : "consignee reservations observations",
+        "consigneeReservationsObservations" : "confirmed logistics location name",
+        "consigneeSignature" : {
+          "type" : "signature-type",
+          "userName" : "userName",
+          "userCompany" : "userCompany",
+          "userStreet" : "userStreet",
+          "userPostCode" : "userPostCode",
+          "userCity" : "userCity",
+          "userCountry" : "userCountry",
+          "timestamp" : "2024-07-10T09:56:58.638Z",
+          "data" : ""
         },
-        "consigneeSignatureDate": "2024-07-10T09:56:58.638Z",
-        "consigneeTimeOfArrival": "2024-07-10T09:56:58.638Z",
-        "consigneeTimeOfDeparture": "2024-07-10T09:56:58.638Z"
+        "consigneeSignatureDate" : "2024-07-10T09:56:58.638Z",
+        "consigneeTimeOfArrival" : "2024-07-10T09:56:58.638Z",
+        "consigneeTimeOfDeparture" : "2024-07-10T09:56:58.638Z"
       },
-      "nonContractualPartReservedForTheCarrier": {
-        "nonContractualCarrierRemarks": "non contractual carrier remarks"
+      "nonContractualPartReservedForTheCarrier" : {
+        "nonContractualCarrierRemarks" : "non contractual carrier remarks"
       },
-      "referenceIdentificationNumber": {
-        "value": "reference identification number"
+      "referenceIdentificationNumber" : {
+        "value" : "reference identification number"
       }
     },
-    "ecmrStatus": "NEW",
-    "createdAt": "2024-07-10T09:56:58.638Z",
-    "createdBy": "Creator",
-    "editedAt": "2024-07-10T11:56:58.638Z",
-    "editedBy": "Editor",
-    "originUrl": null
+    "ecmrStatus" : "NEW",
+    "createdAt" : "2024-07-10T09:56:58.638Z",
+    "createdBy" : "Creator",
+    "editedAt" : "2024-07-10T11:56:58.638Z",
+    "editedBy" : "Editor",
+    "originUrl" : null
   }
 }

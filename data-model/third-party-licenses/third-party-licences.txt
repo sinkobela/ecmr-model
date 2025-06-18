@@ -49,3 +49,4 @@ Lists of 49 third-party dependencies.
      (Apache License, Version 2.0) spring-boot-starter-logging (org.springframework.boot:spring-boot-starter-logging:3.4.5 - https://spring.io/projects/spring-boot)
      (Apache License, Version 2.0) spring-boot-starter-validation (org.springframework.boot:spring-boot-starter-validation:3.4.5 - https://spring.io/projects/spring-boot)
      (Apache License, Version 2.0) SnakeYAML (org.yaml:snakeyaml:2.3 - https://bitbucket.org/snakeyaml/snakeyaml)
+     

@@ -26,7 +26,7 @@ public class CarrierInformation {
      * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-    private String carrierNameCompany;
+    private String carrierCompanyName;
 
     /**
      * This field defines the Carrier Person Name. This is based on the TDED 3412 definition and is defined in the TDED

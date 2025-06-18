@@ -46,7 +46,7 @@ public class SuccessiveCarrierInformation {
      * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-    private String successiveCarrierNameCompany;
+    private String successiveCarrierCompanyName;
 
     /**
      * This field defines the Successive Carrier Driver Name. This is based on the TDED 3412 definition and is

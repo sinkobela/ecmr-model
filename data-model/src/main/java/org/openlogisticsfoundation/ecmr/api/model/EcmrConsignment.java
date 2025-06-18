@@ -25,8 +25,6 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfive.NonContractua
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.GoodsReceived;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyone.Established;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentysix.ReferenceIdentificationNumber;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentythree.SignatureOrStampOfTheCarrier;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo.SignatureOrStampOfTheSender;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.MultiConsigneeShipment;
 import org.openlogisticsfoundation.ecmr.api.model.compositions.Item;
@@ -116,13 +114,7 @@ public class EcmrConsignment {
 
     // area 22
 
-    @Valid
-    private SignatureOrStampOfTheSender signatureOrStampOfTheSender;
-
     // area 23
-
-    @Valid
-    private SignatureOrStampOfTheCarrier signatureOrStampOfTheCarrier;
 
     // area 24
 

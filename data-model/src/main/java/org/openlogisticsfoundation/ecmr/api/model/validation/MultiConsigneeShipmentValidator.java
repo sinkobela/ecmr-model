@@ -25,8 +25,8 @@ public class MultiConsigneeShipmentValidator implements ConstraintValidator<Vali
     boolean areConsigneeInformationFieldsNull(ConsigneeInformation consigneeInformation){
         if(consigneeInformation == null)
             return true;
-        if(consigneeInformation.getConsigneeNameCompany() != null ||
-            consigneeInformation.getConsigneeNamePerson() != null ||
+        if(consigneeInformation.getConsigneeCompanyName() != null ||
+            consigneeInformation.getConsigneePersonName() != null ||
             consigneeInformation.getConsigneePostcode() != null ||
             consigneeInformation.getConsigneeCity() != null ||
             (consigneeInformation.getConsigneeCountryCode() != null &&

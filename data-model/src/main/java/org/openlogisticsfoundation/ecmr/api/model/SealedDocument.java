@@ -15,13 +15,36 @@ import lombok.Data;
 @Data
 public class SealedDocument {
 
+    /**
+     * Seal of the sender
+     */
     @NotNull
     @Valid
-    private SealedEcmr sealedEcmr;
+    private EcmrSeal senderSeal;
 
+    /**
+     * Seal of the carrier (sender seal must be also given)
+     */
+    @Valid
+    private EcmrSeal carrierSeal;
+
+    /**
+     * Optional Seal of the successive carrier (sender and carrier seal must be also given).
+     */
+    @Valid
+    private EcmrSeal successiveCarrierSeal;
+
+    /**
+     * Seal of the consignee (sender and carrier seal must be also given)
+     */
+    @Valid
+    private EcmrSeal consigneeSeal;
+
+    /**
+     * Current / Last sealed eCMR document.
+     */
     @NotNull
     @Valid
-    private String seal;
+    private EcmrModel ecmr;
 
-    private String precedingSeal;
 }

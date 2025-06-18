@@ -32,27 +32,48 @@ This sections contains default values that are set by default if no other value 
 This sections describes each class shown in the uml diagram above.
 For every class each attribute including datatype, value range, constraints and Card. (relationship type).
 
+
 {nbsp}
 
-=== SealedECMR
+=== SealedDocument
+
+The sealedDocument is the top-level container in the eCMR data model. It wraps the sealed eCMR (sealedECMR), cryptographic seal (seal), and an optional reference to a previous eCMR (precedingSeal). This structure enables versioning, traceability, and document integrity.
 
 [cols="2,2,1,1,1,2,2"]
 |===
 |*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
 
-|metadata|<<Metadata>>|-|no|1:1 |- |Contains metadata about the sealed document, including the sealer's name and timestamp.
-|ecmr|<<EcmrModel>>|-|no|1:1 |- |The original eCMR data structure that is sealed.
+|senderSeal|<<EcmrSeal>>|-|no|1:1 |- |Contains the Seal as a String and its Metadata (as SealMetaData object) of the Sender.
+|carrierSeal|<<EcmrSeal>>|-|yes|1:1 |- |Contains the Seal as a String and its Metadata (as SealMetaData object) of the Carrier.
+|successiveCarrierSeal|<<EcmrSeal>>|-|yes|1:1 |- |Contains the optional Seal as a String and its Metadata (as SealMetaData object) of the Successive Carrier.
+|consigneeSeal|<<EcmrSeal>>|-|yes|1:1 |- |Contains the Seal as a String and its Metadata (as SealMetaData object) of the Consignee.
+|ecmr|<<EcmrModel>>|-|no|1:1 |- |The last/current original eCMR data structure that is sealed.
 |===
 
 {nbsp}
 
-=== Metadata
+=== EcmrSeal
+
+[cols="2,2,1,1,1,2,2"]
+|===
+|*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
+
+|sealMetadata|<<SealMetadata>>|-|no|1:1 |- |Contains Metadata about the sealed document, including the sealer's name, role and timestamp.
+|seal|String|-|no|- |- |Cryptographic hash (eSeal) of the current ecmr, used to ensure integrity and verify the document.
+|===
+
+{nbsp}
+
+=== SealMetadata
+
+Contains Metadata about the sealed document, including the sealer's name, role and timestamp.
 
 [cols="2,2,1,1,1,2,2"]
 |===
 |*Name* |Datatype |Value Range |Null./Opt. |Card. |Description |Hint
 
 |sealer|String|-|no|- |- |The name of the person who sealed the document.
+|role|<<TransportRole>> |-|no|- |- |The role of the sealing company in the transportation process.
 |timestamp|Instant|-|no|- |- |The point in time when the document was sealed.
 |===
 
@@ -93,6 +114,22 @@ The EcmrStatus represents the current state of the eCMR within the transport pro
 
 {nbsp}
 
+==== TransportRole
+The TransportRole represents the role of the sealing company in the transportation process.
+
+[cols="1,1,1"]
+|===
+| TransportRole |Datatype | Description
+
+|SENDER|<<TransportRole>> (Enum)|Sender role in a transportation process
+|CARRIER|<<TransportRole>> (Enum)|Carrier role in a transportation process
+|SUCCESSIVE_CARRIER|<<TransportRole>> (Enum)|Successive Carrier role in a transportation process
+|CONSIGNEE|<<TransportRole>> (Enum)|Consignee role in a transportation process
+|===
+
+
+{nbsp}
+
 === EcmrConsignment
 
 [cols="2,2,1,1,1,2,2"]
@@ -115,8 +152,6 @@ The EcmrStatus represents the current state of the eCMR within the transport pro
 |otherUsefulParticulars|<<OtherUsefulParticulars>>|-|no|1:1 |- |-
 |cashOnDelivery|<<CashOnDelivery>>|-|no|1:1 |- |-
 |established|<<Established>>|-|no|1:1 |- |-
-|signatureOrStampOfTheSender|<<SignatureOrStampOfTheSender>>|-|no|1:1 |- |-
-|signatureOrStampOfTheCarrier|<<SignatureOrStampOfTheCarrier>>|-|no|1:1 |- |-
 |goodsReceived|<<GoodsReceived>>|-|no|1:1 |- |-
 |nonContractualPartReservedForTheCarrier|<<NonContractualPartReservedForTheCarrier>>|-|no|1:1 |- |-
 |referenceIdentificationNumber|<<ReferenceIdentificationNumber>>|-|no|1:1 |- |CUSTOM field / not UN/CEFACT connected
@@ -182,8 +217,8 @@ _This class may be adapted in the course of the changeover to seals in accordanc
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|senderNameCompany|String|1 - 255 chars.|-|-|The Name of the sender company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|senderNamePerson|String|2 - 60 chars.|-|-|The name, expressed as text, of this trade contact person|The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|senderCompanyName|String|1 - 255 chars.|-|-|The Name of the sender company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|senderPersonName|String|2 - 60 chars.|-|-|The name, expressed as text, of this trade contact person|The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |senderStreet|String|<<Defaults Values, default range>>|-|-|The name, expressed as text, of this street. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 256 characters.
 |senderPostcode|String|2 - 17 chars.|-|-|The senders postal code, expressed as text, of this trade contact person. |UN/CEFACT conform
 |senderCity|String|2 - 60 chars.|-|-|The city of the sender. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
@@ -245,8 +280,8 @@ the sender, adhering to the ITU-T E.164 standard. | The data type is string, may
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|consigneeNameCompany |String|1 - 255 chars. |- |-|The value of the consignees company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|consigneeNamePerson |String |2 - 60 chars. |yes |-|The value of the consignee person name. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|consigneeCompanyName |String|1 - 255 chars. |- |-|The value of the consignees company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|consigneePersonName |String |2 - 60 chars. |yes |-|The value of the consignee person name. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |consigneePostcode |String|2 - 17 chars. |- |-|- |The value of the consignees' postcode.
 |consigneeCity |String |2 - 60 chars. |- |-|The value of the consignee city. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |consigneeCountry |<<ConsigneeCountryCode>> |-|- |1:1|-|-
@@ -346,7 +381,7 @@ the consignee, adhering to the ITU-T E.164 standard. |The data type is string, m
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|carrierNameCompany |String |1 - 255 chars. |- |-|The company name, expressed as text, of this carrier. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|carrierCompanyName |String |1 - 255 chars. |- |-|The company name, expressed as text, of this carrier. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |carrierDriverName |String |2 - 60 chars. |yes|-|The name, expressed as text, of this carrier driver name (the
 person). |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |carrierStreet |String |<<Defaults Values, default range>> |-|-|The street name, expressed as text, of this carrier. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
@@ -404,12 +439,12 @@ must contain at least one digit, may include spaces, dashes, parentheses and has
 |===
 |*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
 
-|successiveCarrierCity|String|2 - 60 chars.|-|-|The city, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
-|successiveCarrierCountry|<<SuccessiveCarrierCountryCode>>|-|-|1:1|-|-
-|successiveCarrierNameCompany|String|2 - 255 chars.|-|-|The name, expressed as text, of the successive carriers company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|successiveCarrierCompanyName|String|2 - 255 chars.|-|-|The name, expressed as text, of the successive carriers company. |The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |successiveCarrierDriverName|String|2 - 60 chars.|-|-|The name, expressed as text, of this successive carrier driver
 name. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of
 35 characters.
+|successiveCarrierCity|String|2 - 60 chars.|-|-|The city, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
+|successiveCarrierCountry|<<SuccessiveCarrierCountryCode>>|-|-|1:1|-|-
 |successiveCarrierPostcode|String|2 - 17 chars.|-|-|The postcode, expressed as text, of this successive carrier. |UN/CEFACT conform
 |successiveCarrierSignature|<<Signature>>|2 - 1000 chars.|-|-|- |CUSTOM field / not UN/CEFACT connected
 |successiveCarrierSignatureDate|Instant|<<Defaults Values, default range>>|-|-|The date and time of the signature by the successive carrier. |UN/CEFACT conform
@@ -706,31 +741,8 @@ Area Twenty is currently not in use.
 {nbsp}
 
 // 'Twentytwo' start
-=== Twentytwo
-
-==== SignatureOrStampOfTheSender
-
-[cols="2,2,1,1,1,2,2"]
-|===
-|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
-
-|senderSignature |<<Signature>> |2 - 1000 |- |- |- |CUSTOM field / not UN/CEFACT connected
-|===
 // 'Twentytwo' end
-
-{nbsp}
-
 // 'Twentythree' start
-=== Twentythree
-
-==== SignatureOrStampOfTheCarrier
-
-[cols="2,2,1,1,1,2,2"]
-|===
-|*Name* |Datatype |Value Range |Null./Opt.  |Card. |Description |Hint
-
-|carrierSignature |<<Signature>> |2 - 1000 |- |- |- |CUSTOM field / not UN/CEFACT connected
-|===
 // 'Twentythree' end
 
 {nbsp}

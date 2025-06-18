@@ -27,7 +27,7 @@ public class ConsigneeInformation {
      * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 35 characters.
      */
-    private String consigneeNameCompany;
+    private String consigneeCompanyName;
 
     /**
      * This field represents the Consignee Person Name. This is based on the TDED 3412 definition and is defined in the
@@ -36,7 +36,7 @@ public class ConsigneeInformation {
      * It is a string with a minimum length of 2 characters and a maximum length of 60 characters.
      */
     @Size(min = 2, max = 60)
-    private String consigneeNamePerson;
+    private String consigneePersonName;
 
     /**
      * This field represents the Consignee Postcode. It is based on the TDED 3251 definition and is defined in the TDED

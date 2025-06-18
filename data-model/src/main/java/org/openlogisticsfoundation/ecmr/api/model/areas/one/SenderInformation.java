@@ -27,7 +27,7 @@ public class SenderInformation {
      * The maximum length of 255 characters is Non-conformance to UN/CEFACT Standard,
      * which allows a maximum length of 255 characters.
      */
-    private String senderNameCompany;
+    private String senderCompanyName;
 
     /**
      * This field defines the Sender Person Name. This is based on the TDED 3412 definition and is defined in
@@ -39,7 +39,7 @@ public class SenderInformation {
      * which allows a maximum length of 35 characters.
      */
     @Size(min = 2, max = 60)
-    private String senderNamePerson;
+    private String senderPersonName;
 
     /**
      * This field defines the Sender Street. This is based on the TDED 3042 definition and is defined in

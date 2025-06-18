@@ -50,8 +50,6 @@ import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfive.NonContractua
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyfour.GoodsReceived;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentyone.Established;
 import org.openlogisticsfoundation.ecmr.api.model.areas.twentysix.ReferenceIdentificationNumber;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentythree.SignatureOrStampOfTheCarrier;
-import org.openlogisticsfoundation.ecmr.api.model.areas.twentytwo.SignatureOrStampOfTheSender;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeContactInformation;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeCountryCode;
 import org.openlogisticsfoundation.ecmr.api.model.areas.two.ConsigneeInformation;
@@ -74,18 +72,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class EcmrModelTest {
 
     /**
-     * This method creates and prints an JSON document of the given SealedEcmr.
+     * This method creates and prints an JSON document of the given SealedDocument.
      *
-     * @param sealedEcmr The ecmr to print as json
-     * @throws JsonProcessingException Will be thrown, if given sealedEcmr is
+     * @param sealedDocument The sealed document to print as json
+     * @throws JsonProcessingException Will be thrown, if given sealedDocument is
      *                                 invalid.
      */
-    private static void printJSONDocument(SealedEcmr sealedEcmr) throws JsonProcessingException {
+    private static void printJSONDocument(SealedDocument sealedDocument) throws JsonProcessingException {
         final ObjectWriter objectWriter = new ObjectMapper()
             .registerModule(new JavaTimeModule())
             .writerWithDefaultPrettyPrinter();
         // Create and print JSON via TestReporter.
-        final String json = objectWriter.writeValueAsString(sealedEcmr);
+        final String json = objectWriter.writeValueAsString(sealedDocument);
         System.out.println(json);
     }
 
@@ -115,8 +113,8 @@ class EcmrModelTest {
         senderContactInformation.setPhone("+49 - (43210) - 0123456789");
 
         final SenderInformation senderInformation = new SenderInformation();
-        senderInformation.setSenderNameCompany("sender name company");
-        senderInformation.setSenderNamePerson("sender name person");
+        senderInformation.setSenderCompanyName("sender name company");
+        senderInformation.setSenderPersonName("sender name person");
         senderInformation.setSenderStreet("sender street");
         senderInformation.setSenderPostcode("sender postcode");
         senderInformation.setSenderCity("sender city");
@@ -135,8 +133,8 @@ class EcmrModelTest {
         consigneeContactInformation.setPhone("+49 - (43210) - 0123456789");
 
         final ConsigneeInformation consigneeInformation = new ConsigneeInformation();
-        consigneeInformation.setConsigneeNameCompany("consignee name");
-        consigneeInformation.setConsigneeNamePerson("consignee name person");
+        consigneeInformation.setConsigneeCompanyName("consignee name");
+        consigneeInformation.setConsigneePersonName("consignee name person");
         consigneeInformation.setConsigneePostcode("postcode");
         consigneeInformation.setConsigneeCity("consignee city");
         consigneeInformation.setConsigneeCountryCode(consigneeCountryCode);
@@ -169,7 +167,7 @@ class EcmrModelTest {
         carrierContactInformation.setDriverPhone("+49 - (43210) - 0123456789");
 
         final CarrierInformation carrierInformation = new CarrierInformation();
-        carrierInformation.setCarrierNameCompany("Carrier Name");
+        carrierInformation.setCarrierCompanyName("Carrier Name");
         carrierInformation.setCarrierDriverName("Carrier Person (Name)");
         carrierInformation.setCarrierPostcode("Carrier Postcode");
         carrierInformation.setCarrierStreet("Carrier Street");
@@ -192,7 +190,7 @@ class EcmrModelTest {
         final SuccessiveCarrierInformation successiveCarrierInformation = new SuccessiveCarrierInformation();
         successiveCarrierInformation.setSuccessiveCarrierCity("successive carrier city");
         successiveCarrierInformation.setSuccessiveCarrierCountryCode(successiveCarrierCountryCode);
-        successiveCarrierInformation.setSuccessiveCarrierNameCompany("successive carrier name company");
+        successiveCarrierInformation.setSuccessiveCarrierCompanyName("successive carrier name company");
         successiveCarrierInformation.setSuccessiveCarrierDriverName("successive carrier name person");
         successiveCarrierInformation.setSuccessiveCarrierPostcode("Postcode");
         successiveCarrierInformation.setSuccessiveCarrierSignature(signature);
@@ -295,12 +293,7 @@ class EcmrModelTest {
         established.setCustomEstablishedDate(now);
 
         // area 22
-        final SignatureOrStampOfTheSender signatureOrStampOfTheSender = new SignatureOrStampOfTheSender();
-        signatureOrStampOfTheSender.setSenderSignature(signature);
-
         // area 23
-        final SignatureOrStampOfTheCarrier signatureOrStampOfTheCarrier = new SignatureOrStampOfTheCarrier();
-        signatureOrStampOfTheCarrier.setCarrierSignature(signature);
 
         // area 24
         final GoodsReceived goodsReceived = new GoodsReceived();
@@ -388,9 +381,7 @@ class EcmrModelTest {
         // area 21
         ecmrConsignment.setEstablished(established);
         // area 22
-        ecmrConsignment.setSignatureOrStampOfTheSender(signatureOrStampOfTheSender);
         // area 23
-        ecmrConsignment.setSignatureOrStampOfTheCarrier(signatureOrStampOfTheCarrier);
         // area 24
         ecmrConsignment.setGoodsReceived(goodsReceived);
         // area 25
@@ -407,22 +398,27 @@ class EcmrModelTest {
         ecmrModel.setEditedBy("Editor");
 
         // metadata setup
-        final SealedEcmr.Metadata metadata = new SealedEcmr.Metadata();
-        metadata.setSealer("Max Mustermann");
-        metadata.setTimestamp(now);
+        final SealMetadata sealMetadata = new SealMetadata();
+        sealMetadata.setSealer("Max Mustermann");
+        sealMetadata.setRole(TransportRole.SENDER);
+        sealMetadata.setTimestamp(now);
 
         // create sealed ecmr
-        final SealedEcmr sealedEcmr = new SealedEcmr();
-        sealedEcmr.setMetadata(metadata);
-        sealedEcmr.setEcmr(ecmrModel);
+        final EcmrSeal sealedEcmr = new EcmrSeal();
+        sealedEcmr.setSealMetadata(sealMetadata);
+        sealedEcmr.setSeal("eyJhbGciOiJFUzI1NiIsImN0eSI6Impzb24iLCJraWQiOiJNREV3SmFRak1DRXhIekFkQmdOVkJBTVRGbVZEVFZJZ1ZHVnpkQ0JKYm5SbGNtMWxaR2xoZEdVQ0NBeVRFT01EbFZXdyIsIng1dCNTMjU2Ijoic3hnUm9jbTVENXJMX0duMTF2cHRQSlltNlRzMTVxNjFmVmRnV09vQzFGdyIsIng1YyI6WyJNSUlCaXpDQ0FUS2dBd0lCQWdJSURKTVE0d09WVmJBd0NnWUlLb1pJemowRUF3SXdJVEVmTUIwR0ExVUVBeE1XWlVOTlVpQlVaWE4wSUVsdWRHVnliV1ZrYVdGMFpUQWVGdzB5TkRFeE1EZ3hNVFEzTURCYUZ3MDBOREV4TURneE1UUTNNREJhTUJzeEdUQVhCZ05WQkFNVEVHVkRUVklnVkdWemRDQlRhV2R1WlhJd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFSNmJRTGFSWnFwUDJTM25kUVFMNHFwYXllYVBNOVltUHFIMG4xRzA0UkpaZXJFbW9iVHFTTnd6L1dpb0d3K2VIeGZOdFFTeEN1elhJamZzVnZ4NVVzY28xb3dXREFKQmdOVkhSTUVBakFBTUIwR0ExVWREZ1FXQkJRYmR6cHZDazBZbitLdTJ6Y0hyTWZpbVc3dzhEQWZCZ05WSFNNRUdEQVdnQlNDWGh6RVVFM3drVFRIMk05VFVZdnJVRC9kTlRBTEJnTlZIUThFQkFNQ0JzQXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdkeUFUWXRmUVZHbEo2VXk5TXlpVjFhTE84aVBPNll0RzR2TkVoVGhFOWk0Q0lIUWxZcGRQczEzampCSW5HNVlXYk9BdXBOTWNWM2pNUWNHZVZZeHlxUE05IiwiTUlJQnRUQ0NBVnVnQXdJQkFnSUlTZ3VsVEJmaHdxQXdDZ1lJS29aSXpqMEVBd0l3R1RFWE1CVUdBMVVFQXhNT1pVTk5VaUJVWlhOMElGSnZiM1F3SGhjTk1qUXhNVEE0TVRFME5EQXdXaGNOTkRreE1UQTRNVEUwTkRBd1dqQWhNUjh3SFFZRFZRUURFeFpsUTAxU0lGUmxjM1FnU1c1MFpYSnRaV1JwWVhSbE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRXM3MlNhbzJrMXJCU2trOTdqZnRwVklhUUZ4aXI5TGpvQzdOQjQvY3FFcmY1SDdPZ2FZY2Y3MkVzcys3L2NlaGVNRFducTF3T1daemszYW02dC9hTWc2T0JoRENCZ1RBU0JnTlZIUk1CQWY4RUNEQUdBUUgvQWdFQU1CMEdBMVVkRGdRV0JCU0NYaHpFVUUzd2tUVEgyTTlUVVl2clVEL2ROVEFmQmdOVkhTTUVHREFXZ0JUS1FjNWxzWnpXaGIvVk5iMUEwUlFzbHF3anZ6QUxCZ05WSFE4RUJBTUNBUVl3SGdZSllJWklBWWI0UWdFTkJCRVdEM2hqWVNCalpYSjBhV1pwWTJGMFpUQUtCZ2dxaGtqT1BRUURBZ05JQURCRkFpQm5oMnl0TFVpZ21zS3laN1QvK3FLcWVhUDBsUUcvaVY3WmxzZDJOanIvTXdJaEFPL2puL0x5TzBsZ2lXZm5OT1RPSzJBaGViRDV3SjNXMlhSZ2U5MXExVHJVIiwiTUlJQml6Q0NBVEtnQXdJQkFnSUlVM28yYUsxUTZBd3dDZ1lJS29aSXpqMEVBd0l3R1RFWE1CVUdBMVVFQXhNT1pVTk5VaUJVWlhOMElGSnZiM1F3SUJjTk1qUXhNVEE0TVRFME1UQXdXaGdQTWpBMU5ERXhNRGd4TVRReE1EQmFNQmt4RnpBVkJnTlZCQU1URG1WRFRWSWdWR1Z6ZENCU2IyOTBNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUV0eXg1RUJSR0RLS0lBV2JhWGliUG91V2JuS0hsbEZsU1hSbnZid3hlVFRYZTllUkNhcDl5TTdQRGwxdHBseG90U0krWHEwSTdBbDFnSjh0SU1LNDZvcU5pTUdBd0VnWURWUjBUQVFIL0JBZ3dCZ0VCL3dJQkFUQWRCZ05WSFE0RUZnUVV5a0hPWmJHYzFvVy8xVFc5UU5FVUxKYXNJNzh3Q3dZRFZSMFBCQVFEQWdFR01CNEdDV0NHU0FHRytFSUJEUVFSRmc5NFkyRWdZMlZ5ZEdsbWFXTmhkR1V3Q2dZSUtvWkl6ajBFQXdJRFJ3QXdSQUlnVno0RlRyUERZWllCOEJueTEwVmdSSVFreUsrMFRvRmFlNDFoYkNFYStRa0NJQng2SXRTdkZpb0kyNnJUV2tUazJ5cTAxTWFaSmVrTGx2VWdQQ2lMaXFtbSJdLCJ0eXAiOiJqb3NlIiwiaWF0IjoxNzMyNTUxOTA3fQ.eyJjbGFpbTEiOiJ2YWx1ZTEiLCJjbGFpbTIiOiJ2YWx1ZTIiLCJjbGFpbTMiOnsibmVzdGVkMSI6Im5lc3RlZFZhbHVlMSJ9LCJjbGFpbTQiOiJ2YWx1ZTQiLCJwcmVjZWRpbmdfZXNlYWwiOnsiYWxnIjoiUzI1NiIsImRpZ2VzdCI6IjQ2ZGUxZDdkZDI3YTY5Y2UwMDM0NWJjZmUxODk4ZGY2OWI5ZjEwOGE2NGMyM2Y2ZmZhNTQ0M2I4MWJmZDI4ZWQifX0.qi_TyumhXzq35t9QJGvgsjScIPOakTcqsQ0qBvbWHSK1ZxYvtZZILh6gDguYh_Zj3WiLRrzmKDLGHkVfjAEPzw");
+
+        SealedDocument sealedDocument = new SealedDocument();
+        sealedDocument.setEcmr(ecmrModel);
+        sealedDocument.setSenderSeal(sealedEcmr);
 
         Validator validator;
         try (ValidatorFactory factory = Validation.buildDefaultValidatorFactory()) {
 
             validator = factory.getValidator();
 
-            Set<ConstraintViolation<SealedEcmr>> violations =
-                validator.validate(sealedEcmr);
+            Set<ConstraintViolation<SealedDocument>> violations =
+                validator.validate(sealedDocument);
 
             // Verify, if no violations have been found. Fails, if the size
             // is greater 0.
@@ -430,12 +426,12 @@ class EcmrModelTest {
                 "Violations. Please see the TestReporter for more details.");
 
             // Print all violations via TestReporter
-            for (ConstraintViolation<SealedEcmr> violation : violations) {
+            for (ConstraintViolation<SealedDocument> violation : violations) {
 
                 testReporter.publishEntry(violation.getPropertyPath() + ": " + violation.getMessage());
             }
         }
 
-        printJSONDocument(sealedEcmr);
+        printJSONDocument(sealedDocument);
     }
 }
