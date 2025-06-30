@@ -446,8 +446,6 @@ name. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Stand
 |successiveCarrierCity|String|2 - 60 chars.|-|-|The city, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |successiveCarrierCountry|<<SuccessiveCarrierCountryCode>>|-|-|1:1|-|-
 |successiveCarrierPostcode|String|2 - 17 chars.|-|-|The postcode, expressed as text, of this successive carrier. |UN/CEFACT conform
-|successiveCarrierSignature|<<Signature>>|2 - 1000 chars.|-|-|- |CUSTOM field / not UN/CEFACT connected
-|successiveCarrierSignatureDate|Instant|<<Defaults Values, default range>>|-|-|The date and time of the signature by the successive carrier. |UN/CEFACT conform
 |successiveCarrierStreet|String|2 - 60 chars|-|-|The street name, expressed as text, of this successive carrier. |The maximum length of 60 characters is Non-conformance to UN/CEFACT Standard, which allows a maximum length of 35 characters.
 |SuccessiveCarrierContactInformation|<<SuccessiveCarrierContactInformation>>|-|-|1:1|-|-
 |===

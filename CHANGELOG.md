@@ -2,10 +2,18 @@
 
 # eCMR data model Versions:
 
+
+1.0.2 (2025-06-27)
+---------------------------
+* Area:
+  * SEVEN
+    * SuccessiveCarrierInformation: Remove successiveCarrierSignatureDate
+    * SuccessiveCarrierInformation: Remove successiveCarrierSignature
+
 1.0.1 (2025-06-18)
 ---------------------------
 * TransportRole (new)
-  * This new enumeration is used to define all roles in a transport.
+  * This new enumeration is used to define all roles in transport.
   * Values are: **SENDER**, **CARRIER**, **SUCCESSIVE_CARRIER** and **CONSIGNEE**
 * SealedEcmr
   * Rename to EcmrSeal

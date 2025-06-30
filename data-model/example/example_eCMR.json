@@ -84,18 +84,6 @@
         "successiveCarrierCompanyName" : "successive carrier name company",
         "successiveCarrierDriverName" : "successive carrier name person",
         "successiveCarrierPostcode" : "Postcode",
-        "successiveCarrierSignature" : {
-          "type" : "signature-type",
-          "userName" : "userName",
-          "userCompany" : "userCompany",
-          "userStreet" : "userStreet",
-          "userPostCode" : "userPostCode",
-          "userCity" : "userCity",
-          "userCountry" : "userCountry",
-          "timestamp" : "2024-07-10T09:56:58.638Z",
-          "data" : ""
-        },
-        "successiveCarrierSignatureDate" : "2024-07-10T09:56:58.638Z",
         "successiveCarrierStreet" : "successive carrier street",
         "successiveCarrierContactInformation" : {
           "email" : "successiveCarrier@email.info",

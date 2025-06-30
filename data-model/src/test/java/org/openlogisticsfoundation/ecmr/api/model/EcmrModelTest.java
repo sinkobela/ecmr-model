@@ -193,8 +193,6 @@ class EcmrModelTest {
         successiveCarrierInformation.setSuccessiveCarrierCompanyName("successive carrier name company");
         successiveCarrierInformation.setSuccessiveCarrierDriverName("successive carrier name person");
         successiveCarrierInformation.setSuccessiveCarrierPostcode("Postcode");
-        successiveCarrierInformation.setSuccessiveCarrierSignature(signature);
-        successiveCarrierInformation.setSuccessiveCarrierSignatureDate(now);
         successiveCarrierInformation.setSuccessiveCarrierStreet("successive carrier street");
         successiveCarrierInformation.setSuccessiveCarrierContactInformation(successiveCarrierContactInformation);
 

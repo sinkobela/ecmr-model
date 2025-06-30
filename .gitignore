@@ -33,7 +33,7 @@ e2e/*.map
 .DS_Store/
 
 ### Eclipse ###
-.metadata
+.sealMetadata
 bin/
 *.tmp
 *.bak
@@ -367,7 +367,7 @@ parts/
 sdist/
 var/
 wheels/
-pip-wheel-metadata/
+pip-wheel-sealMetadata/
 share/python-wheels/
 *.egg-info/
 .installed.cfg

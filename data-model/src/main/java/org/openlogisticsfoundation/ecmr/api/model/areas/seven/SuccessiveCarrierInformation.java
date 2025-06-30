@@ -69,26 +69,6 @@ public class SuccessiveCarrierInformation {
      */
     @Size(min = 2, max = 17)
     private String successiveCarrierPostcode;
-
-    /**
-     * The signature of the successive carrier. Defined as CUSTOM_04.
-     * <p>
-     * The data type is Signature, with a minimum length of 2 characters and a maximum length of 1000 characters.
-     */
-    private Signature successiveCarrierSignature;
-
-    /**
-     * This field defines the Successive Carrier Signature Date. This is based on the TDED 2193 definition and is
-     * defined in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004254_UN01004796.
-     * <p>
-     * Using the ISO 8601 Standard for date and time-related data with this pattern \"yyyy-MM-dd'T'HH:mm:ss.SSS'Z'\" and
-     * UTC as timezone.
-     * <p>
-     * The data type is Instant.
-     */
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", timezone = "UTC")
-    private Instant successiveCarrierSignatureDate;
-
     /**
      * This field defines the Successive Carrier Street. This is based on the TDED 3042 definition and is defined
      * in the TDED Standard (UN/CEFACT) Code Hierarchy as eCMR_UN01004159_UN01004227_UN01004603_UN01004543.

@@ -28,6 +28,16 @@ The risk of media breaks, transmission errors and misinformation are also reduce
 For any additions features such as digital stamping is available.
 All processes along the route of transportation are saved in the processing protocol and are saved along with the data set.
 
+=== Handling Signature
+
+The Open Logistics Foundation eCMR process is based on usage of *electronic seals.*
+
+Therefore, all signature related information is no longer part of the core eCMR data model and AREA ONE, SIX and SEVEN. The sender, carrier and successive carrier must use electronic seals to sign an ecmr on company level (as legal entities). Personal signature (like sign-on-glass) are no longer possible for these roles. Only the consignee (area TWO) may use sign-on-glass. The eCMR process prefers electronic seals for the consignee, but does not  enforce their use.
+
+=== Version history
+
+Please see the CHANGELOG.md in the project root directory for the version history and all changes.
+
 === Requirements Overview
 
 . What is the eCMR
