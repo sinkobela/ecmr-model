@@ -110,7 +110,8 @@ class EcmrModelTest {
         senderCountryCode.setRegion("Example region");
         final SenderContactInformation senderContactInformation = new SenderContactInformation();
         senderContactInformation.setEmail("sender@email.info");
-        senderContactInformation.setPhone("+49 - (43210) - 0123456789");
+        // Phone number minimal value, 1 character
+        senderContactInformation.setPhone("1");
 
         final SenderInformation senderInformation = new SenderInformation();
         senderInformation.setSenderCompanyName("sender name company");
@@ -163,8 +164,10 @@ class EcmrModelTest {
         carrierCountryCode.setRegion("Example region");
         final CarrierContactInformation carrierContactInformation = new CarrierContactInformation();
         carrierContactInformation.setEmail("carrier@email.info");
+        // default phone number test
         carrierContactInformation.setCarrierPhone("+49 - (43210) - 0123456789");
-        carrierContactInformation.setDriverPhone("+49 - (43210) - 0123456789");
+        // phone test with 32 chars.
+        carrierContactInformation.setDriverPhone("+49 - (43210) - 0123456789 12345");
 
         final CarrierInformation carrierInformation = new CarrierInformation();
         carrierInformation.setCarrierCompanyName("Carrier Name");

@@ -2,6 +2,19 @@
 
 # eCMR data model Versions:
 
+1.0.3 (2025-07-17)
+---------------------------
+* Area
+  * ONE
+    * SenderInformation: Change regular expression of phone to correct pattern. The permitted values are not changed by this.
+  * TWO
+    * ConsigneeCarrierInformation: Change regular expression of phone to correct pattern. The permitted values are not changed by this.
+  * SIX
+    * CarrierInformation: Change regular expression of carrierPhone to correct pattern. The permitted values are not changed by this.
+    * CarrierInformation: Change regular expression of driverPhone to correct pattern. The permitted values are not changed by this.
+  * SEVEN
+    * SuccessiveCarrierInformation: Change regular expression of carrierPhone to correct pattern. The permitted values are not changed by this.
+    * SuccessiveCarrierInformation: Change regular expression of driverPhone to correct pattern. The permitted values are not changed by this.
 
 1.0.2 (2025-06-27)
 ---------------------------

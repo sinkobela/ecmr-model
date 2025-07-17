@@ -34,8 +34,7 @@ public class CarrierContactInformation {
      * must contain at least one digit, may include spaces, dashes,
      * parentheses and has a total length limit of 1 to 32 characters
      */
-    @Size(max = 32)
-    @Pattern(regexp = "^(\\+)?(?=.*\\d)[0-9\\s\\-().]+${1,32}")
+    @Pattern(regexp = "^(\\+|\\d)[0-9\\s\\-().]{0,31}$")
     private String carrierPhone;
 
     /**
@@ -45,7 +44,6 @@ public class CarrierContactInformation {
      * must contain at least one digit, may include spaces, dashes,
      * parentheses and has a total length limit of 1 to 32 characters
      */
-    @Size(max = 32)
-    @Pattern(regexp = "^(\\+)?(?=.*\\d)[0-9\\s\\-().]+${1,32}")
+    @Pattern(regexp = "^(\\+|\\d)[0-9\\s\\-().]{0,31}$")
     private String driverPhone;
 }
